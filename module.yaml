@@ -24,9 +24,8 @@ about: Variants, genes, samples and cohorts read from the genomics lake (the loa
 domain: genomics
 publisher: {name: Helix Lab (a sample publisher), id: org.helixlab}
 licence: {feature: genomics}
-# shipped with the product (packaging/dist packs it beside the others): its hash list is in first-party.yaml, so it installs by default, and
-# the distribution files decide who sees it. It still reaches no kernel internals: no allowance, and C1 is the same.
-origin: first-party
+# an application module in its own repository (drishti-genomics), built against the framework's published SDK; it reaches no kernel internals.
+origin: third-party
 kernel: ">=0.2 <1.0"
 rachana: ">=1.0"
 contracts: ">=1.0"

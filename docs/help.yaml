@@ -19,3 +19,15 @@ sections:
   pages:
   - title: 'Genomics: the guide'
     file: guide.md
+  - title: 'Load ClinVar variants'
+    file: guides/loads/load-clinvar.md
+  - title: 'Load Ensembl genes'
+    file: guides/loads/load-ensembl-genes.md
+  - title: 'Load your own VCF, gene and sample files'
+    file: guides/loads/load-genomics-files.md
+  - title: 'Loaders: genomics'
+    file: loaders/genomics.md
+  - title: 'The data contracts of the packs'
+    file: contracts/packs/genomics-showcase.md
+  - title: 'The protein-engineering data contract'
+    file: contracts/packs/protein-engineering.md
