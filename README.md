@@ -3,6 +3,11 @@
   Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. PROPRIETARY AND CONFIDENTIAL.
 -->
 
+<p><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/drishti_genomics-mark-on-dark.svg">
+  <img src="docs/brand/drishti_genomics-mark-on-light.svg" alt="Drishti Genomics mark: the Drishti orbit with the Genomics satellite" width="96">
+</picture></p>
+
 # Drishti Genomics
 
 A domain application for Drishti: variants, genes, samples and cohorts, the cohort showcase and the protein workbench, on the one Drishti
