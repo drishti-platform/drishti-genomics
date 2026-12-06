@@ -14,6 +14,8 @@
 
 # testdata/testdata.yaml: written by the generators (tools/packgen/genomics_showcase/make.py, genomics_module/make.py) through the framework's tools/testdata/publicsnap.py.
 # This application's datasets (all snapshots of synthetic data): its folder, the pack, kind and Delta connector it feeds, the key, the capture date and the files.
+business-dates:
+- '2026-11-16'
 datasets:
 - folder: genomics-showcase/study-gene
   pack: genomics-showcase

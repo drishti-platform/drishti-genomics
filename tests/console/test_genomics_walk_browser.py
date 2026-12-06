@@ -21,7 +21,6 @@ module's visual. Skipped without the server jar or the module's package (python 
 from __future__ import annotations
 
 import json
-import shutil
 import time
 import urllib.request
 
@@ -39,6 +38,22 @@ APP = Path(__file__).resolve().parents[2]      # this repository: the genomics m
 FINANCE = ("/var", "/exposure", "/predeal", "/frtb", "/simm", "/mcube", "/play", "CPTY", "VRES", "TRD", "ECON", "USEQ")
 
 
+
+def _build_lake(work: Path, dst: Path, testenv) -> None:
+    """Builds this application's genomics lake into ``dst`` from testdata/ (python tools/drishti.py lake demo, the lake file lakes/genomicslake.yaml)."""
+    import os
+    import subprocess
+    import sys
+    jars = sorted((ROOT / "lib").glob("drishti-server-*-exec.jar"))
+    if not jars:
+        testenv.missing("needs the server jar to build the genomics lake (python tools/drishti.py build jar)")
+    cmd = [sys.executable, str(ROOT / "tools" / "drishti.py"), "lake", "demo", "--testdata", str(APP / "testdata"), "--packs", str(APP / "packs"),
+           "--lake-name", "genomicslake", "--lake", str(dst), "--data-dir", str(work / "data"), "--connectors-dir", str(work / "lake-connectors"),
+           "--only", "genomics/", "--as-of", "data", "--no-signal", "--jar", str(jars[-1])]
+    r = subprocess.run(cmd, cwd=ROOT, env={**os.environ, "LAKE_LAKES_DIR": str(APP / "lakes")}, capture_output=True, text=True, timeout=600)
+    if r.returncode != 0 or not (dst / "genomics" / "variant").is_dir():
+        pytest.fail("the genomics lake did not build from testdata/: " + (r.stdout + r.stderr)[-800:])
+
 @pytest.fixture(scope="module")
 def genomics(tmp_path_factory):
     import testenv
@@ -55,13 +70,11 @@ def genomics(tmp_path_factory):
     (modules / "first-party.yaml").write_bytes((ROOT / "modules" / "first-party.yaml").read_bytes())    # the genomics package is the product's own
     placement = work / "placement.yaml"
     placement.write_text("modules:\n  genomics:\n    parts:\n      api: { nodes: [local] }\n", encoding="utf-8")
-    # the genomics lake (genomicslake: variant, sample, gene) the shared demo lake's build made beside its Delta lake (tiny; a copy, the cache is read only)
-    from var_stack import shared_folder
-    src, dst = shared_folder(tmp_path_factory) / "genomicslake", work / "data" / "delta" / "genomicslake"
-    if not src.is_dir():       # the framework's demo lake no longer carries this application's lake: it needs a lake built from this repository's testdata/
-        testenv.missing("the shared demo lake has no genomicslake: this application builds its own from testdata/genomics (lakes/demo-tables.yaml); not built by the framework")
-    shutil.copytree(src, dst)
-    env = {"DRISHTI_DISTRIBUTION": "genomics", "DRISHTI_MODULES_HOME": str(modules), "DRISHTI_PLACEMENT_FILE": str(placement),
+    # the genomics lake (genomicslake: variant, sample, gene): this application's own, built from its testdata/ by the framework's lake build
+    # (lakes/genomicslake.yaml gives the tables their layout); tiny, built into the server's own data folder
+    dst = work / "data" / "delta" / "genomicslake"
+    _build_lake(work, dst, testenv)
+    env = {"DRISHTI_DISTRIBUTION": "genomics", "DRISHTI_DISTRIBUTIONS_DIR": str(APP / "distribution"), "DRISHTI_MODULES_HOME": str(modules), "DRISHTI_PLACEMENT_FILE": str(placement),
            "DRISHTI_DEMO_ENABLED": "false", "DRISHTI_OFFLINE": "true"}
     for st in wb_live._stack(tmp_path_factory, env, work=work):
         deadline = time.monotonic() + 120

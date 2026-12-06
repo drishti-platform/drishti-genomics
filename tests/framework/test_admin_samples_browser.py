@@ -18,6 +18,7 @@ Runs Chromium through Playwright; skipped when Playwright or its Chromium is mis
 import socket
 import threading
 import time
+from pathlib import Path
 
 import pytest
 
@@ -31,6 +32,9 @@ def _free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
+
+
+APP = Path(__file__).resolve().parents[2]      # this repository: the packs the stand-in server's rows name (a row's folder is where its pack manifest is read)
 
 
 class SampleBackend(FakeBackend):
@@ -47,10 +51,11 @@ class SampleBackend(FakeBackend):
 
     async def packs(self, ident=None):
         rows = [{"name": "finance", "version": "1.0.0", "title": "Finance", "description": "", "console": {}, "assigned": True, "active": True},
-                {"name": "trading", "version": "1.0.0", "title": "Trading", "description": "", "console": {}, "assigned": True, "active": True}]
+                {"name": "protein-engineering", "version": "1.0.0", "title": "Protein engineering", "description": "", "console": {}, "assigned": True,
+                 "active": True, "dir": str(APP / "packs" / "protein-engineering")}]
         if self._visible() and self.mode != "hidden":
             rows.append({"name": "genomics", "version": "1.0.0", "title": "Genomics", "description": "", "console": {}, "sample": True, "assigned": True,
-                         "active": True})
+                         "active": True, "dir": str(APP / "packs" / "genomics")})
         return rows
 
     async def admin(self, method, path, ident, body=None, timeout=None, **params):
@@ -118,7 +123,7 @@ def test_an_author_sees_the_sample_pack_and_a_business_user_does_not(browser, sa
     page = browser.new_page()
     page.goto(url + "/admin/packs")
     menu = _pack_menu(page)
-    assert "Finance" in menu and "Trading" in menu and "Genomics" not in menu
+    assert "Finance" in menu and "Protein engineering" in menu and "Genomics" not in menu
     page.close()
 
 
