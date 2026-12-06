@@ -18,7 +18,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 PATTERN = re.compile(
-    r"""(?<![A-Za-z0-9_.\-/])(~|\$HOME|\$\{HOME\}|%USERPROFILE%|\$USER_HOME\$)(?=[/\\])"""
+    r"""(?<![A-Za-z0-9_.\-/~])(~|\$HOME|\$\{HOME\}|%USERPROFILE%|\$USER_HOME\$)(?=/|\\(?!\|))"""
     r"""|(?<![A-Za-z0-9_])/home/(?!role|fact|market|trading|cards|search|disclaimer|landing|api)[a-z<{]|/Users/[a-z<]|C:[\\/]+Users"""
     r"""|IdeaProjects|bench-scratch"""
     r"""|(?<![A-Za-z0-9_-])\.\./drishti(?:-(?:engines?|rachana|lake|tools|risk|elements|framework|banking|genomics|genui)\b|(?=[/ `'")]|$))"""
