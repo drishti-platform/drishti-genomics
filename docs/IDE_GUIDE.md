@@ -37,15 +37,19 @@ unless it has the Python plugin: run those in PyCharm.
 
 1. **A JDK 21** (Linux `/usr/lib/jvm/java-21-openjdk-amd64`, Windows `C:\jdk-21`, macOS `/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home`) and
    **Maven 3.9+** (IntelliJ's bundled Maven is the same Maven).
-2. **A framework install** with `lib/` and `sdk/` ([DEPLOYMENT_GUIDE.md section 2.1](DEPLOYMENT_GUIDE.md#21-the-framework-install)). The launchers expect it at
-   **`~/drishti-framework`** (`$USER_HOME$/drishti-framework` in the files; Windows `C:\Users\you\drishti-framework`). If yours is elsewhere, change that one
-   path in the launcher (Run, Edit Configurations), or place a link at that name.
-3. **Environment for the tests.** The Python launchers inherit the environment of the IDE, so start the IDE from a terminal that has the variables
+2. **A framework install** with `lib/` and `sdk/` ([DEPLOYMENT_GUIDE.md section 2.1](DEPLOYMENT_GUIDE.md#21-the-framework-install)). Its folder is the
+   environment variable **`DRISHTI_FRAMEWORK`**, and Maven's download folder is **`DRISHTI_LOCAL_MAVEN_REPO`** (a folder of your own, never `~/.m2`).
+   Set both once for the IDE: in *Run, Edit Configurations, Edit configuration templates* (Python, Maven), or in the environment you start the IDE from.
+   The JetBrains run configurations in `run-configs/` still carry the path `$USER_HOME$/drishti-framework` in their script and settings fields:
+   IntelliJ and PyCharm do not expand environment variables in those fields. Change that one path in each entry (Run, Edit Configurations) to the
+   folder `DRISHTI_FRAMEWORK` names. The VS Code workspace reads the variable directly.
+3. **Environment for the tests.** The launchers inherit the environment of the IDE, so start the IDE from a terminal that has the variables
    ([QA_GUIDE.md section 1](QA_GUIDE.md#1-before-you-start)):
 
    ```bash
-   export DRISHTI_HOME=$HOME/drishti-framework          # Windows PowerShell: $env:DRISHTI_HOME = "$HOME\drishti-framework"
-   export DRISHTI_FRAMEWORK=$DRISHTI_HOME
+   export DRISHTI_FRAMEWORK=<your framework install>     # Windows PowerShell: $env:DRISHTI_FRAMEWORK = "<your framework install>"
+   export DRISHTI_HOME=$DRISHTI_FRAMEWORK                  # the start test and the SDK build read DRISHTI_HOME
+   export DRISHTI_LOCAL_MAVEN_REPO=<a Maven download folder of your own>
    ```
 
    (or set them in *Run, Edit Configurations, Environment variables* of one launcher; never permanently on the machine).
@@ -127,7 +131,7 @@ IntelliJ Community has no JavaScript support: the visual's script (`elements/`) 
 
 | Step | Where | You should see |
 |---|---|---|
-| Build the framework once | its checkout: `python3 tools/drishti.py build jar`, then `build sdk` | `lib/` and `sdk/` in `~/drishti-framework` |
+| Build the framework once | its checkout: `python3 tools/drishti.py build jar`, then `build sdk` | `lib/` and `sdk/` in the folder `DRISHTI_FRAMEWORK` names |
 | `Genomics: check docs` | any IDE | no output |
 | `Genomics: build module` | IntelliJ or the task | `BUILD SUCCESS`, the `.dmod` |
 | `Genomics: verify module (conformance)` | PyCharm or the task | exit 0 |
@@ -140,7 +144,7 @@ IntelliJ Community has no JavaScript support: the visual's script (`elements/`) 
 | What you see | Cause and fix |
 |---|---|
 | *module not specified* in IntelliJ | close it, delete the `.idea` folder you made, reopen the root `pom.xml` |
-| Maven cannot find `drishti-module-parent` | the launcher's `-s` path is wrong (the install is not at `~/drishti-framework`), `sdk/` was not built, or the version in `pom.xml` differs from the install's |
+| Maven cannot find `drishti-module-parent` | the launcher's `-s` path is wrong (`DRISHTI_FRAMEWORK` does not name the install), `sdk/` was not built, or the version in `pom.xml` differs from the install's |
 | a Python launcher says *No module named pytest* | the interpreter is not the one you prepared: *Settings, Project, Python Interpreter* |
 | a test is *skipped* | it names the variable it needs: set `DRISHTI_HOME` or `DRISHTI_FRAMEWORK` in the environment you start the IDE from |
 | the Java runtime is older than 21 | *Project Structure* (IntelliJ), `java.configuration.runtimes` (VS Code), `DRISHTI_JAVA_HOME` (the framework's tools) |

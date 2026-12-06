@@ -2,8 +2,8 @@
 // Drishti Genomics. Proprietary: see LICENSE.
 //
 // Genomics in VS Code: File, Open Workspace from File. The tasks and launch configurations carry the SAME names as the JetBrains run
-// configurations in run-configs/. The framework install is the environment variable DRISHTI_HOME (set it in the terminal you start VS Code from);
-// the tests that read the framework's console also read DRISHTI_FRAMEWORK. Python is py -3.13 on Windows and python3 elsewhere. Build and run in
+// configurations in run-configs/. The framework install is the environment variable DRISHTI_FRAMEWORK, and Maven's local repository is DRISHTI_LOCAL_MAVEN_REPO
+// (never ~/.m2); set them in the terminal you start VS Code from. No machine path is written here. Python is py -3.13 on Windows and python3 elsewhere. Build and run in
 // the IDE: docs/IDE_GUIDE.md. The Java sources are read by the Extension Pack for Java (JDK 21, set below).
 {
   "folders": [{"name": "genomics", "path": "."}],
@@ -18,8 +18,8 @@
   "tasks": {
     "version": "2.0.0",
     "tasks": [
-      {"label": "Genomics: build module", "type": "shell", "command": "mvn -s \"${env:DRISHTI_HOME}/sdk/settings.xml\" -Ddrishti.home=\"${env:DRISHTI_HOME}\" clean verify", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "mvn -s \"${env:DRISHTI_HOME}\\sdk\\settings.xml\" \"-Ddrishti.home=${env:DRISHTI_HOME}\" clean verify"}, "group": "build"},
-      {"label": "Genomics: build module (skip tests)", "type": "shell", "command": "mvn -s \"${env:DRISHTI_HOME}/sdk/settings.xml\" -Ddrishti.home=\"${env:DRISHTI_HOME}\" clean verify -DskipTests", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "mvn -s \"${env:DRISHTI_HOME}\\sdk\\settings.xml\" \"-Ddrishti.home=${env:DRISHTI_HOME}\" clean verify -DskipTests"}, "group": "build"},
+      {"label": "Genomics: build module", "type": "shell", "command": "mvn -s \"${env:DRISHTI_FRAMEWORK}/sdk/settings.xml\" -Dmaven.repo.local=\"${env:DRISHTI_LOCAL_MAVEN_REPO}\" -Ddrishti.home=\"${env:DRISHTI_FRAMEWORK}\" clean verify", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "mvn -s \"${env:DRISHTI_FRAMEWORK}\\sdk\\settings.xml\" \"-Ddrishti.home=${env:DRISHTI_FRAMEWORK}\" clean verify"}, "group": "build"},
+      {"label": "Genomics: build module (skip tests)", "type": "shell", "command": "mvn -s \"${env:DRISHTI_FRAMEWORK}/sdk/settings.xml\" -Dmaven.repo.local=\"${env:DRISHTI_LOCAL_MAVEN_REPO}\" -Ddrishti.home=\"${env:DRISHTI_FRAMEWORK}\" clean verify -DskipTests", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "mvn -s \"${env:DRISHTI_FRAMEWORK}\\sdk\\settings.xml\" \"-Ddrishti.home=${env:DRISHTI_FRAMEWORK}\" clean verify -DskipTests"}, "group": "build"},
       {"label": "Genomics: check docs", "type": "shell", "command": "python3 tools/check_docs.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 tools/check_docs.py"}, "group": "test"},
       {"label": "Genomics: test docs guards", "type": "shell", "command": "python3 -m pytest -q tools/test_docs_guards.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 -m pytest -q tools/test_docs_guards.py"}, "group": "test"},
       {"label": "Genomics: test start", "type": "shell", "command": "python3 -m pytest -q tests/test_start.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 -m pytest -q tests/test_start.py"}, "group": "test"},
@@ -28,9 +28,9 @@
       {"label": "Genomics: test SDK build (heavy)", "type": "shell", "command": "python3 -m pytest -q tools/test_sdk_builds_genomics.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 -m pytest -q tools/test_sdk_builds_genomics.py"}, "group": "test"},
       {"label": "Genomics: make samples", "type": "shell", "command": "python3 tools/make_samples.py", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 tools/make_samples.py"}},
       {"label": "Genomics: load files (dry run)", "type": "shell", "command": "python3 tools/genomics_run.py --from-dir data/samples --dry-run", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 tools/genomics_run.py --from-dir data/samples --dry-run"}},
-      {"label": "Genomics: verify module (manifest)", "type": "shell", "command": "python3 \"${env:DRISHTI_HOME}/tools/drishti.py\" module verify --manifest-only .", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 \"${env:DRISHTI_HOME}\\tools\\drishti.py\" module verify --manifest-only ."}},
-      {"label": "Genomics: verify module (conformance)", "type": "shell", "command": "python3 \"${env:DRISHTI_HOME}/tools/drishti.py\" module verify --conformance java/genomics/target/dmod/genomics-0.1.0.dmod --project .", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 \"${env:DRISHTI_HOME}\\tools\\drishti.py\" module verify --conformance java\\genomics\\target\\dmod\\genomics-0.1.0.dmod --project ."}},
-      {"label": "Genomics: run module alone", "type": "shell", "command": "python3 \"${env:DRISHTI_HOME}/tools/drishti.py\" module run java/genomics/target/dmod/genomics-0.1.0.dmod", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 \"${env:DRISHTI_HOME}\\tools\\drishti.py\" module run java\\genomics\\target\\dmod\\genomics-0.1.0.dmod"}}
+      {"label": "Genomics: verify module (manifest)", "type": "shell", "command": "python3 \"${env:DRISHTI_FRAMEWORK}/tools/drishti.py\" module verify --manifest-only .", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 \"${env:DRISHTI_FRAMEWORK}\\tools\\drishti.py\" module verify --manifest-only ."}},
+      {"label": "Genomics: verify module (conformance)", "type": "shell", "command": "python3 \"${env:DRISHTI_FRAMEWORK}/tools/drishti.py\" module verify --conformance java/genomics/target/dmod/genomics-0.1.0.dmod --project .", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 \"${env:DRISHTI_FRAMEWORK}\\tools\\drishti.py\" module verify --conformance java\\genomics\\target\\dmod\\genomics-0.1.0.dmod --project ."}},
+      {"label": "Genomics: run module alone", "type": "shell", "command": "python3 \"${env:DRISHTI_FRAMEWORK}/tools/drishti.py\" module run java/genomics/target/dmod/genomics-0.1.0.dmod", "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": [], "windows": {"command": "py -3.13 \"${env:DRISHTI_FRAMEWORK}\\tools\\drishti.py\" module run java\\genomics\\target\\dmod\\genomics-0.1.0.dmod"}}
     ]
   },
   "launch": {

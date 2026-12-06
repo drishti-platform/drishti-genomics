@@ -49,7 +49,7 @@ DRISHTI_HOME=$DRISHTI_HOME python3 -m pytest -q tests/test_start.py             
 To run it: place the packed module (`module.yaml` and its `.dmod`, packed against the install's exec jar) in `<home>/modules`, place
 `engine-genomics-workbench-<version>.jar` in `<home>/lib/engines` (the pin is `drishti.engines.version` in `pom.xml`), select
 `distribution/drishti.genomics.yaml` and start the framework (`python tools/drishti.py start server`, `start console`). **Genomics and Banking never
-mix in one install.** To load your own files: `python3 tools/loaders/genomics/genomics_run.py --dry-run` (VCF, gene, sample and cohort tables).
+mix in one install.** To load your own files: `python3 tools/genomics_run.py --dry-run` (VCF, gene, sample and cohort tables).
 Every sample and variant shipped is synthetic.
 
 The framework version is `.mvn/maven.config` (`-Drevision`); the index repository (`drishti-platform`, `platform.yaml` `applications:`) names

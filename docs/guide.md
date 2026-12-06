@@ -287,7 +287,7 @@ No real patient, organism, sequence or structure is used anywhere. Section 12 (Q
 3. **Open a variant.** Click a variant id in the grid (or type `VARIANT HX-A001`): where it is, its consequence and impact, and the
    samples that carry it.
 4. **Open a cohort.** Type `COHORT COH-A`: the variants its twelve samples carry.
-5. **Add your own VCF file.** Drop a VCF 4.x file in the genomics loader's inbox and run `python3 tools/loaders/genomics/genomics_run.py`: the
+5. **Add your own VCF file.** Drop a VCF 4.x file in the genomics loader's inbox and run `python3 tools/genomics_run.py`: the
    loader checks it and writes it into the genomics lake, and its variants and samples join the demo ones on the next read (a minute at most).
 6. **Use it in an expression.** Anywhere Rachana runs, `genomics_af_class(AF)` gives `rare`, `low` or `common`.
 
