@@ -46,15 +46,12 @@ DRISHTI_HOME=$DRISHTI_HOME python3 -m pytest -q tests/test_start.py             
 [QA](docs/QA_GUIDE.md) (the suites, what green looks like, the manual checks), [IDE](docs/IDE_GUIDE.md) (IntelliJ IDEA, PyCharm and VS Code, with the launchers in
 `run-configs/` and `drishti-genomics.code-workspace`); each also as a PDF beside it.
 
-> **What the install touches.** It places **only packaged artefacts** into the framework install's plug-in slots: the `.dmod` into `modules/` and the
-> engine jar into `lib/engines/`. Nothing else of the framework install is changed (`drishti.py module install` also writes `modules/first-party.yaml`;
-> a plain copy leaves it). The console part is read from the application's own folder: name it in the console's `plugins.dirs` (a list),
-> `--console-plugins <app folder>`. In i9f the application gets its own folders and never touches the framework install.
+> **What the install touches.** `python3 tools/app.py install --app-home <folder> --engines-build <folder>` writes the application's own folder (`modules/`,
+> `distribution/`, `engines/`, `console-plugins/`) and one file of the settings folder (`DRISHTI_ENVS`), `genomics.ini`. The framework install, `base.ini` and
+> `secrets.ini` are never written.
 
-To run it: place the packed module (`module.yaml` and its `.dmod`, packed against the install's exec jar) in `<home>/modules`, place
-`engine-genomics-workbench-<version>.jar` in `<home>/lib/engines` (the pin is `drishti.engines.version` in `pom.xml`), select
-`distribution/drishti.genomics.yaml` and start the framework (`python tools/drishti.py start server`, `start console`). **Genomics and Banking never
-mix in one install.** To load your own files: `python3 tools/genomics_run.py --dry-run` (VCF, gene, sample and cohort tables).
+To run it: `python tools/drishti.py --app genomics start server` and `start console` (the framework reads `base.ini`, `genomics.ini`, `secrets.ini`). **Genomics and
+Banking never mix in one install.** To load your own files: `python3 tools/genomics_run.py --dry-run` (VCF, gene, sample and cohort tables).
 Every sample and variant shipped is synthetic.
 
 The framework version is `.mvn/maven.config` (`-Drevision`); the index repository (`drishti-platform`, `platform.yaml` `applications:`) names

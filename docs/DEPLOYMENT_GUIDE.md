@@ -30,12 +30,12 @@ what the application adds. **Genomics and Banking never mix in one install.**
 
 | Part | Where it comes from | Where it goes |
 |---|---|---|
-| The module package `genomics-0.1.0.dmod` (and its `.sha256`) | built here: `java/genomics/target/dmod/` | `<home>/modules/` |
-| The engine `engine-genomics-workbench-<version>.jar` | the version `drishti.engines.version` of `pom.xml` names (0.1.0), built by the Drishti Engines repository | `<home>/lib/engines/` |
-| The distribution file `drishti.genomics.yaml` | `distribution/` of this repository | stays where it is: you name its path when you start |
+| The module package `genomics-0.1.0.dmod` (and its `.sha256`) | built here: `java/genomics/target/dmod/` | `<app-home>/modules/` |
+| The engine `engine-genomics-workbench-<version>.jar` | the version `drishti.engines.version` of `pom.xml` names (0.1.0), built by the Drishti Engines repository | `<app-home>/engines/` |
+| The distribution file `drishti.genomics.yaml` | `distribution/` of this repository | `<app-home>/distribution/`; `genomics.ini` names it |
 | Your data: VCF files and gene, sample and cohort tables | you | the lake `genomicslake`, through the loader ([7](#7-load-your-data)) |
 
-`<home>` is the framework install folder: the folder with `lib/`, `modules/`, `tools/drishti.py` and (for building) `sdk/`. The module needs the
+`<app-home>` is the application's own folder (section 4); `<home>` is the framework install folder: the folder with `lib/`, `modules/`, `tools/drishti.py` and (for building) `sdk/`. The module needs the
 framework revision `.mvn/maven.config` names (`-Drevision=2.9.11.i9e`, release `v2.9.11.i_9e`); a package stamped for another server jar is refused at
 start, by name.
 
@@ -111,32 +111,38 @@ Try the module alone before you install it, on a free port and a temporary data 
 
 ## 4. Install it into the framework
 
-Stop the framework first if it runs (`python3 tools/drishti.py stop all` in `<home>`). Then place the two files; nothing else of the framework changes.
+Stop the framework first if it runs (`python3 tools/drishti.py stop all` in `<home>`). The install writes **the application's own folder**; the framework
+folder is only read.
 
-> **What the install touches.** It places **only packaged artefacts** into the framework install's plug-in slots: the `.dmod` into `modules/` and the
-> engine jar into `lib/engines/`. Nothing else of the framework install is changed (`drishti.py module install` also writes `modules/first-party.yaml`;
-> a plain copy leaves it). The console part is read from the application's own folder: name it in the console's `plugins.dirs` (a list),
-> `--console-plugins <app folder>`. In i9f the application gets its own folders and never touches the framework install.
+> **What the install touches.** `<app-home>` (an absolute folder of your choice: not this repository, not the framework folder, not inside it) gets
+> `modules/` (the `.dmod` and its `first-party.yaml`), `distribution/`, `engines/` (the engine jar) and `console-plugins/` (the console part). The
+> settings folder (`DRISHTI_ENVS`, or `--envs`) gets **one file, `genomics.ini`**. The framework install, `base.ini` and `secrets.ini` are never written.
 
 ```bash
 # Linux and macOS
-cp java/genomics/target/dmod/genomics-0.1.0.dmod       "$DRISHTI_HOME/modules/"
-cp <engines build>/engine-genomics-workbench-0.1.0.jar "$DRISHTI_HOME/lib/engines/"
-python3 "$DRISHTI_HOME/tools/drishti.py" module list           # genomics-0.1.0.dmod is listed
+export DRISHTI_ENVS=<settings folder>         # holds base.ini (the install's own settings; the framework's config/settings.examples/base.ini is the example)
+python3 tools/app.py install --app-home <app-home> --engines-build <engines build folder>
+python3 "$DRISHTI_HOME/tools/drishti.py" --app genomics module list     # genomics-0.1.0.dmod is listed
 ```
 
 ```powershell
 # Windows PowerShell
-Copy-Item java\genomics\target\dmod\genomics-0.1.0.dmod "$env:DRISHTI_HOME\modules\"
-Copy-Item <engines build>\engine-genomics-workbench-0.1.0.jar "$env:DRISHTI_HOME\lib\engines\"
-py -3.13 "$env:DRISHTI_HOME\tools\drishti.py" module list
+$env:DRISHTI_ENVS = "<settings folder>"
+py -3.13 tools\app.py install --app-home <app-home> --engines-build <engines build folder>
+py -3.13 "$env:DRISHTI_HOME\tools\drishti.py" --app genomics module list
 ```
+
+`genomics.ini` names `drishti.distribution` and the whole lists `drishti.modules.home` and `drishti.engines.home` (the framework's folder first, then the
+application's), all absolute. `--engines-build` (or `DRISHTI_ENGINES_BUILD`) is the folder `drishti-engines` built `engine-genomics-workbench-<version>.jar` in; the version is the
+`drishti.engines.version` pin of `pom.xml`. Name the console's part in its `plugins.dirs` setting (`<app-home>/console-plugins`).
 
 An install that already runs Banking keeps its own modules and distribution; install Genomics into **its own** framework folder.
 
 ## 5. Configure
 
-- **The application.** Start the framework with this distribution file ([6](#6-start-and-verify)); it names the brand, the Research lens, the
+- **The application's settings.** `genomics.ini` (written by the install) layers between `base.ini` and `secrets.ini`: `python tools/drishti.py --app genomics ...` reads
+  `base.ini`, `genomics.ini`, `secrets.ini` of `DRISHTI_ENVS`, later wins; a missing file stops the command and names it. The application writes only its own file.
+- **The application.** Start the framework with `--app genomics` ([6](#6-start-and-verify)): its distribution file names the brand, the Research lens, the
   Genomics Home and the roles that open it (`genomicist`, `geneticist`, `genomics-reader`). Copy the file and edit the copy to rebrand; the product
   name, owner and copyright come from it only.
 - **The module's own settings** (each setting, its default, its environment variable) are in [SETTINGS.md](SETTINGS.md), generated from the code.
@@ -150,18 +156,18 @@ An install that already runs Banking keeps its own modules and distribution; ins
 ## 6. Start, and verify
 
 ```bash
-# Linux and macOS (in the framework folder)
+# Linux and macOS (in the framework folder; DRISHTI_ENVS names the settings folder)
 cd "$DRISHTI_HOME"
-python3 tools/drishti.py start server --background --distribution <this repository>/distribution/drishti.genomics.yaml
-python3 tools/drishti.py start console --background --distribution <this repository>/distribution/drishti.genomics.yaml
+python3 tools/drishti.py --app genomics start server --background
+python3 tools/drishti.py --app genomics start console --background
 python3 tools/drishti.py status
 ```
 
 ```powershell
 # Windows PowerShell
 cd $env:DRISHTI_HOME
-py -3.13 tools\drishti.py start server --background --distribution <this repository>\distribution\drishti.genomics.yaml
-py -3.13 tools\drishti.py start console --background --distribution <this repository>\distribution\drishti.genomics.yaml
+py -3.13 tools\drishti.py --app genomics start server --background
+py -3.13 tools\drishti.py --app genomics start console --background
 py -3.13 tools\drishti.py status
 ```
 
@@ -199,15 +205,15 @@ loader's pages: [load-genomics-files](guides/loads/load-genomics-files.md), [Cli
 
 ## 8. Run as a service
 
-The framework's services run the application unchanged: the unit, task or agent is the framework's (section 8 of the framework release's `DEPLOYMENT_AND_QA_GUIDE.md`) with **one addition: the distribution file** on the start line.
+The framework's services run the application unchanged: the unit, task or agent is the framework's (section 8 of the framework release's `DEPLOYMENT_AND_QA_GUIDE.md`) with **one addition: `--app genomics`** on the start line (the framework then reads `base.ini`, `genomics.ini` and `secrets.ini` of `DRISHTI_ENVS`, which names the distribution file).
 
-- **Linux (systemd).** Run the framework's `drishti-server.service` and `drishti-console.service` through the command that takes the distribution: in each
-  unit's `ExecStart`, `tools/drishti.py start server --distribution <path to drishti.genomics.yaml>` (and `start console --distribution <path>`), with the
+- **Linux (systemd).** Run the framework's `drishti-server.service` and `drishti-console.service` with `DRISHTI_ENVS=<settings folder>` in `Environment=`: in each
+  unit's `ExecStart`, `tools/drishti.py --app genomics start server` (and `--app genomics start console`), with the
   secrets in `EnvironmentFile=`. Then `systemctl daemon-reload` and `systemctl restart drishti-server drishti-console`.
 - **Windows (a scheduled task, no service wrapper).** The task's argument is
-  `C:\drishti\tools\drishti.py start server --heap 4g --distribution C:\drishti-apps\genomics\distribution\drishti.genomics.yaml --env-file C:\drishti-secrets\drishti.env`,
-  run with `py -3.13` or the all-users Python; the console's task is the same with `start console`.
-- **macOS (launchd).** The framework's plist runs the jar; make the plist's `ProgramArguments` run `tools/drishti.py start server --distribution <path>` (the console's the same with `start console`) under the
+  `C:\drishti\tools\drishti.py --app genomics start server --heap 4g --env-file C:\drishti-secrets\drishti.env`,
+  run with `py -3.13` or the all-users Python and `DRISHTI_ENVS` set for the task; the console's task is the same with `start console`.
+- **macOS (launchd).** The framework's plist runs the jar; make the plist's `ProgramArguments` run `tools/drishti.py --app genomics start server` (the console's the same with `start console`; `DRISHTI_ENVS` in `EnvironmentVariables`) under the
   Python of the install, then `launchctl unload` and `launchctl load` the plist.
 
 ## 9. Upgrade
@@ -217,20 +223,20 @@ changed** (its own upgrade steps), then the application. Your data is never migr
 contract says so in `RELEASE_NOTES.md`.
 
 1. Back up the lake: stop the framework, copy `<data>/delta/genomicslake` (and the data folder's `identity/` if security is on).
-2. Keep the old package: `mkdir <home>/modules.previous` **outside `modules/`**, and move `genomics-<old>.dmod` and its `.sha256` there (a second
-   `.dmod` left in `modules/` would be loaded too). Do the same for the old engine jar from `lib/engines/` into `lib/engines.previous/`.
-3. Build the new release ([3](#3-build-the-module)) at its tag, verify it, copy the new `.dmod` and engine jar in ([4](#4-install-it-into-the-framework)).
+2. Keep the old package: `mkdir <app-home>.previous`, and copy `<app-home>/modules`, `engines` and `distribution` there (a second `.dmod` left in
+   `<app-home>/modules` would be loaded too; `install` replaces the engine jar, and the package is replaced by the same name only when the version is the same).
+3. Build the new release ([3](#3-build-the-module)) at its tag, verify it, and run `tools/app.py install` again with the same `--app-home` ([4](#4-install-it-into-the-framework)):
+   it rewrites `genomics.ini` whole. Remove the old `genomics-<old>.dmod` from `<app-home>/modules` first when the version changed.
 4. Start ([6](#6-start-and-verify)) and run the checks of that section.
 
 On a cluster, upgrade node by node as the framework's rolling upgrade says; every node needs the same `.dmod` and engine jar.
 
 ## 10. Roll back
 
-Stop the framework, move the new `genomics-<new>.dmod` and engine jar out of `modules/` and `lib/engines/`, move the old ones back from
-`modules.previous` and `lib/engines.previous`, and start ([6](#6-start-and-verify)). If the upgrade changed the lake, put the backup copy of
+Stop the framework, put `<app-home>.previous` back as `<app-home>` (and run `tools/app.py install` of the old release if `genomics.ini` must name another folder), and start ([6](#6-start-and-verify)). If the upgrade changed the lake, put the backup copy of
 `genomicslake` back first. Nothing else needs undoing: the application keeps no state outside the lake and the framework's data folder.
 
-To remove Genomics altogether: stop, take the `.dmod` and the engine jar out, start the framework without this distribution file.
+To remove Genomics altogether: stop, delete `<app-home>` and `<settings folder>/genomics.ini`, start the framework without `--app genomics`.
 
 ## 11. When something stops
 
