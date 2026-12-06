@@ -43,7 +43,7 @@ binding-hint:
   - ACTIVITY
   - STATUS
   test-data:
-  - data/testdata/protein-engineering/design
+  - testdata/protein-engineering/design
 fields:
 - name: DESIGN_ID
   type: id

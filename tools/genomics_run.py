@@ -16,11 +16,11 @@
 """Load your own genomics files: VCF files and gene, sample and cohort tables you drop in a folder, checked against the genomics contracts and
 loaded into the genomics lake by the kinds' names (variant, sample, gene, cohort). No conversion by hand.
 
-    python3 tools/loaders/genomics/genomics_run.py --dry-run                 read the drop folder, check, say what would load; nothing changes
-    python3 tools/loaders/genomics/genomics_run.py                           check, write the dated files, load into genomicslake (java)
-    python3 tools/loaders/genomics/genomics_run.py trio.vcf.gz genes.csv --date 2026-11-26      named files instead of the drop folder
-    python3 tools/loaders/genomics/genomics_run.py --load inbox              hand the day to the data inbox (the server loads it)
-    python3 tools/loaders/genomics/genomics_run.py --load none               write and check the files only
+    python3 tools/genomics_run.py --dry-run                 read the drop folder, check, say what would load; nothing changes
+    python3 tools/genomics_run.py                           check, write the dated files, load into genomicslake (java)
+    python3 tools/genomics_run.py trio.vcf.gz genes.csv --date 2026-11-26      named files instead of the drop folder
+    python3 tools/genomics_run.py --load inbox              hand the day to the data inbox (the server loads it)
+    python3 tools/genomics_run.py --load none               write and check the files only
 
 Windows: py -3.13 tools\\loaders\\genomics\\genomics_run.py ... (the same arguments).
 
@@ -54,7 +54,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 import os  # noqa: E402
-FRAMEWORK = Path(os.environ.get("DRISHTI_FRAMEWORK") or os.environ.get("DRISHTI_HOME") or HERE.parent.parent / "drishti")   # the framework install or checkout
+sys.path.insert(0, str(HERE.parent / "tools"))
+import fw as _fw  # noqa: E402  (the framework install: DRISHTI_FRAMEWORK, a clear stop when unset)
+FRAMEWORK = _fw.framework()   # the framework install or checkout
 sys.path[:0] = [str(HERE), str(FRAMEWORK / "tools" / "loaders" / "common")]
 import genomics_kit as G  # noqa: E402
 import pullkit as K  # noqa: E402

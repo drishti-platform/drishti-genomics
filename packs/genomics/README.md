@@ -44,7 +44,7 @@ sources:
   licence: Yours (the demo data is proprietary and part of Drishti)
   internal-only: false
   used-for: variant, sample, gene, cohort
-refresh: python3 tools/loaders/genomics/genomics_run.py
+refresh: python3 tools/genomics_run.py
 generated-by: tools/packgen/genomics_module/make.py
 ---
 # The genomics pack
@@ -53,9 +53,9 @@ generated-by: tools/packgen/genomics_module/make.py
 
 ## What it is
 
-The four kinds the genomics module's screens read: `variant`, `sample`, `gene` and `cohort`. They are the tables `genomics.variant`, `genomics.sample`, `genomics.gene` and `genomics.cohort` of the lake `genomicslake` (`modules/genomics/lakes/genomicslake.yaml`), served by the Delta connector `genomics-store`. The module opens no VCF file: your files go through the genomics loader (`tools/loaders/genomics`) into the lake, and the module reads the lake.
+The four kinds the genomics module's screens read: `variant`, `sample`, `gene` and `cohort`. They are the tables `genomics.variant`, `genomics.sample`, `genomics.gene` and `genomics.cohort` of the lake `genomicslake` (`lakes/genomicslake.yaml`), served by the Delta connector `genomics-store`. The module opens no VCF file: your files go through the genomics loader (`tools/loaders/genomics`) into the lake, and the module reads the lake.
 
-The demo data is `data/testdata/genomics/<kind>/` (the module's synthetic samples: 120 variants, 24 samples in two cohorts, eight genes), written by `python3 tools/packgen/genomics_module/make.py` and built into `genomicslake` by `drishti.py lake demo`.
+The demo data is `testdata/genomics/<kind>/` (the module's synthetic samples: 120 variants, 24 samples in two cohorts, eight genes), written by `python3 tools/packgen/genomics_module/make.py` and built into `genomicslake` by `drishti.py lake demo`.
 
 ## Data structures
 
@@ -150,11 +150,11 @@ Settings (environment variables) its connectors read: `DRISHTI_LAKE_ENABLED`.
 
 ## Refreshing the data
 
-Your own data: drop your VCF files and gene, sample or cohort tables in the loader's inbox and run `python3 tools/loaders/genomics/genomics_run.py` (the guide *Load your own genomics files*); the module reads the new rows at most a minute later. The demo data: `python3 tools/packgen/genomics_module/make.py` writes `data/testdata/genomics`, and `python3 tools/drishti.py lake demo` builds it into the lake.
+Your own data: drop your VCF files and gene, sample or cohort tables in the loader's inbox and run `python3 tools/genomics_run.py` (the guide *Load your own genomics files*); the module reads the new rows at most a minute later. The demo data: `python3 tools/packgen/genomics_module/make.py` writes `testdata/genomics`, and `python3 tools/drishti.py lake demo` builds it into the lake.
 
-The data feed `clinvar` (modules/genomics/feeds/clinvar.yaml) pulls `variant`: `python3 tools/drishti.py feed run clinvar` fetches them daily into `data/datafeeds/clinvar/<date>/` and loads them into the lake `genomicslake`; `--dry-run` says what it would fetch, changing nothing; `feed status` shows the last runs. The External data feeds guide (docs/guides/WORLD_DATA_GUIDE.md) has the schedule entries for Linux and Windows.
+The data feed `clinvar` (feeds/clinvar.yaml) pulls `variant`: `python3 tools/drishti.py feed run clinvar` fetches them daily into `data/datafeeds/clinvar/<date>/` and loads them into the lake `genomicslake`; `--dry-run` says what it would fetch, changing nothing; `feed status` shows the last runs. The External data feeds guide (docs/guides/WORLD_DATA_GUIDE.md) has the schedule entries for Linux and Windows.
 
-The data feed `ensembl` (modules/genomics/feeds/ensembl.yaml) pulls `gene`: `python3 tools/drishti.py feed run ensembl` fetches them daily into `data/datafeeds/ensembl/<date>/` and loads them into the lake `genomicslake`; `--dry-run` says what it would fetch, changing nothing; `feed status` shows the last runs. The External data feeds guide (docs/guides/WORLD_DATA_GUIDE.md) has the schedule entries for Linux and Windows.
+The data feed `ensembl` (feeds/ensembl.yaml) pulls `gene`: `python3 tools/drishti.py feed run ensembl` fetches them daily into `data/datafeeds/ensembl/<date>/` and loads them into the lake `genomicslake`; `--dry-run` says what it would fetch, changing nothing; `feed status` shows the last runs. The External data feeds guide (docs/guides/WORLD_DATA_GUIDE.md) has the schedule entries for Linux and Windows.
 
 The pack's files are written by `tools/packgen/genomics_module/make.py`; its `--check` fails when the committed files differ from what it would write.
 

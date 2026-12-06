@@ -46,6 +46,11 @@ DRISHTI_HOME=$DRISHTI_HOME python3 -m pytest -q tests/test_start.py             
 [QA](docs/QA_GUIDE.md) (the suites, what green looks like, the manual checks), [IDE](docs/IDE_GUIDE.md) (IntelliJ IDEA, PyCharm and VS Code, with the launchers in
 `run-configs/` and `drishti-genomics.code-workspace`); each also as a PDF beside it.
 
+> **What the install touches.** It places **only packaged artefacts** into the framework install's plug-in slots: the `.dmod` into `modules/` and the
+> engine jar into `lib/engines/`. Nothing else of the framework install is changed (`drishti.py module install` also writes `modules/first-party.yaml`;
+> a plain copy leaves it). The console part is read from the application's own folder: name it in the console's `plugins.dirs` (a list),
+> `--console-plugins <app folder>`. In i9f the application gets its own folders and never touches the framework install.
+
 To run it: place the packed module (`module.yaml` and its `.dmod`, packed against the install's exec jar) in `<home>/modules`, place
 `engine-genomics-workbench-<version>.jar` in `<home>/lib/engines` (the pin is `drishti.engines.version` in `pom.xml`), select
 `distribution/drishti.genomics.yaml` and start the framework (`python tools/drishti.py start server`, `start console`). **Genomics and Banking never

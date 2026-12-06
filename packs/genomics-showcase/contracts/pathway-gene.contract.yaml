@@ -40,7 +40,7 @@ binding-hint:
   - GENE
   - ROLE_IN_PATHWAY
   test-data:
-  - data/testdata/genomics-showcase/pathway-gene
+  - testdata/genomics-showcase/pathway-gene
 fields:
 - name: PATHWAY_GENE_ID
   type: id

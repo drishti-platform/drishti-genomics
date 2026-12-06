@@ -13,7 +13,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # Genomics showcase · a pack of the genomics module. Synthetic and seeded: the genes,
-# proteins, patients and designs are invented. Its data is the committed snapshot data/testdata/genomics-showcase/<kind>/
+# proteins, patients and designs are invented. Its data is the committed snapshot testdata/genomics-showcase/<kind>/
 # (tools/packgen/genomics_showcase/make.py writes it), built into the demo lake by `drishti.py lake demo` and served by the Delta
 # connector genomics-showcase-store. Written by the generator from tools/packgen/genomics_showcase/spec.py: edit that, not this file.
 pack: genomics-showcase
@@ -260,7 +260,7 @@ connectors:
           search: true
         study-variant:
           search: true
-      lake: demo
+      lake: genomics-showcase
       lake-tables: genomics-showcase.study-gene,genomics-showcase.study-sample,genomics-showcase.study-variant,genomics-showcase.variant-call,genomics-showcase.association,genomics-showcase.cnv-segment,genomics-showcase.pathway-gene
 routes:
   study-gene: genomics-showcase-store

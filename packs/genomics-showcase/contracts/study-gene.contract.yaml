@@ -43,7 +43,7 @@ binding-hint:
   - DRIVER
   - ALTERED_SAMPLES
   test-data:
-  - data/testdata/genomics-showcase/study-gene
+  - testdata/genomics-showcase/study-gene
 fields:
 - name: GENE
   type: id

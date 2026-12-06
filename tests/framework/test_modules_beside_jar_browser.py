@@ -37,8 +37,9 @@ from pathlib import Path
 import pytest
 
 APP = Path(__file__).resolve().parents[2]          # this repository: the genomics module (module.yaml at its top) and its built package
-_FW = os.environ.get("DRISHTI_FRAMEWORK") or os.environ.get("DRISHTI_HOME")
-ROOT = Path(_FW) if _FW else APP.parent / "drishti"   # the framework install the servers run from (tools/, lib/, modules/)
+sys.path.insert(0, str(APP / "tools"))
+import fw as _fw  # noqa: E402
+ROOT = _fw.framework()   # the framework install the servers run from (tools/, lib/, modules/): DRISHTI_FRAMEWORK, a clear stop when unset
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "launch"))
 import javacmd  # noqa: E402

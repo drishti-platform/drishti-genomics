@@ -38,7 +38,7 @@ binding-hint:
   - ROUND
   - METHOD
   test-data:
-  - data/testdata/protein-engineering/design-round
+  - testdata/protein-engineering/design-round
 fields:
 - name: ROUND_ID
   type: id

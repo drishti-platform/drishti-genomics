@@ -40,7 +40,7 @@ binding-hint:
   - SECONDARY
   - ACTIVE_SITE
   test-data:
-  - data/testdata/protein-engineering/residue
+  - testdata/protein-engineering/residue
 fields:
 - name: RESIDUE_ID
   type: id

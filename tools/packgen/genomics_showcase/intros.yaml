@@ -34,7 +34,7 @@ genomics-showcase:
         page; linked fields (a variant's gene, a call's sample) open their kinds. The showcase's screens (association plot, cohort matrix, map of
         samples, variant lollipop) are drawn from these kinds.
       Refreshing the data: |-
-        Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`data/testdata/genomics-showcase/`) from
+        Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`testdata/genomics-showcase/`) from
         a seed, the same bytes every time; `drishti.py lake demo --only genomics-showcase` builds it into the demo lake.
 protein-engineering:
   intro:
@@ -57,5 +57,5 @@ protein-engineering:
         record page; linked fields open their kinds. The workbench's screens (scan heatmap, structure, design campaign, leaderboard) are drawn
         from these kinds.
       Refreshing the data: |-
-        Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`data/testdata/protein-engineering/`) from
+        Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`testdata/protein-engineering/`) from
         a seed, the same bytes every time; `drishti.py lake demo --only protein-engineering` builds it into the demo lake.

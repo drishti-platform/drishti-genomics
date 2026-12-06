@@ -13,8 +13,8 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 
-# The genomics lake (the genomics loader: tools/loaders/genomics/README.md): the variant, gene, sample and cohort tables of the genomics module's
-# kinds (modules/genomics/packs/genomics/contracts), filled by the clinvar and ensembl feeds and by genomics_run.py (your own VCF and gene and
+# The genomics lake (the genomics loader: docs/loaders/genomics.md): the variant, gene, sample and cohort tables of the genomics module's
+# kinds (packs/genomics/contracts), filled by the clinvar and ensembl feeds and by genomics_run.py (your own VCF and gene and
 # sample tables). Tables are known by these names; where they live is the root below (the data folder's delta/genomicslake), nothing else.
 lake: genomicslake
 format: delta
@@ -27,14 +27,14 @@ tables:
     id: VARIANT_ID
     promote: [CHROM, POS, REF, ALT, GENE, IMPACT, CONSEQUENCE]
     retention: 260
-  genomics.clinvar-variant:         # the clinvar feed's variants (modules/genomics/feeds/clinvar.yaml); the module's Home reads them by this name
+  genomics.clinvar-variant:         # the clinvar feed's variants (feeds/clinvar.yaml); the module's Home reads them by this name
     uri: "${lake.root}/genomics/clinvar-variant"
     format: delta
     kind: variant
     id: VARIANT_ID
     promote: [CHROM, POS, REF, ALT, GENE, IMPACT, CONSEQUENCE]
     retention: 260
-  genomics.ensembl-gene:            # the ensembl feed's genes (modules/genomics/feeds/ensembl.yaml)
+  genomics.ensembl-gene:            # the ensembl feed's genes (feeds/ensembl.yaml)
     uri: "${lake.root}/genomics/ensembl-gene"
     format: delta
     kind: gene

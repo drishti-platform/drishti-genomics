@@ -13,7 +13,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 
-# The ensembl feed (tools/loaders/genomics/README.md): Ensembl gene annotations of a gene panel. Class: tools/loaders/genomics/ensembl.py.
+# The ensembl feed (docs/loaders/genomics.md): Ensembl gene annotations of a gene panel. Class: feeds/ensembl.py.
 # Run: python3 tools/drishti.py feed run ensembl   (Windows: py -3.13 tools\drishti.py feed run ensembl)
 feed: ensembl
 title: Ensembl gene annotations of a gene panel

@@ -293,14 +293,14 @@ Settings (environment variables) its connectors read: `DRISHTI_LAKE_ENABLED`.
 
 ## Refreshing the data
 
-Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`data/testdata/protein-engineering/`) from
+Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`testdata/protein-engineering/`) from
 a seed, the same bytes every time; `drishti.py lake demo --only protein-engineering` builds it into the demo lake.
 
 The pack's files are written by `tools/packgen/genomics_showcase/make.py`; its `--check` fails when the committed files differ from what it would write.
 
 ## Data contracts
 
-Every kind of the pack has a data contract: a YAML file beside the pack (`modules/genomics/packs/protein-engineering/contracts/<kind>.contract.yaml`, checked against `tools/contracts.schema.json`) that says what one record is, its key, how it is stored and dated, and every field with its type, presence, unit and meaning. The contracts are published on [docs/contracts/packs/protein-engineering.md](../../docs/contracts/packs/protein-engineering.md) and each kind's example (a real record of the test data, every field explained) on docs/contracts/packs; this README links them and copies neither. Check them against the pack and its data with `python3 tools/contracts.py check` (or `drishti.py contract check`); show one with `python3 tools/contracts.py show <MNEMONIC>`.
+Every kind of the pack has a data contract: a YAML file beside the pack (`packs/protein-engineering/contracts/<kind>.contract.yaml`, checked against `tools/contracts.schema.json`) that says what one record is, its key, how it is stored and dated, and every field with its type, presence, unit and meaning. The contracts are published on [docs/contracts/packs/protein-engineering.md](../../docs/contracts/packs/protein-engineering.md) and each kind's example (a real record of the test data, every field explained) on docs/contracts/packs; this README links them and copies neither. Check them against the pack and its data with `python3 tools/contracts.py check` (or `drishti.py contract check`); show one with `python3 tools/contracts.py show <MNEMONIC>`.
 
 | Command | Kind | Class | Key | Grain | Contract | Example |
 |---|---|---|---|---|---|---|
@@ -320,23 +320,23 @@ Where each kind's data comes from, how it reaches the lake and how to check it. 
 
 | Command | Kind | Origin | How it reaches Drishti |
 |---|---|---|---|
-| `PROT` | `protein` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `data/testdata/protein-engineering/protein/` → `lake demo` → connector `protein-engineering-store` |
-| `RESIDUE` | `residue` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `data/testdata/protein-engineering/residue/` → `lake demo` → connector `protein-engineering-store` |
-| `CONTACT` | `residue-contact` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `data/testdata/protein-engineering/residue-contact/` → `lake demo` → connector `protein-engineering-store` |
-| `DMS` | `dms-score` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `data/testdata/protein-engineering/dms-score/` → `lake demo` → connector `protein-engineering-store` |
-| `DESIGN` | `design` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `data/testdata/protein-engineering/design/` → `lake demo` → connector `protein-engineering-store` |
-| `DMUT` | `design-mutation` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `data/testdata/protein-engineering/design-mutation/` → `lake demo` → connector `protein-engineering-store` |
-| `DROUND` | `design-round` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `data/testdata/protein-engineering/design-round/` → `lake demo` → connector `protein-engineering-store` |
+| `PROT` | `protein` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `testdata/protein-engineering/protein/` → `lake demo` → connector `protein-engineering-store` |
+| `RESIDUE` | `residue` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `testdata/protein-engineering/residue/` → `lake demo` → connector `protein-engineering-store` |
+| `CONTACT` | `residue-contact` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `testdata/protein-engineering/residue-contact/` → `lake demo` → connector `protein-engineering-store` |
+| `DMS` | `dms-score` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `testdata/protein-engineering/dms-score/` → `lake demo` → connector `protein-engineering-store` |
+| `DESIGN` | `design` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `testdata/protein-engineering/design/` → `lake demo` → connector `protein-engineering-store` |
+| `DMUT` | `design-mutation` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `testdata/protein-engineering/design-mutation/` → `lake demo` → connector `protein-engineering-store` |
+| `DROUND` | `design-round` | synthetic: `python3 tools/packgen/genomics_showcase/make.py` | `testdata/protein-engineering/design-round/` → `lake demo` → connector `protein-engineering-store` |
 
 ### Generators
 
 | Generator | Writes | Check |
 |---|---|---|
-| `python3 tools/packgen/genomics_showcase/make.py` | the genomics module's showcase, 200,000 invented rows from one seed (a cohort of 1,500 patients, an invented gene and protein, a design campaign) into data/testdata/genomics-showcase/<kind>/ and data/testdata/protein-engineering/<kind>/ | `python3 tools/packgen/genomics_showcase/make.py --check` |
+| `python3 tools/packgen/genomics_showcase/make.py` | the genomics module's showcase, 200,000 invented rows from one seed (a cohort of 1,500 patients, an invented gene and protein, a design campaign) into testdata/genomics-showcase/<kind>/ and testdata/protein-engineering/<kind>/ | `python3 tools/packgen/genomics_showcase/make.py --check` |
 
 ### Into the lake, checking, offline
 
-- **The lake.** `python3 tools/drishti.py lake demo` reads `data/testdata/testdata.yaml` and writes every dataset (test data, the committed public-data snapshots) into `<data>/delta/<domain>/<kind>/`, where the pack's Delta connector serves it; a computed kind needs nothing loaded. `lake build` loads your own large JSON exports the same way (Command line).
+- **The lake.** `python3 tools/drishti.py lake demo` reads `testdata/testdata.yaml` and writes every dataset (test data, the committed public-data snapshots) into `<data>/delta/<domain>/<kind>/`, where the pack's Delta connector serves it; a computed kind needs nothing loaded. `lake build` loads your own large JSON exports the same way (Command line).
 - **Checking.** `python3 tools/contracts.py check` compares every contract with the pack and its data; each generator's `--check` (above) fails when the committed files differ from what it would write; in the console, `<MNEMONIC> <GO>` lists a kind and the pack's code opens its overview with the count of each kind.
 - **Offline.** Everything committed works without a network: the test data and the public-data snapshots are in the repository and `lake demo` reads only them. A data feed runs offline from its download cache (`--offline`); a connector that reaches the internet (news, yfinance, the public-data feeds) is off as shipped and never starts on a machine configured offline (`drishti.offline.plugins`).
 

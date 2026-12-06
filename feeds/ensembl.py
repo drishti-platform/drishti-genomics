@@ -36,7 +36,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 import os  # noqa: E402
-FRAMEWORK = Path(os.environ.get("DRISHTI_FRAMEWORK") or os.environ.get("DRISHTI_HOME") or HERE.parent.parent / "drishti")   # the framework install or checkout
+sys.path.insert(0, str(HERE.parent / "tools"))
+import fw as _fw  # noqa: E402  (the framework install: DRISHTI_FRAMEWORK, a clear stop when unset)
+FRAMEWORK = _fw.framework()   # the framework install or checkout
 sys.path[:0] = [str(HERE), str(FRAMEWORK / "tools" / "loaders" / "common")]
 import feedbase as FB  # noqa: E402
 import genomics_kit as G  # noqa: E402

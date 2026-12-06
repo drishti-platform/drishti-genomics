@@ -10,7 +10,14 @@
 # file, via any medium, is strictly prohibited except with the express prior
 # written permission of the copyright holder.
 #
-# The demo-lake tables of the genomics showcase (removed from the framework config/lakes/demo.yaml): merged into the demo lake file of an install that runs this application.
+
+# The genomics showcase's lake: the seven tables of the genomics-showcase pack and the seven of the protein-engineering pack (synthetic, seeded;
+# the committed snapshot testdata/<pack>/<kind>/, built by `drishti.py lake demo --lake-name genomics-showcase`). This application's own lake: nothing
+# here is merged into a framework file.
+lake: genomics-showcase
+format: delta
+root: ${lake.data.dir:${drishti.data.dir}}/delta/genomics-showcase
+defaults: {load-mode: replace}
 tables:
   genomics-showcase.study-gene:
     uri: "${lake.root}/genomics-showcase/study-gene"
@@ -96,11 +103,3 @@ tables:
     contract: design-round@1
     promote: [ROUND_ID, PROTEIN, ROUND, METHOD]
     id: ROUND_ID
-  genomics.gene: {uri: "${lake.root}/genomics/gene", format: delta}
-  genomics.variant: {uri: "${lake.root}/genomics/variant", format: delta}
-  genomics.protein: {uri: "${lake.root}/genomics/protein", format: delta, contract: protein@1}
-  genomics.pathway: {uri: "${lake.root}/genomics/pathway", format: delta}
-  genomics.sample: {uri: "${lake.root}/genomics/sample", format: delta}
-  genomics.sequencing-run: {uri: "${lake.root}/genomics/sequencing-run", format: delta}
-  genomics.expression-study: {uri: "${lake.root}/genomics/expression-study", format: delta}
-  genomics.clinical-trial: {uri: "${lake.root}/genomics/clinical-trial", format: delta}

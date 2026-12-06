@@ -39,7 +39,7 @@ binding-hint:
   - ROUND
   - POS
   test-data:
-  - data/testdata/protein-engineering/design-mutation
+  - testdata/protein-engineering/design-mutation
 fields:
 - name: DESIGN_MUTATION_ID
   type: id

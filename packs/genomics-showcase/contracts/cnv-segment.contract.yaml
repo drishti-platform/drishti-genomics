@@ -42,7 +42,7 @@ binding-hint:
   - CALL
   - GENE
   test-data:
-  - data/testdata/genomics-showcase/cnv-segment
+  - testdata/genomics-showcase/cnv-segment
 fields:
 - name: SEGMENT_ID
   type: id

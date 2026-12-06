@@ -14,7 +14,7 @@
 
 # Genomics · the genomics module's own pack: variants, samples, genes and cohorts. The module's screens (variants, genes with the lollipop, cohorts, the
 # Home's cards) read these four kinds through the connector below, from the genomics lake; the files a person has (VCF, gene, sample and cohort
-# tables) and the public feeds reach the lake through the genomics loader (tools/loaders/genomics), never through the module.
+# tables) and the public feeds reach the lake through the genomics loader (tools/genomics_run.py), never through the module.
 pack: genomics
 domain: genomics
 version: 1.0.0
@@ -23,7 +23,7 @@ title: Genomics
 description: >-
   Variants (one row per position and alternate allele), the samples that carry them, the genes they fall in and the cohorts the samples belong
   to. The rows come from the genomics lake (genomicslake): the loader reads your VCF files and gene, sample and cohort tables into it, and its
-  synthetic demo data (data/testdata/genomics) is built into it by lake demo.
+  synthetic demo data (testdata/genomics) is built into it by lake demo.
 kinds: [variant, sample, gene, cohort, clinvar-variant, ensembl-gene]
 connectors:
   genomics-store:

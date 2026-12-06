@@ -113,6 +113,11 @@ Try the module alone before you install it, on a free port and a temporary data 
 
 Stop the framework first if it runs (`python3 tools/drishti.py stop all` in `<home>`). Then place the two files; nothing else of the framework changes.
 
+> **What the install touches.** It places **only packaged artefacts** into the framework install's plug-in slots: the `.dmod` into `modules/` and the
+> engine jar into `lib/engines/`. Nothing else of the framework install is changed (`drishti.py module install` also writes `modules/first-party.yaml`;
+> a plain copy leaves it). The console part is read from the application's own folder: name it in the console's `plugins.dirs` (a list),
+> `--console-plugins <app folder>`. In i9f the application gets its own folders and never touches the framework install.
+
 ```bash
 # Linux and macOS
 cp java/genomics/target/dmod/genomics-0.1.0.dmod       "$DRISHTI_HOME/modules/"

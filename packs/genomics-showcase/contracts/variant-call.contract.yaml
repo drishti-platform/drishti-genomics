@@ -43,7 +43,7 @@ binding-hint:
   - GENOTYPE
   - VAF
   test-data:
-  - data/testdata/genomics-showcase/variant-call
+  - testdata/genomics-showcase/variant-call
 fields:
 - name: CALL_ID
   type: id

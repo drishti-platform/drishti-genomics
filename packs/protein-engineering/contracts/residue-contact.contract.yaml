@@ -39,7 +39,7 @@ binding-hint:
   - POS_A
   - POS_B
   test-data:
-  - data/testdata/protein-engineering/residue-contact
+  - testdata/protein-engineering/residue-contact
 fields:
 - name: CONTACT_ID
   type: id

@@ -17,7 +17,7 @@
 
 # Data contracts of the genomics-showcase pack
 
-One section per command of the pack: the shape of its data, how it is stored and checked, and what a person still has to confirm. The rules every contract shares are in the contracts README; the index of every command is packs/README.md. The pack's README, [modules/genomics/packs/genomics-showcase/README.md](../../../packs/genomics-showcase/README.md), links each kind here and to its example (tools/packgen/common/guide_data.py) next to where each kind's data comes from (*Data retrieval*).
+One section per command of the pack: the shape of its data, how it is stored and checked, and what a person still has to confirm. The rules every contract shares are in the contracts README; the index of every command is packs/README.md. The pack's README, [packs/genomics-showcase/README.md](../../../packs/genomics-showcase/README.md), links each kind here and to its example (tools/packgen/common/guide_data.py) next to where each kind's data comes from (*Data retrieval*).
 
 | Command | Kind | Class | Status | Fields | To review |
 |---|---|---|---|---|---|
@@ -46,7 +46,7 @@ One gene of the synthetic genome: where it sits, what it does, how long its prot
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `genomics-showcase.study-gene`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `GENE`, `CHROM`, `START`, `END`, `ROLE`, `PROTEIN_LENGTH`, `DRIVER`, `ALTERED_SAMPLES` |
-| Test data | data/testdata/genomics-showcase/study-gene |
+| Test data | testdata/genomics-showcase/study-gene |
 
 **Fields**
 
@@ -76,7 +76,7 @@ One gene of the synthetic genome: where it sits, what it does, how long its prot
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-genomics-showcase-study-gene"></a>
-**Example: `data/testdata/genomics-showcase/study-gene`**
+**Example: `testdata/genomics-showcase/study-gene`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -113,7 +113,7 @@ One patient's sample of the 1,500 of cohort ONC-1: the clinical tracks, the resp
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `genomics-showcase.study-sample`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `SAMPLE_ID`, `COHORT`, `TUMOUR_TYPE`, `STAGE`, `RESPONSE`, `TOXICITY`, `RELAPSE`, `CLUSTER` |
-| Test data | data/testdata/genomics-showcase/study-sample |
+| Test data | testdata/genomics-showcase/study-sample |
 
 **Fields**
 
@@ -150,7 +150,7 @@ One patient's sample of the 1,500 of cohort ONC-1: the clinical tracks, the resp
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-genomics-showcase-study-sample"></a>
-**Example: `data/testdata/genomics-showcase/study-sample`**
+**Example: `testdata/genomics-showcase/study-sample`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -188,7 +188,7 @@ One variant site of the synthetic genome: its place, the change it makes to the 
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `genomics-showcase.study-variant`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `VARIANT_ID`, `GENE`, `CHROM`, `POS`, `CONSEQUENCE`, `IMPACT`, `PROTEIN_POS`, `CARRIERS` |
-| Test data | data/testdata/genomics-showcase/study-variant |
+| Test data | testdata/genomics-showcase/study-variant |
 
 **Fields**
 
@@ -223,7 +223,7 @@ One variant site of the synthetic genome: its place, the change it makes to the 
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-genomics-showcase-study-variant"></a>
-**Example: `data/testdata/genomics-showcase/study-variant`**
+**Example: `testdata/genomics-showcase/study-variant`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -261,7 +261,7 @@ One sample carrying one variant: the genotype, the fraction of reads that show i
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `genomics-showcase.variant-call`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `CALL_ID`, `SAMPLE_ID`, `VARIANT_ID`, `GENE`, `GENOTYPE`, `VAF` |
-| Test data | data/testdata/genomics-showcase/variant-call |
+| Test data | testdata/genomics-showcase/variant-call |
 
 **Fields**
 
@@ -292,7 +292,7 @@ One sample carrying one variant: the genotype, the fraction of reads that show i
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-genomics-showcase-variant-call"></a>
-**Example: `data/testdata/genomics-showcase/variant-call`**
+**Example: `testdata/genomics-showcase/variant-call`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -325,7 +325,7 @@ One variant tested against one trait: the p-value, its negative log, the effect 
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `genomics-showcase.association`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `TRAIT`, `CHROM`, `VARIANT_ID`, `GENE`, `NEG_LOG10_P`, `BETA` |
-| Test data | data/testdata/genomics-showcase/association |
+| Test data | testdata/genomics-showcase/association |
 
 **Fields**
 
@@ -359,7 +359,7 @@ One variant tested against one trait: the p-value, its negative log, the effect 
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-genomics-showcase-association"></a>
-**Example: `data/testdata/genomics-showcase/association`**
+**Example: `testdata/genomics-showcase/association`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -396,7 +396,7 @@ One stretch of a sample's genome with a copy number other than two: an amplifica
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `genomics-showcase.cnv-segment`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `SEGMENT_ID`, `SAMPLE_ID`, `CHROM`, `CALL`, `GENE` |
-| Test data | data/testdata/genomics-showcase/cnv-segment |
+| Test data | testdata/genomics-showcase/cnv-segment |
 
 **Fields**
 
@@ -427,7 +427,7 @@ One stretch of a sample's genome with a copy number other than two: an amplifica
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-genomics-showcase-cnv-segment"></a>
-**Example: `data/testdata/genomics-showcase/cnv-segment`**
+**Example: `testdata/genomics-showcase/cnv-segment`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -461,7 +461,7 @@ One gene in one biological pathway and the part it plays there. Twelve invented 
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `genomics-showcase.pathway-gene`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `PATHWAY_GENE_ID`, `PATHWAY`, `GENE`, `ROLE_IN_PATHWAY` |
-| Test data | data/testdata/genomics-showcase/pathway-gene |
+| Test data | testdata/genomics-showcase/pathway-gene |
 
 **Fields**
 
@@ -487,7 +487,7 @@ One gene in one biological pathway and the part it plays there. Twelve invented 
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-genomics-showcase-pathway-gene"></a>
-**Example: `data/testdata/genomics-showcase/pathway-gene`**
+**Example: `testdata/genomics-showcase/pathway-gene`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 

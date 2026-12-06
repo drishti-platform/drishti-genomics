@@ -45,7 +45,7 @@ binding-hint:
   - PROTEIN_POS
   - CARRIERS
   test-data:
-  - data/testdata/genomics-showcase/study-variant
+  - testdata/genomics-showcase/study-variant
 fields:
 - name: VARIANT_ID
   type: id

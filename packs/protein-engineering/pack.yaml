@@ -13,7 +13,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # Protein engineering showcase · a pack of the genomics module. Synthetic and seeded: the genes,
-# proteins, patients and designs are invented. Its data is the committed snapshot data/testdata/protein-engineering/<kind>/
+# proteins, patients and designs are invented. Its data is the committed snapshot testdata/protein-engineering/<kind>/
 # (tools/packgen/genomics_showcase/make.py writes it), built into the demo lake by `drishti.py lake demo` and served by the Delta
 # connector protein-engineering-store. Written by the generator from tools/packgen/genomics_showcase/spec.py: edit that, not this file.
 pack: protein-engineering
@@ -237,7 +237,7 @@ connectors:
           search: true
         design-round:
           search: true
-      lake: demo
+      lake: genomics-showcase
       lake-tables: protein-engineering.protein,protein-engineering.residue,protein-engineering.residue-contact,protein-engineering.dms-score,protein-engineering.design,protein-engineering.design-mutation,protein-engineering.design-round
 routes:
   protein: protein-engineering-store

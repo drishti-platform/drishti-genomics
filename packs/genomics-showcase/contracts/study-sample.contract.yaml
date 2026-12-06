@@ -45,7 +45,7 @@ binding-hint:
   - RELAPSE
   - CLUSTER
   test-data:
-  - data/testdata/genomics-showcase/study-sample
+  - testdata/genomics-showcase/study-sample
 fields:
 - name: SAMPLE_ID
   type: id

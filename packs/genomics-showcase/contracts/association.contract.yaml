@@ -44,7 +44,7 @@ binding-hint:
   - NEG_LOG10_P
   - BETA
   test-data:
-  - data/testdata/genomics-showcase/association
+  - testdata/genomics-showcase/association
 fields:
 - name: ASSOC_ID
   type: id

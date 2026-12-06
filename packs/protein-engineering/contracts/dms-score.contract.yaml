@@ -41,7 +41,7 @@ binding-hint:
   - ASSAY
   - SCORE
   test-data:
-  - data/testdata/protein-engineering/dms-score
+  - testdata/protein-engineering/dms-score
 fields:
 - name: SCORE_ID
   type: id

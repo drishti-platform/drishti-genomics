@@ -290,7 +290,7 @@ intro:
       of
 
       samples, variant lollipop) are drawn from these kinds.'
-    Refreshing the data: 'Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`data/testdata/genomics-showcase/`)
+    Refreshing the data: 'Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`testdata/genomics-showcase/`)
       from
 
       a seed, the same bytes every time; `drishti.py lake demo --only genomics-showcase` builds it into the demo lake.'

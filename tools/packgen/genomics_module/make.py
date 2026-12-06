@@ -12,10 +12,10 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """The genomics module's own tables (variant, sample, gene) as committed test data: the module's synthetic samples
-(modules/genomics/data/samples: two VCF files and gene.jsonl), read by the genomics loader's own readers (tools/loaders/genomics/genomics_kit.py:
+(data/samples: two VCF files and gene.jsonl), read by the genomics loader's own readers (feeds/genomics_kit.py:
 the same checks and the same rows as `genomics_run.py` writes), so the demo lake `genomicslake` holds what a site's own files would give.
 
-    python3 tools/packgen/genomics_module/make.py            write data/testdata/genomics/<kind>/<kind>.<date>.jsonl.gz and its testdata.yaml entries
+    python3 tools/packgen/genomics_module/make.py            write testdata/genomics/<kind>/<kind>.<date>.jsonl.gz and its testdata.yaml entries
     python3 tools/packgen/genomics_module/make.py --check    fail if what would be written differs from what is committed
 
 `drishti.py lake demo` builds them into genomicslake (genomics.variant, genomics.sample, genomics.gene); the module's screens read that lake through
@@ -29,11 +29,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SAMPLES = ROOT / "modules" / "genomics" / "data" / "samples"
-sys.path.insert(0, str(ROOT / "tools" / "testdata"))
-sys.path.insert(0, str(ROOT / "tools" / "loaders" / "genomics"))
+SAMPLES = ROOT / "data" / "samples"
+sys.path.insert(0, str(ROOT / "feeds"))                                  # the genomics kit (readers and checks) is this repository's
+sys.path.insert(0, str(ROOT / "tools" / "packgen" / "genomics_showcase"))
 import genomics_kit as G  # noqa: E402
-import publicsnap as SNAP  # noqa: E402
+import snaptargets as SNAP  # noqa: E402  (the framework's snapshot writer with this application's packs registered)
 
 PACK = "genomics"
 
@@ -64,7 +64,7 @@ def documents() -> dict[str, dict[str, dict]]:
 def main(argv: list) -> int:
     ap = argparse.ArgumentParser(description="Write or check the genomics module's own test data.")
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--testdata", type=Path, default=SNAP.TESTDATA)
+    ap.add_argument("--testdata", type=Path, default=ROOT / "testdata", help="the test data folder (default testdata/)")
     a = ap.parse_args(argv)
     docs = documents()
     if a.check:

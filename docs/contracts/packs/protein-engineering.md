@@ -17,7 +17,7 @@
 
 # Data contracts of the protein-engineering pack
 
-One section per command of the pack: the shape of its data, how it is stored and checked, and what a person still has to confirm. The rules every contract shares are in the contracts README; the index of every command is packs/README.md. The pack's README, [modules/genomics/packs/protein-engineering/README.md](../../../packs/protein-engineering/README.md), links each kind here and to its example (tools/packgen/common/guide_data.py) next to where each kind's data comes from (*Data retrieval*).
+One section per command of the pack: the shape of its data, how it is stored and checked, and what a person still has to confirm. The rules every contract shares are in the contracts README; the index of every command is packs/README.md. The pack's README, [packs/protein-engineering/README.md](../../../packs/protein-engineering/README.md), links each kind here and to its example (tools/packgen/common/guide_data.py) next to where each kind's data comes from (*Data retrieval*).
 
 | Command | Kind | Class | Status | Fields | To review |
 |---|---|---|---|---|---|
@@ -46,7 +46,7 @@ One invented protein: its sequence, family and active site. Four proteins; Helix
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `protein-engineering.protein`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `PROTEIN`, `GENE`, `NAME`, `LENGTH`, `FAMILY`, `DESIGN_ROUNDS` |
-| Test data | data/testdata/protein-engineering/protein |
+| Test data | testdata/protein-engineering/protein |
 
 **Fields**
 
@@ -76,7 +76,7 @@ One invented protein: its sequence, family and active site. Four proteins; Helix
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-protein-engineering-protein"></a>
-**Example: `data/testdata/protein-engineering/protein`**
+**Example: `testdata/protein-engineering/protein`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -115,7 +115,7 @@ One amino acid position of a protein: what it is, where it sits in the fold, how
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `protein-engineering.residue`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `RESIDUE_ID`, `PROTEIN`, `POS`, `SECONDARY`, `ACTIVE_SITE` |
-| Test data | data/testdata/protein-engineering/residue |
+| Test data | testdata/protein-engineering/residue |
 
 **Fields**
 
@@ -151,7 +151,7 @@ One amino acid position of a protein: what it is, where it sits in the fold, how
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-protein-engineering-residue"></a>
-**Example: `data/testdata/protein-engineering/residue`**
+**Example: `testdata/protein-engineering/residue`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -190,7 +190,7 @@ Two positions of a protein that sit close in space though they are not neighbour
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `protein-engineering.residue-contact`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `CONTACT_ID`, `PROTEIN`, `POS_A`, `POS_B` |
-| Test data | data/testdata/protein-engineering/residue-contact |
+| Test data | testdata/protein-engineering/residue-contact |
 
 **Fields**
 
@@ -216,7 +216,7 @@ Two positions of a protein that sit close in space though they are not neighbour
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-protein-engineering-residue-contact"></a>
-**Example: `data/testdata/protein-engineering/residue-contact`**
+**Example: `testdata/protein-engineering/residue-contact`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -247,7 +247,7 @@ One measurement of the scan: what changing one position of a protein to one amin
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `protein-engineering.dms-score`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `SCORE_ID`, `PROTEIN`, `POS`, `AA`, `ASSAY`, `SCORE` |
-| Test data | data/testdata/protein-engineering/dms-score |
+| Test data | testdata/protein-engineering/dms-score |
 
 **Fields**
 
@@ -279,7 +279,7 @@ One measurement of the scan: what changing one position of a protein to one amin
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-protein-engineering-dms-score"></a>
-**Example: `data/testdata/protein-engineering/dms-score`**
+**Example: `testdata/protein-engineering/dms-score`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -315,7 +315,7 @@ One designed variant of Helixase-7 from one round of the campaign: its parent, h
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `protein-engineering.design`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `DESIGN_ID`, `PROTEIN`, `ROUND`, `ACTIVITY`, `STATUS` |
-| Test data | data/testdata/protein-engineering/design |
+| Test data | testdata/protein-engineering/design |
 
 **Fields**
 
@@ -349,7 +349,7 @@ One designed variant of Helixase-7 from one round of the campaign: its parent, h
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-protein-engineering-design"></a>
-**Example: `data/testdata/protein-engineering/design`**
+**Example: `testdata/protein-engineering/design`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -387,7 +387,7 @@ One amino acid change of one design: the position, what it was and what it becam
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `protein-engineering.design-mutation`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `DESIGN_MUTATION_ID`, `DESIGN_ID`, `PROTEIN`, `ROUND`, `POS` |
-| Test data | data/testdata/protein-engineering/design-mutation |
+| Test data | testdata/protein-engineering/design-mutation |
 
 **Fields**
 
@@ -417,7 +417,7 @@ One amino acid change of one design: the position, what it was and what it becam
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-protein-engineering-design-mutation"></a>
-**Example: `data/testdata/protein-engineering/design-mutation`**
+**Example: `testdata/protein-engineering/design-mutation`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 
@@ -451,7 +451,7 @@ One round of the campaign: how the designs were made, how many, and how well the
 | Cadence | static (due: regenerated only when the generator or its seed changes; the same documents on every business day) |
 | Binding hint | lake table `protein-engineering.design-round`; the site binds it (`config/bindings.yaml`, Admin → Data bindings) |
 | Columns | `ROUND_ID`, `PROTEIN`, `ROUND`, `METHOD` |
-| Test data | data/testdata/protein-engineering/design-round |
+| Test data | testdata/protein-engineering/design-round |
 
 **Fields**
 
@@ -484,7 +484,7 @@ One round of the campaign: how the designs were made, how many, and how well the
 - A snapshot: the same documents on every business day of the demo lake.
 
 <a id="example-protein-engineering-design-round"></a>
-**Example: `data/testdata/protein-engineering/design-round`**
+**Example: `testdata/protein-engineering/design-round`**
 
 A real record, the most complete of the first rows (the one with the most non-empty fields), two-space indents. A string such as `"… 506 more numbers"` inside an array marks a fold: it stands for the elements left out and is not part of the data.
 

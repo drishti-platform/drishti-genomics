@@ -41,7 +41,7 @@ binding-hint:
   - FAMILY
   - DESIGN_ROUNDS
   test-data:
-  - data/testdata/protein-engineering/protein
+  - testdata/protein-engineering/protein
 fields:
 - name: PROTEIN
   type: id

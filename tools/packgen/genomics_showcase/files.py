@@ -15,10 +15,10 @@
 """The text files of the two showcase packs, written from the kinds table (spec.py) and the generated documents (model.py):
 
     pack.yaml, contracts/<kind>.contract.yaml, sutras/<kind>.v1.sutra.yaml, config/about.yaml, samples/ (a few
-    reference documents and the catalogue) and README.md (each pack's story is a section of modules/genomics/docs/guide.md since i7k)
+    reference documents and the catalogue) and README.md (each pack's story is a section of docs/guide.md since i7k)
 
 Nothing in them is edited by hand: change the table or this file, run make.py. Both packs belong to the genomics module
-(modules/genomics/packs/); their data is the committed snapshot data/testdata/<pack>/<kind>/ that `lake demo` builds into the demo lake
+(packs/); their data is the committed snapshot testdata/<pack>/<kind>/ that `lake demo` builds into the demo lake
 and the packs' own Delta connectors serve.
 """
 from __future__ import annotations
@@ -32,9 +32,10 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]                       # this repository (the module's root)
-#: the framework's tool folder (an install's tools/, or a checkout's): the pack generators' shared kit; DRISHTI_FRAMEWORK or DRISHTI_HOME names the install
-_FW = os.environ.get("DRISHTI_FRAMEWORK") or os.environ.get("DRISHTI_HOME")
-FW_TOOLS = Path(_FW) / "tools" if _FW else ROOT.parent / "drishti" / "tools"
+sys.path.insert(0, str(ROOT / "tools"))
+import fw as _fw  # noqa: E402
+#: the framework's tool folder (an install's tools/, or a checkout's): the pack generators' shared kit; DRISHTI_FRAMEWORK names the install (a clear stop when it does not)
+FW_TOOLS = _fw.framework() / "tools"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(FW_TOOLS / "testdata"))
 sys.path.insert(0, str(FW_TOOLS / "packgen" / "common"))
@@ -141,7 +142,7 @@ def contract(k: S.Kind) -> str:
         c["id-pattern"] = ["^" + k.prefix]
     c["dated-by"] = "snapshot"
     c["cadence"] = {"frequency": "static", "due": "regenerated only when the generator or its seed changes; the same documents on every business day"}
-    c["binding-hint"] = {"lake-table": table_of(k), "columns": list(k.promote), "test-data": [f"data/testdata/{k.pack}/{k.kind}"]}
+    c["binding-hint"] = {"lake-table": table_of(k), "columns": list(k.promote), "test-data": [f"testdata/{k.pack}/{k.kind}"]}
     c["fields"] = [_field_yaml(f) for f in k.fields]
     links = [{"field": f.name, "kind": f.link} for f in k.fields if f.link]
     if links:
@@ -249,11 +250,11 @@ def pack_yaml(pack: str, story: dict) -> str:
     m["columns"] = {k.kind: list(k.columns) for k in ks}
     m["connectors"] = {connector: {"plugin": "delta", "enabled": "${DRISHTI_LAKE_ENABLED:true}", "kinds": [k.kind for k in ks],
                                    "settings": {"layout": {k.kind: {"search": True} for k in ks if k.kind in S.SEARCH_KINDS},
-                                                "lake": "demo", "lake-tables": ",".join(table_of(k) for k in ks)}}}
+                                                "lake": "genomics-showcase", "lake-tables": ",".join(table_of(k) for k in ks)}}}
     m["routes"] = {k.kind: connector for k in ks}
     m["lake"] = {"tables": {table_of(k): {"id": k.key, "promote": list(k.promote)} for k in ks}}
     return (HEADER + f"\n# {p['title']} · a pack of the genomics module. Synthetic and seeded: the genes,\n"
-            "# proteins, patients and designs are invented. Its data is the committed snapshot data/testdata/" + pack + "/<kind>/\n"
+            "# proteins, patients and designs are invented. Its data is the committed snapshot testdata/" + pack + "/<kind>/\n"
             "# (tools/packgen/genomics_showcase/make.py writes it), built into the demo lake by `drishti.py lake demo` and served by the Delta\n"
             f"# connector {connector}. Written by the generator from tools/packgen/genomics_showcase/spec.py: edit that, not this file.\n"
             + dump(m))
