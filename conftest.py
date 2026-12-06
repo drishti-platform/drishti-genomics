@@ -17,3 +17,9 @@ if _fw:
 for p in _paths:
     if p.is_dir() and str(p) not in sys.path:
         sys.path.append(str(p))
+
+
+# The console and browser tests run on the framework console's test harness (tools/fwconsole.py): without a framework checkout they are not collected.
+import fwconsole  # noqa: E402
+
+collect_ignore = [] if fwconsole.console_tests() else ["tests/console/test_genomics_module.py", "tests/console/test_genomics_walk_browser.py", "tests/framework"]

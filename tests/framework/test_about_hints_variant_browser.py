@@ -21,13 +21,17 @@ import pytest
 
 from test_about_hints_browser import open_view  # noqa: F401 - helpers
 from test_workbench_browser import browser, page, wait  # noqa: F401 - fixtures and helpers
-from wb_live import ROOT, _stack
+from pathlib import Path
+
+from wb_live import _stack
+
+APP = Path(__file__).resolve().parents[2]      # this repository: its examples/ folder holds the genomics fixture pack
 
 
 @pytest.fixture(scope="module")
 def live_console(tmp_path_factory):
     """A server with the market-risk pack and the example genomics fixture pack, the genomics module off, and a console in front of it."""
-    yield from _stack(tmp_path_factory, {"DRISHTI_PACKS": "market-risk,genomics-fixture", "DRISHTI_PACKS_EXTRA_DIRS": str(ROOT / "examples" / "packs"),
+    yield from _stack(tmp_path_factory, {"DRISHTI_PACKS": "market-risk,genomics-fixture", "DRISHTI_PACKS_EXTRA_DIRS": str(APP / "examples"),
                                          "DRISHTI_MODULES_GENOMICS_ENABLED": "false"})
 
 

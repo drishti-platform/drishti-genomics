@@ -14,9 +14,9 @@
 
 """The genomics module's showcase: its two packs and their data, from one seed.
 
-    python3 tools/packgen/genomics_showcase/make.py                write data/testdata/genomics-showcase/ and protein-engineering/ (gzipped
+    python3 tools/packgen/genomics_showcase/make.py                write testdata/genomics-showcase/ and protein-engineering/ (gzipped
                                                                    JSON Lines, one folder a kind, listed in testdata.yaml) and the packs'
-                                                                   contracts, Sutras, samples, README and guide in modules/genomics/packs/
+                                                                   contracts, Sutras, samples, README and guide in packs/
     python3 tools/packgen/genomics_showcase/make.py --check        fail if what would be written differs from what is committed
     python3 tools/packgen/genomics_showcase/make.py --seed 7 --testdata DIR   another seed or another folder (a trial run)
 
@@ -34,7 +34,7 @@ sys.path.insert(0, str(HERE))
 import files as FI  # noqa: E402
 import model as M  # noqa: E402
 import spec as S  # noqa: E402
-import publicsnap as SNAP  # noqa: E402  (tools/testdata/publicsnap.py: the snapshots and their testdata.yaml entries)
+import snaptargets as SNAP  # noqa: E402  (the framework's tools/testdata/publicsnap.py with this application's packs registered)
 
 
 def run(seed: int, check: bool, testdata: Path) -> int:
@@ -46,7 +46,7 @@ def run(seed: int, check: bool, testdata: Path) -> int:
             for p, t in FI.pack_files(pack, docs[pack], story, readme=False).items():
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(t, encoding="utf-8")
-        bad += SNAP.generate(pack, pack_dir, docs[pack], FI.pack_files(pack, docs[pack], story), check, testdata)
+        bad += SNAP.generate(pack, pack_dir, docs[pack], FI.pack_files(pack, docs[pack], story, readme=False), check, testdata)   # the READMEs are kept by hand here: the framework's README writer links the framework's own docs tree
     return bad
 
 
@@ -54,7 +54,7 @@ def main(argv: list) -> int:
     ap = argparse.ArgumentParser(description="Write or check the genomics showcase's packs and data.")
     ap.add_argument("--seed", type=int, default=M.SEED)
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--testdata", type=Path, default=SNAP.TESTDATA, help="the test data folder (default data/testdata)")
+    ap.add_argument("--testdata", type=Path, default=FI.ROOT / "testdata", help="the test data folder (default testdata/)")
     a = ap.parse_args(argv)
     return 1 if run(a.seed, a.check, a.testdata.resolve()) else 0
 

@@ -24,16 +24,20 @@ and the packs' own Delta connectors serve.
 from __future__ import annotations
 
 import importlib.util
+import os
 import sys
 from pathlib import Path
 
 import yaml
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[2]                       # this repository (the module's root)
+#: the framework's tool folder (an install's tools/, or a checkout's): the pack generators' shared kit; DRISHTI_FRAMEWORK or DRISHTI_HOME names the install
+_FW = os.environ.get("DRISHTI_FRAMEWORK") or os.environ.get("DRISHTI_HOME")
+FW_TOOLS = Path(_FW) / "tools" if _FW else ROOT.parent / "drishti" / "tools"
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "tools" / "testdata"))
-sys.path.insert(0, str(ROOT / "tools" / "packgen" / "common"))
+sys.path.insert(0, str(FW_TOOLS / "testdata"))
+sys.path.insert(0, str(FW_TOOLS / "packgen" / "common"))
 import spec as S  # noqa: E402
 import packsamples as PSAMP  # noqa: E402
 import sutradoc as SD  # noqa: E402  (the structured doc fields of a Sutra)
@@ -51,10 +55,10 @@ def _load(name: str, path: Path):
     return m
 
 
-README = _load("drishti_pack_readme", ROOT / "tools" / "packgen" / "common" / "readme.py")
-CONTRACTS = _load("drishti_contracts", ROOT / "tools" / "contracts.py")    # the one way a contract's validation rules follow its fields
+README = _load("drishti_pack_readme", FW_TOOLS / "packgen" / "common" / "readme.py")
+CONTRACTS = _load("drishti_contracts", FW_TOOLS / "contracts.py")    # the one way a contract's validation rules follow its fields
 
-MODULE_DIR = ROOT / "modules" / "genomics"
+MODULE_DIR = ROOT
 GENERATOR = "tools/packgen/genomics_showcase/make.py"
 HEADER = "\n".join((HERE / "spec.py").read_text(encoding="utf-8").splitlines()[:13]) + "\n"
 SOURCE = ("synthetic: the seeded generator " + GENERATOR + " (nothing real: the genes, patients, protein and designs are invented)")

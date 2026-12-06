@@ -34,10 +34,10 @@ import pytest
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "tools" / "testdata"))
+pass
 import model as M  # noqa: E402
 import spec as S  # noqa: E402
-import publicsnap as SNAP  # noqa: E402
+import snaptargets as SNAP  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -198,7 +198,7 @@ def test_the_committed_packs_and_data_match_the_generator():
 
 
 def test_the_committed_snapshot_is_small():
-    total = sum(f.stat().st_size for p in (S.GENOMICS, S.PROTEIN) for f in (ROOT / "data" / "testdata" / p).rglob("*.gz"))
+    total = sum(f.stat().st_size for p in (S.GENOMICS, S.PROTEIN) for f in (ROOT / "testdata" / p).rglob("*.gz"))
     assert 0 < total < 20e6, f"{total / 1e6:.1f} MB"
 
 

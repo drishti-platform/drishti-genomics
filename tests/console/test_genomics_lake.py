@@ -22,7 +22,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-MODULE = ROOT / "modules" / "genomics"
+MODULE = ROOT                                   # this repository is the module
 
 
 def test_the_pages_draw_the_modules_api_and_name_no_vcf_file_or_folder():
@@ -45,11 +45,11 @@ def test_the_modules_docs_say_the_files_go_through_the_loader_into_the_lake():
 
 def test_the_pack_the_lake_file_and_the_demo_data_name_the_same_tables():
     pack = yaml.safe_load((MODULE / "packs" / "genomics" / "pack.yaml").read_text(encoding="utf-8"))
-    lake = yaml.safe_load((ROOT / "config" / "lakes" / "genomicslake.yaml").read_text(encoding="utf-8"))
+    lake = yaml.safe_load((ROOT / "lakes" / "genomicslake.yaml").read_text(encoding="utf-8"))
     tables = pack["connectors"]["genomics-store"]["settings"]["lake-tables"].split(",")
     assert tables == [f"genomics.{k}" for k in ("variant", "sample", "gene", "cohort")] and set(tables) <= set(lake["tables"])
     for kind in ("variant", "sample", "gene"):
-        assert list((ROOT / "data" / "testdata" / "genomics" / kind).glob(f"{kind}.*.jsonl.gz")), kind
+        assert list((ROOT / "testdata" / "genomics" / kind).glob(f"{kind}.*.jsonl.gz")), kind
     assert not list(MODULE.rglob("VcfConnector*")) and not re.search(r"genomics-vcf", (MODULE / "module.yaml").read_text(encoding="utf-8"))
 
 

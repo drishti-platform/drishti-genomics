@@ -17,7 +17,6 @@
 of VCF and gene and sample tables, the row checks against the contracts, and your own files through genomics_run.py (an inbox of a tiny
 VCF, a gene CSV and a sample JSONL), loaded by the inbox route into the lake the module's screens read."""
 from __future__ import annotations
-import module_layout  # noqa: E402  (the folders of a module resource kind in a checkout)
 
 import gzip
 import io
@@ -82,7 +81,7 @@ def feed(name, **sets):
     logs = []
     op = Recorded()
     o = R.RunOptions(business_date=DAY, load="none", sets=sets)
-    rc, entry = R.run_feed(FB.load_spec(name), o, log=logs.append, opener=op, sleep=lambda s: None)
+    rc, entry = R.run_feed(FB.load_spec(name, GEN), o, log=logs.append, opener=op, sleep=lambda s: None)
     return rc, entry, logs, op
 
 
@@ -95,7 +94,7 @@ def rows(data, feed_name, table, day="2026-11-07"):
 
 @pytest.mark.parametrize("name", ["clinvar", "ensembl"])
 def test_the_feed_files_are_valid_and_carry_their_licence(name):
-    spec = FB.load_spec(name)
+    spec = FB.load_spec(name, GEN)
     assert spec.lake == "genomicslake" and spec.licence.url and spec.licence.redistribution in ("allowed", "attribution")
     assert not spec.internal_only
     assert {d.pack for d in spec.datasets.values()} == {"genomics"}
@@ -104,7 +103,7 @@ def test_the_feed_files_are_valid_and_carry_their_licence(name):
 
 def test_the_lake_file_lists_the_four_kinds():
     import yaml
-    doc = yaml.safe_load(module_layout.resource_file("lakes", "genomicslake.yaml", G.ROOT).read_text(encoding="utf-8"))
+    doc = yaml.safe_load((G.ROOT / "lakes" / "genomicslake.yaml").read_text(encoding="utf-8"))
     # the four kinds, and the two feeds' own tables (the module's Home reads them by these names), each of a kind the contracts know
     assert set(doc["tables"]) == {f"genomics.{k}" for k in G.KINDS} | {"genomics.clinvar-variant", "genomics.ensembl-gene"}
     assert {t["id"] for t in doc["tables"].values()} == {G.contract(k)["key"] for k in G.KINDS}
@@ -141,7 +140,7 @@ def test_clinvar_refuses_a_gene_that_is_not_a_symbol():
 
 def test_a_clinvar_dry_run_names_the_requests_and_writes_nothing(data):
     logs = []
-    rc, entry = R.run_feed(FB.load_spec("clinvar"), R.RunOptions(business_date=DAY, dry_run=True), log=logs.append)
+    rc, entry = R.run_feed(FB.load_spec("clinvar", GEN), R.RunOptions(business_date=DAY, dry_run=True), log=logs.append)
     assert rc == 0 and sum("esearch" in x for x in logs) == 3 and not (data / "datafeeds" / "clinvar").exists()
 
 
@@ -279,14 +278,14 @@ def test_the_screens_read_the_lake_through_the_packs_connector_and_no_module_fol
     import yaml
     root = G.ROOT
     pack = yaml.safe_load((root / "packs" / "genomics" / "pack.yaml").read_text(encoding="utf-8"))
-    lake = yaml.safe_load(module_layout.resource_file("lakes", "genomicslake.yaml", root).read_text(encoding="utf-8"))
+    lake = yaml.safe_load((root / "lakes" / "genomicslake.yaml").read_text(encoding="utf-8"))
     conn = pack["connectors"]["genomics-store"]
     assert conn["plugin"] == "delta" and conn["settings"]["lake"] == "genomicslake"
     assert conn["settings"]["lake-tables"].split(",") == ["genomics." + k for k in G.KINDS] and set(conn["settings"]["lake-tables"].split(",")) <= set(lake["tables"])
     feeds = {"clinvar-variant": "genomics-feeds", "ensembl-gene": "genomics-feeds"}      # the two public feeds' kinds: their own connector, their own tables
     assert pack["routes"] == {**{k: "genomics-store" for k in G.KINDS}, **feeds} and pack["kinds"] == [*G.KINDS, *feeds]
     assert "genomics" in yaml.safe_load((root / "module.yaml").read_text(encoding="utf-8"))["packs"]["list"]
-    manifest = yaml.safe_load((root / "data" / "testdata" / "testdata.yaml").read_text(encoding="utf-8"))
+    manifest = yaml.safe_load((root / "testdata" / "testdata.yaml").read_text(encoding="utf-8"))
     mine = {d["kind"]: d for d in manifest["datasets"] if d["pack"] == "genomics"}
     assert set(mine) == {"variant", "sample", "gene"} and all(d["lake"] == "genomicslake" and d["connector"] == "genomics-store" for d in mine.values())
     assert {k: d["documents"] for k, d in mine.items()} == {"variant": 120, "sample": 24, "gene": 8}

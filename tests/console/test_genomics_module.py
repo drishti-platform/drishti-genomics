@@ -23,9 +23,16 @@ from pathlib import Path
 import server_answers
 
 CONSOLE = Path(__file__).resolve().parents[1]
-MODULE = CONSOLE.parent / "modules" / "genomics"     # the module's folder (module.yaml, console/, elements/, docs/), as the server hands it over
+MODULE = Path(__file__).resolve().parents[2]     # the module (this repository: module.yaml, console/, elements/, docs/), as the server hands it over
 SHIPPED = {"modules": [{"id": "genomics", "version": "0.1.0", "state": "active", "title": "Genomics", "console": True, "claims": []}],
            "fingerprint": "shipped"}
+
+
+def _genomics_edition(client, monkeypatch):
+    """The console follows this application's own recorded installation answer (the genomics distribution, tests/console/answers), as a console
+    in front of a Drishti Genomics server does: the framework's recorded answers name no genomics module."""
+    monkeypatch.setattr(server_answers, "ANSWERS", Path(__file__).resolve().parent / "answers")
+    client.app.state.editions.follow(server_answers.bootstrap("genomics"))
 
 
 def _fresh(client, tmp_path, monkeypatch, listed: dict | None):
@@ -71,6 +78,7 @@ def test_the_module_is_hosted_its_pages_use_elements_only_and_read_its_api(clien
 
 
 def test_its_visual_is_in_the_gallery_while_hosted_and_gone_when_removed(client, tmp_path, monkeypatch):
+    _genomics_edition(client, monkeypatch)
     _fresh(client, tmp_path, monkeypatch, None)
     client.get("/t")
     listed = client.get("/api/elements/visuals").json()["visuals"]
@@ -91,7 +99,8 @@ def test_its_visual_is_in_the_gallery_while_hosted_and_gone_when_removed(client,
     assert client.get("/m/genomics/genes/TP53").status_code in (404, 410)          # the server's route table says which
 
 
-def test_drishti_genomics_is_the_research_lens_with_no_finance():
+def test_drishti_genomics_is_the_research_lens_with_no_finance(monkeypatch):
+    monkeypatch.setattr(server_answers, "ANSWERS", Path(__file__).resolve().parent / "answers")     # this application's own recorded answer
     d = server_answers.bootstrap("genomics")["distribution"]          # compiled by the server (recorded by ConsoleAnswersRecordTest)
     assert d["title"] == "Drishti Genomics" and d["modules"] == ["genomics"]
     ed = d["filter"]

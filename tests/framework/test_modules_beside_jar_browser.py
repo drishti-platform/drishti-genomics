@@ -36,7 +36,9 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2]
+APP = Path(__file__).resolve().parents[2]          # this repository: the genomics module (module.yaml at its top) and its built package
+_FW = os.environ.get("DRISHTI_FRAMEWORK") or os.environ.get("DRISHTI_HOME")
+ROOT = Path(_FW) if _FW else APP.parent / "drishti"   # the framework install the servers run from (tools/, lib/, modules/)
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "launch"))
 import javacmd  # noqa: E402
@@ -97,12 +99,12 @@ def work(tmp_path):
 
 def _genomics_package(tmp: Path, version: str) -> Path:
     """genomics at `version`: the shipped package's jar and the module folder with its version changed, packed by the one packer."""
-    built = sorted((ROOT / "modules").glob("genomics-*.dmod"))      # whatever version the build made
-    shipped = built[-1] if built else ROOT / "modules" / "genomics-<version>.dmod"
+    built = sorted((APP / "java" / "genomics" / "target" / "dmod").glob("genomics-*.dmod"))      # whatever version the build made
+    shipped = built[-1] if built else APP / "java" / "genomics" / "target" / "dmod" / "genomics-<version>.dmod"
     if not built:
-        pytest.fail("no genomics package in modules/ (python tools/drishti.py build modules)")
+        pytest.fail("no genomics package in java/genomics/target/dmod (mvn -s <home>/sdk/settings.xml -Ddrishti.home=<home> verify)")
     folder = tmp / f"genomics-{version}-src"
-    shutil.copytree(ROOT / "modules" / "genomics", folder, ignore=shutil.ignore_patterns("target", "__pycache__"))
+    shutil.copytree(APP, folder, ignore=shutil.ignore_patterns("target", "__pycache__", ".git", "tests", "testdata", "docs-design"))
     text = (folder / "module.yaml").read_text(encoding="utf-8")
     assert "version: 0.1.0" in text
     (folder / "module.yaml").write_text(text.replace("version: 0.1.0", f"version: {version}", 1), encoding="utf-8")

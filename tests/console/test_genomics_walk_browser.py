@@ -13,7 +13,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 """Drishti Genomics walked in a browser (KERNEL_AND_MODULES.md section 20.4): the one server jar started with ``--distribution genomics`` over a
-modules folder that holds the genomics module's package (modules/genomics-0.1.0.dmod, which ``build modules`` makes) and nothing else, no
+modules folder that holds the genomics module's package (java/genomics/target/dmod/genomics-0.1.0.dmod, which ``mvn verify`` makes) and nothing else, no
 banking, a console in front of it.
 Its Home, every top-bar link, the Research lens, the module's pages (the gene's lollipop drawn) and Help open clean (the page walk's
 rules: no 4xx/5xx, no console error, nothing empty, within the budget); no finance is linked anywhere; the Elements gallery shows the
@@ -30,7 +30,11 @@ from core import elements_pin
 
 from page_walk import dedupe, menu_links, new_page, open_page, report
 from test_workbench_browser import browser  # noqa: F401 - the fixture
-from wb_live import ROOT
+from pathlib import Path
+
+from wb_live import ROOT      # the framework install the servers run from
+
+APP = Path(__file__).resolve().parents[2]      # this repository: the genomics module and its built package
 
 FINANCE = ("/var", "/exposure", "/predeal", "/frtb", "/simm", "/mcube", "/play", "CPTY", "VRES", "TRD", "ECON", "USEQ")
 
@@ -40,8 +44,8 @@ def genomics(tmp_path_factory):
     import testenv
     import wb_live
 
-    built = sorted((ROOT / "modules").glob("genomics-*.dmod"))      # whatever version the build made
-    dmod = built[-1] if built else ROOT / "modules" / "genomics-<version>.dmod"
+    built = sorted((APP / "java" / "genomics" / "target" / "dmod").glob("genomics-*.dmod"))      # whatever version the build made
+    dmod = built[-1] if built else APP / "java" / "genomics" / "target" / "dmod" / "genomics-<version>.dmod"
     if wb_live.jar() is None or not built:
         testenv.missing("needs the server jar and the genomics package (python tools/drishti.py build all)")
     work = tmp_path_factory.mktemp("genomics-server")
@@ -54,6 +58,8 @@ def genomics(tmp_path_factory):
     # the genomics lake (genomicslake: variant, sample, gene) the shared demo lake's build made beside its Delta lake (tiny; a copy, the cache is read only)
     from var_stack import shared_folder
     src, dst = shared_folder(tmp_path_factory) / "genomicslake", work / "data" / "delta" / "genomicslake"
+    if not src.is_dir():       # the framework's demo lake no longer carries this application's lake: it needs a lake built from this repository's testdata/
+        testenv.missing("the shared demo lake has no genomicslake: this application builds its own from testdata/genomics (lakes/demo-tables.yaml); not built by the framework")
     shutil.copytree(src, dst)
     env = {"DRISHTI_DISTRIBUTION": "genomics", "DRISHTI_MODULES_HOME": str(modules), "DRISHTI_PLACEMENT_FILE": str(placement),
            "DRISHTI_DEMO_ENABLED": "false", "DRISHTI_OFFLINE": "true"}
@@ -115,7 +121,7 @@ def test_the_gallery_shows_the_modules_visual(genomics, browser):
         pg.context.close()
 
 
-ANSWERS = ROOT / "modules" / "genomics" / "java" / "genomics" / "src" / "test" / "resources" / "showcase" / "answers.json"
+ANSWERS = APP / "java" / "genomics" / "src" / "test" / "resources" / "showcase" / "answers.json"
 
 
 def _showcase_api(pg, asked):
