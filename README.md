@@ -30,13 +30,23 @@ Dependencies run one way: this repository needs the framework (a pinned release 
 | `tools/` | the sample generator and loader CLI; `testdata/` the committed synthetic data |
 | `tests/` | the start test (`tests/test_start.py`), and the tests moved from the framework (see `MIGRATION.md`) |
 
-## Build and test
+## Install, build, run, test
+
+Version 0.1.0, for Drishti framework i9e (`v2.9.11.i_9e`). You need a built framework folder at the revision named in `.mvn/maven.config`
+(`python tools/drishti.py build jar` and `build sdk --framework` make `<home>/lib` and `<home>/sdk`), the JDK and Maven it names, and Python 3.
 
 ```
-DRISHTI_HOME=<a framework install>                      # python tools/drishti.py build sdk made <home>/sdk
-mvn -s $DRISHTI_HOME/sdk/settings.xml -Dmaven.repo.local=<repo> -Ddrishti.home=$DRISHTI_HOME verify
-DRISHTI_HOME=$DRISHTI_HOME python3 -m pytest -q tests/test_start.py
+DRISHTI_HOME=<a framework install>
+mvn -s $DRISHTI_HOME/sdk/settings.xml -Dmaven.repo.local=<repo> -Ddrishti.home=$DRISHTI_HOME verify     # build and test the module
+DRISHTI_HOME=$DRISHTI_HOME python3 -m pytest -q tests/test_start.py                                    # the start test through the SDK harness
 ```
+
+To run it: place the packed module (`module.yaml` and its `.dmod`, packed against the install's exec jar) in `<home>/modules`, place
+`engine-genomics-workbench-<version>.jar` in `<home>/lib/engines` (the pin is `drishti.engines.version` in `pom.xml`), select
+`distribution/drishti.genomics.yaml` and start the framework (`python tools/drishti.py start server`, `start console`). **Genomics and Banking never
+mix in one install.** To load your own files: `python3 tools/loaders/genomics/genomics_run.py --dry-run` (VCF, gene, sample and cohort tables).
+Every sample and variant shipped is synthetic.
 
 The framework version is `.mvn/maven.config` (`-Drevision`); the index repository (`drishti-platform`, `platform.yaml` `applications:`) names
-which framework tag and which tag of this repository make a release: `python make_bundle.py --application drishti.genomics`.
+which framework tag and which tag of this repository make a release: `python make_bundle.py --application drishti.genomics`. What changed:
+[CHANGELOG.md](CHANGELOG.md), [RELEASE_NOTES.md](RELEASE_NOTES.md).
