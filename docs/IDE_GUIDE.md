@@ -38,11 +38,11 @@ unless it has the Python plugin: run those in PyCharm.
 1. **A JDK 21** (Linux `/usr/lib/jvm/java-21-openjdk-amd64`, Windows `C:\jdk-21`, macOS `/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home`) and
    **Maven 3.9+** (IntelliJ's bundled Maven is the same Maven).
 2. **A framework install** with `lib/` and `sdk/` ([DEPLOYMENT_GUIDE.md section 2.1](DEPLOYMENT_GUIDE.md#21-the-framework-install)). Its folder is the
-   environment variable **`DRISHTI_FRAMEWORK`**, and Maven's download folder is **`DRISHTI_LOCAL_MAVEN_REPO`** (a folder of your own, never `~/.m2`).
+   environment variable **`DRISHTI_FRAMEWORK`**, and Maven's download folder is **`DRISHTI_LOCAL_MAVEN_REPO`** (a folder of your own, never Maven's default repository).
    Set both once for the IDE: in *Run, Edit Configurations, Edit configuration templates* (Python, Maven), or in the environment you start the IDE from.
-   The JetBrains run configurations in `run-configs/` still carry the path `$USER_HOME$/drishti-framework` in their script and settings fields:
-   IntelliJ and PyCharm do not expand environment variables in those fields. Change that one path in each entry (Run, Edit Configurations) to the
-   folder `DRISHTI_FRAMEWORK` names. The VS Code workspace reads the variable directly.
+   IntelliJ and PyCharm do not expand environment variables in a run configuration, so the JetBrains run configurations in `run-configs/` call
+   `tools/fw.py`, which reads `DRISHTI_FRAMEWORK` (and `DRISHTI_LOCAL_MAVEN_REPO`) and runs the framework's `tools/drishti.py` or Maven; it stops with a
+   clear message when `DRISHTI_FRAMEWORK` is unset. No machine path is written in them. The VS Code workspace reads the variables directly.
 3. **Environment for the tests.** The launchers inherit the environment of the IDE, so start the IDE from a terminal that has the variables
    ([QA_GUIDE.md section 1](QA_GUIDE.md#1-before-you-start)):
 

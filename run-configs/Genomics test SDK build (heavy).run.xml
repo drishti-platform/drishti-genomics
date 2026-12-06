@@ -8,7 +8,7 @@
 
   Genomics: test SDK build (heavy): one Maven build against the SDK alone.
   Use it when: before a release, one heavy job at a time. Needs DRISHTI_HOME and DRISHTI_LOCAL_MAVEN_REPO.
-  The framework install is $USER_HOME$/drishti-framework: change that one path in this file (or in the run configuration) if your install is elsewhere.
+  The framework install is the environment variable DRISHTI_FRAMEWORK (set it where the IDE starts; docs/IDE_GUIDE.md section 2): no machine path is written here.
 -->
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Genomics: test SDK build (heavy)" type="PythonConfigurationType" factoryName="Python" folderName="PyCharm-genomics-test">

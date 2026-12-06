@@ -8,7 +8,7 @@
 
   Genomics: make samples: the synthetic VCF files and gene.jsonl in data/samples (seeded, the same bytes every run).
   Use it when: you want the sample files again.
-  The framework install is $USER_HOME$/drishti-framework: change that one path in this file (or in the run configuration) if your install is elsewhere.
+  The framework install is the environment variable DRISHTI_FRAMEWORK (set it where the IDE starts; docs/IDE_GUIDE.md section 2): no machine path is written here.
 -->
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Genomics: make samples" type="PythonConfigurationType" factoryName="Python" folderName="PyCharm-genomics-run">

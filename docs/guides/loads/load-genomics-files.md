@@ -77,7 +77,7 @@ Your own files are loaded when you run the command, so schedule it for **after y
 
 ```text
 SHELL=/bin/bash
-0 20 * * * cd /opt/drishti && python3.13 tools/loaders/genomics/genomics_run.py >> $HOME/drishti-genomics.log 2>&1
+0 20 * * * cd /opt/drishti && python3.13 tools/loaders/genomics/genomics_run.py >> <log file> 2>&1
 ```
 
 Cron starts with an empty environment: put the working folder (`cd /opt/drishti`) and any variable in the line or the crontab, as above. 

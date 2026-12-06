@@ -73,7 +73,7 @@ wrong-install error):
 
 | | Linux and macOS | Windows PowerShell |
 |---|---|---|
-| This terminal only | `export DRISHTI_HOME=$HOME/drishti-framework` | `$env:DRISHTI_HOME = "$HOME\drishti-framework"` |
+| This terminal only | `export DRISHTI_HOME=<framework install>` | `$env:DRISHTI_HOME = "<framework install>"` |
 
 Check it: `python3 "$DRISHTI_HOME/tools/drishti.py" doctor` (Windows: `py -3.13 "$env:DRISHTI_HOME\tools\drishti.py" doctor`) prints green lines and
 exits 0, or says what to fix.
@@ -93,7 +93,7 @@ mvn -s "$DRISHTI_HOME/sdk/settings.xml" -Ddrishti.home="$DRISHTI_HOME" clean ver
 mvn -s "$env:DRISHTI_HOME\sdk\settings.xml" "-Ddrishti.home=$env:DRISHTI_HOME" clean verify
 ```
 
-Add `-DskipTests` to pack without running the module's tests. Add `-Dmaven.repo.local=<a folder>` to keep the build's downloads out of `~/.m2`.
+Add `-DskipTests` to pack without running the module's tests. Add `-Dmaven.repo.local=<a folder>` to keep the build's downloads out of Maven's default repository (`DRISHTI_LOCAL_MAVEN_REPO` names it).
 **You should see:** `BUILD SUCCESS` and `java/genomics/target/dmod/genomics-0.1.0.dmod` with `genomics-0.1.0.dmod.sha256` beside it.
 
 Check the package once more, by the framework's own verifier (exit 0 when every rule holds):

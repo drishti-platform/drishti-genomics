@@ -3,13 +3,12 @@
 //
 // Genomics in VS Code: File, Open Workspace from File. The tasks and launch configurations carry the SAME names as the JetBrains run
 // configurations in run-configs/. The framework install is the environment variable DRISHTI_FRAMEWORK, and Maven's local repository is DRISHTI_LOCAL_MAVEN_REPO
-// (never ~/.m2); set them in the terminal you start VS Code from. No machine path is written here. Python is py -3.13 on Windows and python3 elsewhere. Build and run in
-// the IDE: docs/IDE_GUIDE.md. The Java sources are read by the Extension Pack for Java (JDK 21, set below).
+// (never Maven's default repository); set them in the terminal you start VS Code from. No machine path is written here. Python is py -3.13 on Windows and python3 elsewhere. Build and run in
+// the IDE: docs/IDE_GUIDE.md. The Java sources are read by the Extension Pack for Java (JDK 21: JAVA_HOME).
 {
   "folders": [{"name": "genomics", "path": "."}],
   "extensions": {"recommendations": ["vscjava.vscode-java-pack", "ms-python.python", "ms-python.debugpy", "ms-python.vscode-pylance", "redhat.vscode-yaml"]},
   "settings": {
-    "java.configuration.runtimes": [{"name": "JavaSE-21", "path": "/usr/lib/jvm/java-21-openjdk-amd64", "default": true}],
     "java.import.maven.enabled": true,
     "python.testing.pytestEnabled": true,
     "python.testing.pytestArgs": ["-q", "tests", "tools"],

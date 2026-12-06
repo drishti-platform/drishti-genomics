@@ -28,7 +28,7 @@ permanently:
 |---|---|---|
 | `DRISHTI_HOME` | a framework **install** with `lib/` (the exec jar) and `sdk/` (`drishti.py build jar`, `build sdk`) | the start test, the SDK build test, the loader |
 | `DRISHTI_FRAMEWORK` | a framework **checkout or install** that has `drishti-console/` (the console's test harness) | `tests/console`, `tests/framework`, the loader tests. `DRISHTI_HOME` serves when `DRISHTI_FRAMEWORK` is not set |
-| `DRISHTI_LOCAL_MAVEN_REPO` | a folder for Maven's downloads (never `~/.m2`) | the SDK build test |
+| `DRISHTI_LOCAL_MAVEN_REPO` | a folder for Maven's downloads (never Maven's default repository) | the SDK build test |
 
 A test whose variable is missing is **skipped with its reason**, never failed: the skip line tells you which variable to set.
 

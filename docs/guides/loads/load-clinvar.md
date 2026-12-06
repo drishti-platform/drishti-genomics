@@ -49,12 +49,12 @@ Windows   py -3.13 tools\drishti.py feed run clinvar --dry-run
 
 The feed's own time is 06:00 local, daily (`modules/genomics/feeds/clinvar.yaml`, `schedule:`). `--trigger schedule` only marks the ledger line as the scheduler's.
 
-**Linux cron** (`mkdir -p $HOME/drishti-feeds-logs` once, then `crontab -e` and paste):
+**Linux cron** (`mkdir -p <log folder>` once, then `crontab -e` and paste):
 
 ```text
 SHELL=/bin/bash
 DRISHTI_FEEDS_USER_AGENT=Example Bank market data team marketdata@bank.example
-0 6 * * * cd /opt/drishti && python3.13 tools/drishti.py feed run clinvar --trigger schedule >> $HOME/drishti-feeds-logs/clinvar.log 2>&1
+0 6 * * * cd /opt/drishti && python3.13 tools/drishti.py feed run clinvar --trigger schedule >> <log folder>/clinvar.log 2>&1
 ```
 
 Put `SHELL`, the environment and the working folder in the crontab itself: cron starts with an empty environment, so a variable you exported in your login shell is not there. Use your own organisation's contact in `DRISHTI_FEEDS_USER_AGENT`: the SEC and others require a real one. `python3.13 tools/drishti.py feed schedule --cron clinvar` prints the same line for this machine (with the interpreter's full path); `--systemd` prints a service and a timer instead (a missed day runs at the next boot).

@@ -8,7 +8,7 @@
 
   Genomics: verify module (conformance): the checks C1-C14 on the built package.
   Use it when: after the build.
-  The framework install is $USER_HOME$/drishti-framework: change that one path in this file (or in the run configuration) if your install is elsewhere.
+  The framework install is the environment variable DRISHTI_FRAMEWORK (set it where the IDE starts; docs/IDE_GUIDE.md section 2): no machine path is written here.
 -->
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Genomics: verify module (conformance)" type="PythonConfigurationType" factoryName="Python" folderName="PyCharm-genomics-run">
@@ -23,8 +23,8 @@
     <option name="IS_MODULE_SDK" value="false" />
     <option name="ADD_CONTENT_ROOTS" value="true" />
     <option name="ADD_SOURCE_ROOTS" value="true" />
-    <option name="SCRIPT_NAME" value="$USER_HOME$/drishti-framework/tools/drishti.py" />
-    <option name="PARAMETERS" value="module verify --conformance $PROJECT_DIR$/java/genomics/target/dmod/genomics-0.1.0.dmod --project $PROJECT_DIR$" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tools/fw.py" />
+    <option name="PARAMETERS" value="drishti module verify --conformance $PROJECT_DIR$/java/genomics/target/dmod/genomics-0.1.0.dmod --project $PROJECT_DIR$" />
     <option name="SHOW_COMMAND_LINE" value="false" />
     <option name="EMULATE_TERMINAL" value="false" />
     <option name="MODULE_MODE" value="false" />

@@ -8,7 +8,7 @@
 
   Genomics: test docs guards: the documentation guards as pytest tests.
   Use it when: after any change to a document.
-  The framework install is $USER_HOME$/drishti-framework: change that one path in this file (or in the run configuration) if your install is elsewhere.
+  The framework install is the environment variable DRISHTI_FRAMEWORK (set it where the IDE starts; docs/IDE_GUIDE.md section 2): no machine path is written here.
 -->
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Genomics: test docs guards" type="PythonConfigurationType" factoryName="Python" folderName="PyCharm-genomics-test">

@@ -8,37 +8,28 @@
 
   Genomics: build module (skip tests): pack the .dmod and run C1-C14 without the module's Java tests.
   Use it when: you only need the package.
-  The framework install is $USER_HOME$/drishti-framework: change that one path in this file (or in the run configuration) if your install is elsewhere.
+  The framework install is the environment variable DRISHTI_FRAMEWORK (set it where the IDE starts; docs/IDE_GUIDE.md section 2): no machine path is written here.
 -->
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Genomics: build module (skip tests)" type="MavenRunConfiguration" factoryName="Maven" folderName="IntelliJ-genomics-build">
-    <MavenSettings>
-      <option name="myGeneralSettings" />
-      <option name="myRunnerSettings" />
-      <option name="myRunnerParameters">
-        <MavenRunnerParameters>
-          <option name="profiles">
-            <set />
-          </option>
-          <option name="goals">
-            <list>
-              <option value="clean" />
-              <option value="verify" />
-              <option value="-DskipTests" />
-              <option value="-s" />
-              <option value="$USER_HOME$/drishti-framework/sdk/settings.xml" />
-              <option value="-Ddrishti.home=$USER_HOME$/drishti-framework" />
-            </list>
-          </option>
-          <option name="pomFileName" />
-          <option name="profilesMap">
-            <map />
-          </option>
-          <option name="resolveToWorkspace" value="false" />
-          <option name="workingDirPath" value="$PROJECT_DIR$" />
-        </MavenRunnerParameters>
-      </option>
-    </MavenSettings>
+  <configuration default="false" name="Genomics: build module (skip tests)" type="PythonConfigurationType" factoryName="Python" folderName="PyCharm-genomics-build">
+    <option name="ENV_FILES" value="" />
+    <option name="INTERPRETER_OPTIONS" value="" />
+    <option name="PARENT_ENVS" value="true" />
+    <envs>
+      <env name="PYTHONUNBUFFERED" value="1" />
+    </envs>
+    <option name="SDK_HOME" value="" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="IS_MODULE_SDK" value="false" />
+    <option name="ADD_CONTENT_ROOTS" value="true" />
+    <option name="ADD_SOURCE_ROOTS" value="true" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tools/fw.py" />
+    <option name="PARAMETERS" value="mvn clean verify -DskipTests" />
+    <option name="SHOW_COMMAND_LINE" value="false" />
+    <option name="EMULATE_TERMINAL" value="false" />
+    <option name="MODULE_MODE" value="false" />
+    <option name="REDIRECT_INPUT" value="false" />
+    <option name="INPUT_FILE" value="" />
     <method v="2" />
   </configuration>
 </component>
