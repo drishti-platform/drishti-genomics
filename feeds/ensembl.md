@@ -29,7 +29,7 @@ python3 tools/drishti.py feed run ensembl                # pull today, write dat
 python3 tools/drishti.py feed status ensembl             # its last runs
 ```
 
-Daily: `python3 tools/drishti.py feed schedule --cron` (or `--systemd`, `--windows`). The guide: [WORLD_DATA_GUIDE.md](../../../docs/guides/WORLD_DATA_GUIDE.md).
+Daily: `python3 tools/drishti.py feed schedule --cron` (or `--systemd`, `--windows`). The guide: WORLD_DATA_GUIDE.md.
 
 ## Data contract
 

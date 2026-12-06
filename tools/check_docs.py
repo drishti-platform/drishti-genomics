@@ -34,7 +34,7 @@ HEADER_SUFFIXES = {".md", ".py", ".yaml", ".yml", ".java", ".js", ".html", ".xml
 SKIP_PARTS = {"target", "__pycache__", "node_modules", "testdata", "fixtures", "samples", "recorded", "answers", "snapshots"}
 LINK = re.compile(r"(?<!\!)\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|!\[[^\]\n]*\]\(([^)\s]+)\)")
 ROT = re.compile(r"\b(TODO|FIXME|TBD|XXX)\b|coming soon", re.IGNORECASE)
-FRAMEWORK_PATH = re.compile(r"\]\((?:\.\./)+drishti[a-z-]*/|/home/[a-z]+/")
+FRAMEWORK_PATH = re.compile(r"\]\((?:\.\./)+drishti[a-z-]*/|(?<![/\w.])/home/[a-z]+/")
 
 
 def tracked() -> list[Path]:

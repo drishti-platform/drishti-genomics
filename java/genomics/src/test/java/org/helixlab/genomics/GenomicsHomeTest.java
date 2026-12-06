@@ -49,7 +49,7 @@ class GenomicsHomeTest {
         return home(feeds, true);
     }
 
-    /** The home over the demo lake's rows (data/testdata/genomics, the tables genomics.variant, .sample, .gene), or over an empty genomics lake. */
+    /** The home over the demo lake's rows (testdata/genomics, the tables genomics.variant, .sample, .gene), or over an empty genomics lake. */
     static GenomicsHome home(boolean feeds, boolean genomicsLoaded) {
         GenomicsData data = new GenomicsData();
         data.attach(genomicsLoaded ? GenomicsDataTest.demoLake() : (kind, sink) -> false);

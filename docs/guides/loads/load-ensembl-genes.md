@@ -117,7 +117,7 @@ From a running server: `drishti.py dataload status` (waiting files, failures wit
 
 ## Reference
 
-**What it writes.** Lake `genomicslake`; symbolic table names `genomics/gene`. The data contract of every field: `modules/genomics/packs/genomics/contracts/gene.yaml` (the module guide: [guide.md](../../../modules/genomics/docs/guide.md)). The day's files are `<data>/datafeeds/ensembl/<date>/<table>.<date>.jsonl.gz` with a `manifest.json` (licence, SHA-256 and row count of each file). Settings, datasets and options: [`modules/genomics/feeds/ensembl.md`](../../../modules/genomics/feeds/ensembl.md) (generated from `modules/genomics/feeds/ensembl.yaml`).
+**What it writes.** Lake `genomicslake`; symbolic table names `genomics/gene`. The data contract of every field: `modules/genomics/packs/genomics/contracts/gene.yaml` (the module guide: [guide.md](../../guide.md)). The day's files are `<data>/datafeeds/ensembl/<date>/<table>.<date>.jsonl.gz` with a `manifest.json` (licence, SHA-256 and row count of each file). Settings, datasets and options: [`modules/genomics/feeds/ensembl.md`](../../../feeds/ensembl.md) (generated from `modules/genomics/feeds/ensembl.yaml`).
 
 **Input and date rules.** Nothing to prepare. The panel is the `genes` option of `modules/genomics/feeds/ensembl.yaml` (the same symbols as `clinvar`; `--set genes=MLH1,MSH2,APC` for one run). The feed writes one `gene` row per symbol under the business date. Run `ensembl` after `clinvar` (06:10 against 06:00) so the panel's genes and variants are the same on the date.
 
@@ -139,4 +139,4 @@ From a running server: `drishti.py dataload status` (waiting files, failures wit
 | *refused: ... committed folder ... may not be redistributed* | internal-only data headed into the repository | leave the default (the data folder); `--internal-ok` only with `--snapshot`, for an internal demo |
 | fewer rows loaded than pulled | the load rejected rows | `dataload status` and the run's load report give the reason per row |
 
-More: [tools/loaders/genomics/README.md](../../../tools/loaders/genomics/README.md) (the loader README), [WORLD_DATA_GUIDE.md](../WORLD_DATA_GUIDE.md) (the data, in depth) and [the feeds' engine](../../../tools/loaders/common/README.md).
+More: tools/loaders/genomics/README.md (the loader README), WORLD_DATA_GUIDE.md (the data, in depth) and the feeds' engine.

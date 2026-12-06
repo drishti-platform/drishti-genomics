@@ -17,7 +17,7 @@
 
 # Data contracts of the protein-engineering pack
 
-One section per command of the pack: the shape of its data, how it is stored and checked, and what a person still has to confirm. The rules every contract shares are in [the contracts README](../README.md); the index of every command is [packs/README.md](README.md). The pack's README, [modules/genomics/packs/protein-engineering/README.md](../../../modules/genomics/packs/protein-engineering/README.md), links each kind here and to its example (tools/packgen/common/guide_data.py) next to where each kind's data comes from (*Data retrieval*).
+One section per command of the pack: the shape of its data, how it is stored and checked, and what a person still has to confirm. The rules every contract shares are in the contracts README; the index of every command is packs/README.md. The pack's README, [modules/genomics/packs/protein-engineering/README.md](../../../packs/protein-engineering/README.md), links each kind here and to its example (tools/packgen/common/guide_data.py) next to where each kind's data comes from (*Data retrieval*).
 
 | Command | Kind | Class | Status | Fields | To review |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@ One invented protein: its sequence, family and active site. Four proteins; Helix
 
 |  |  |
 |---|---|
-| Contract | [protein.contract.yaml](../../../modules/genomics/packs/protein-engineering/contracts/protein.contract.yaml) · version 1.0 |
+| Contract | [protein.contract.yaml](../../../packs/protein-engineering/contracts/protein.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -104,7 +104,7 @@ One amino acid position of a protein: what it is, where it sits in the fold, how
 
 |  |  |
 |---|---|
-| Contract | [residue.contract.yaml](../../../modules/genomics/packs/protein-engineering/contracts/residue.contract.yaml) · version 1.0 |
+| Contract | [residue.contract.yaml](../../../packs/protein-engineering/contracts/residue.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -179,7 +179,7 @@ Two positions of a protein that sit close in space though they are not neighbour
 
 |  |  |
 |---|---|
-| Contract | [residue-contact.contract.yaml](../../../modules/genomics/packs/protein-engineering/contracts/residue-contact.contract.yaml) · version 1.0 |
+| Contract | [residue-contact.contract.yaml](../../../packs/protein-engineering/contracts/residue-contact.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -236,7 +236,7 @@ One measurement of the scan: what changing one position of a protein to one amin
 
 |  |  |
 |---|---|
-| Contract | [dms-score.contract.yaml](../../../modules/genomics/packs/protein-engineering/contracts/dms-score.contract.yaml) · version 1.0 |
+| Contract | [dms-score.contract.yaml](../../../packs/protein-engineering/contracts/dms-score.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -304,7 +304,7 @@ One designed variant of Helixase-7 from one round of the campaign: its parent, h
 
 |  |  |
 |---|---|
-| Contract | [design.contract.yaml](../../../modules/genomics/packs/protein-engineering/contracts/design.contract.yaml) · version 1.0 |
+| Contract | [design.contract.yaml](../../../packs/protein-engineering/contracts/design.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -376,7 +376,7 @@ One amino acid change of one design: the position, what it was and what it becam
 
 |  |  |
 |---|---|
-| Contract | [design-mutation.contract.yaml](../../../modules/genomics/packs/protein-engineering/contracts/design-mutation.contract.yaml) · version 1.0 |
+| Contract | [design-mutation.contract.yaml](../../../packs/protein-engineering/contracts/design-mutation.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -440,7 +440,7 @@ One round of the campaign: how the designs were made, how many, and how well the
 
 |  |  |
 |---|---|
-| Contract | [design-round.contract.yaml](../../../modules/genomics/packs/protein-engineering/contracts/design-round.contract.yaml) · version 1.0 |
+| Contract | [design-round.contract.yaml](../../../packs/protein-engineering/contracts/design-round.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |

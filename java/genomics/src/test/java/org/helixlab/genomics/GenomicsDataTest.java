@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The screens answer from the lake: the module's variants, genes and cohorts are the rows of the kinds variant, sample, gene (and cohort)
- * the kernel's bindings give, here the demo lake's own rows (data/testdata/genomics: what {@code lake demo} builds into genomicslake), and the
+ * the kernel's bindings give, here the demo lake's own rows (testdata/genomics: what {@code lake demo} builds into genomicslake), and the
  * module reads no file of any kind: nothing in its main code opens a path or a VCF.
  */
 @Tag("module")
@@ -48,7 +48,7 @@ class GenomicsDataTest {
 
     /** The demo lake's rows of each kind, as the kernel's bindings give them (the committed test data stands for the lake). */
     static ShowcaseData.Source demoLake() {
-        Path root = base().resolve("../../../../data/testdata/genomics").normalize();
+        Path root = base().resolve("../../testdata/genomics").normalize();
         ObjectMapper json = new ObjectMapper();
         return (kind, sink) -> {
             Path folder = root.resolve(kind);

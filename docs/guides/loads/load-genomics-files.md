@@ -170,4 +170,4 @@ BADGENE,3,notanumber,10,
 | exit 3, nothing loaded | nothing was dropped | nothing; the drop folder is `<data>/genomics/inbox` (`GENOMICS_INBOX_DIR` or `--from-dir` names another) |
 | *no server jar in .../lib* | the load needs the jar | `python3.13 tools/drishti.py build jar` |
 
-More: [the genomics loader README](../../../tools/loaders/genomics/README.md) and [the genomics module guide](../../../modules/genomics/docs/guide.md).
+More: the genomics loader README and [the genomics module guide](../../guide.md).

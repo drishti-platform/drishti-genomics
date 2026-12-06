@@ -130,7 +130,7 @@ From a running server: `drishti.py dataload status` (waiting files, failures wit
 
 ## Reference
 
-**What it writes.** Lake `genomicslake`; symbolic table names `genomics/variant`. The data contract of every field: `modules/genomics/packs/genomics/contracts/variant.yaml` (the module guide: [guide.md](../../../modules/genomics/docs/guide.md)). The day's files are `<data>/datafeeds/clinvar/<date>/<table>.<date>.jsonl.gz` with a `manifest.json` (licence, SHA-256 and row count of each file). Settings, datasets and options: [`modules/genomics/feeds/clinvar.md`](../../../modules/genomics/feeds/clinvar.md) (generated from `modules/genomics/feeds/clinvar.yaml`).
+**What it writes.** Lake `genomicslake`; symbolic table names `genomics/variant`. The data contract of every field: `modules/genomics/packs/genomics/contracts/variant.yaml` (the module guide: [guide.md](../../guide.md)). The day's files are `<data>/datafeeds/clinvar/<date>/<table>.<date>.jsonl.gz` with a `manifest.json` (licence, SHA-256 and row count of each file). Settings, datasets and options: [`modules/genomics/feeds/clinvar.md`](../../../feeds/clinvar.md) (generated from `modules/genomics/feeds/clinvar.yaml`).
 
 **Input and date rules.** Nothing to prepare. The panel is the `genes` option of `modules/genomics/feeds/clinvar.yaml` (any HGNC symbols); `--set genes=MLH1,MSH2,APC --set max-per-gene=500` overrides it for one run, and `significance` takes ClinVar's clinical significance terms (an empty list takes every record). Each run is a snapshot of the panel on its business date: a variant ClinVar reclassifies shows its new significance from the next date on, and older dates keep what they said. Running it again on the same date left the lake at 568 rows for that date (replaced, not doubled).
 
@@ -154,4 +154,4 @@ From a running server: `drishti.py dataload status` (waiting files, failures wit
 | *refused: ... committed folder ... may not be redistributed* | internal-only data headed into the repository | leave the default (the data folder); `--internal-ok` only with `--snapshot`, for an internal demo |
 | fewer rows loaded than pulled | the load rejected rows | `dataload status` and the run's load report give the reason per row |
 
-More: [tools/loaders/genomics/README.md](../../../tools/loaders/genomics/README.md) (the loader README), [WORLD_DATA_GUIDE.md](../WORLD_DATA_GUIDE.md) (the data, in depth) and [the feeds' engine](../../../tools/loaders/common/README.md).
+More: tools/loaders/genomics/README.md (the loader README), WORLD_DATA_GUIDE.md (the data, in depth) and the feeds' engine.

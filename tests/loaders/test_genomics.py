@@ -30,7 +30,7 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).resolve().parent
-GEN = HERE.parents[1] / "genomics"
+GEN = HERE.parents[1] / "feeds"
 sys.path[:0] = [str(HERE.parent), str(GEN)]
 import clinvar as CV  # noqa: E402
 import ensembl as EN  # noqa: E402
@@ -104,7 +104,7 @@ def test_the_feed_files_are_valid_and_carry_their_licence(name):
 
 def test_the_lake_file_lists_the_four_kinds():
     import yaml
-    doc = yaml.safe_load(module_layout.resource_file("lakes", "genomicslake.yaml", FB.ROOT).read_text(encoding="utf-8"))
+    doc = yaml.safe_load(module_layout.resource_file("lakes", "genomicslake.yaml", G.ROOT).read_text(encoding="utf-8"))
     # the four kinds, and the two feeds' own tables (the module's Home reads them by these names), each of a kind the contracts know
     assert set(doc["tables"]) == {f"genomics.{k}" for k in G.KINDS} | {"genomics.clinvar-variant", "genomics.ensembl-gene"}
     assert {t["id"] for t in doc["tables"].values()} == {G.contract(k)["key"] for k in G.KINDS}
@@ -269,7 +269,7 @@ def test_an_empty_drop_folder_is_nothing_to_do(tmp_path):
 
 
 def test_a_lake_name_is_known_and_the_loader_names_no_path(tmp_path):
-    text = (GEN / "genomics_run.py").read_text(encoding="utf-8")
+    text = (HERE.parents[1] / "tools" / "genomics_run.py").read_text(encoding="utf-8")
     assert "/home/" not in text and "C:\\" not in text
 
 
@@ -278,19 +278,19 @@ def test_the_screens_read_the_lake_through_the_packs_connector_and_no_module_fol
     of the module or the loader names the old <data>/modules/genomics/vcf folder."""
     import yaml
     root = G.ROOT
-    pack = yaml.safe_load((root / "modules" / "genomics" / "packs" / "genomics" / "pack.yaml").read_text(encoding="utf-8"))
+    pack = yaml.safe_load((root / "packs" / "genomics" / "pack.yaml").read_text(encoding="utf-8"))
     lake = yaml.safe_load(module_layout.resource_file("lakes", "genomicslake.yaml", root).read_text(encoding="utf-8"))
     conn = pack["connectors"]["genomics-store"]
     assert conn["plugin"] == "delta" and conn["settings"]["lake"] == "genomicslake"
     assert conn["settings"]["lake-tables"].split(",") == ["genomics." + k for k in G.KINDS] and set(conn["settings"]["lake-tables"].split(",")) <= set(lake["tables"])
     feeds = {"clinvar-variant": "genomics-feeds", "ensembl-gene": "genomics-feeds"}      # the two public feeds' kinds: their own connector, their own tables
     assert pack["routes"] == {**{k: "genomics-store" for k in G.KINDS}, **feeds} and pack["kinds"] == [*G.KINDS, *feeds]
-    assert "genomics" in yaml.safe_load((root / "modules" / "genomics" / "module.yaml").read_text(encoding="utf-8"))["packs"]["list"]
+    assert "genomics" in yaml.safe_load((root / "module.yaml").read_text(encoding="utf-8"))["packs"]["list"]
     manifest = yaml.safe_load((root / "data" / "testdata" / "testdata.yaml").read_text(encoding="utf-8"))
     mine = {d["kind"]: d for d in manifest["datasets"] if d["pack"] == "genomics"}
     assert set(mine) == {"variant", "sample", "gene"} and all(d["lake"] == "genomicslake" and d["connector"] == "genomics-store" for d in mine.values())
     assert {k: d["documents"] for k, d in mine.items()} == {"variant": 120, "sample": 24, "gene": 8}
-    for f in list((root / "modules" / "genomics" / "java").rglob("main/**/*.java")) + [p for p in (root / "tools" / "loaders" / "genomics").glob("*.py") if p.name == "genomics_run.py"]:
+    for f in list((root / "java").rglob("main/**/*.java")) + [root / "tools" / "genomics_run.py"]:
         text = f.read_text(encoding="utf-8")
         assert "modules/genomics/vcf" not in text and '/ "vcf"' not in text, f   # no vcf folder; "vcf" as a file type is the loader's
 

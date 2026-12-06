@@ -10,14 +10,14 @@
 For the person who keeps the genomics module's data fresh. Two jobs, both ending in the same lake (`genomicslake`) and the same four tables
 (`variant`, `sample`, `gene`, `cohort`, the contracts of the genomics module):
 
-1. **Public sources** run as **feeds**, like the feeds in [external/](external.md): `clinvar` (NCBI ClinVar variants of a gene panel)
+1. **Public sources** run as **feeds**, like the feeds in external/: `clinvar` (NCBI ClinVar variants of a gene panel)
    and `ensembl` (Ensembl gene annotations of the same panel). One command each; small by default (a daily run is about ten requests and
    under 10 seconds).
 2. **Your own files**: you drop VCF files (plain or gzipped) and gene, sample or cohort tables (CSV or JSON Lines) in one folder, and one
    command checks them against the contracts and loads them. No conversion by hand.
 
-The engine is the shared one ([common/README.md](common.md)): no second pull-and-load machinery. Depth on the module:
-[modules/genomics/docs/guide.md](../../modules/genomics/docs/guide.md); on feeds: [WORLD_DATA_GUIDE.md](../guides/WORLD_DATA_GUIDE.md) section 19.
+The engine is the shared one (common/README.md): no second pull-and-load machinery. Depth on the module:
+[modules/genomics/docs/guide.md](../guide.md); on feeds: WORLD_DATA_GUIDE.md section 19.
 
 On Linux write `python3`; on Windows `py -3.13` and `\` in paths. `PY` below stands for that interpreter.
 
@@ -36,8 +36,8 @@ Every row is in the contract of its kind (`modules/genomics/packs/genomics/contr
 `GENE` or `COHORT_ID`; numbers are numbers, lists are lists. The public feeds add columns the contract does not list (`CLNSIG`,
 `REVIEW_STATUS`, `CONDITIONS`, `CLINVAR_ID` on variants; `ENSEMBL_ID`, `BIOTYPE`, `DESCRIPTION` on genes); they are kept in the lake.
 
-The feeds' pages (source, licence, schedule, options) are generated: [`modules/genomics/feeds/clinvar.md`](../../modules/genomics/feeds/clinvar.md) and
-[`modules/genomics/feeds/ensembl.md`](../../modules/genomics/feeds/ensembl.md). The code: `clinvar.py`, `ensembl.py` (the feeds), `genomics_run.py` (your
+The feeds' pages (source, licence, schedule, options) are generated: [`modules/genomics/feeds/clinvar.md`](../../feeds/clinvar.md) and
+[`modules/genomics/feeds/ensembl.md`](../../feeds/ensembl.md). The code: `clinvar.py`, `ensembl.py` (the feeds), `genomics_run.py` (your
 files) and `genomics_kit.py` (the readers and the contract checks they share).
 
 **Why not gnomAD or 1000 Genomes.** gnomAD is a GraphQL API and the 1000 Genomes slices are tabix-indexed VCF on FTP: neither fits the
@@ -89,7 +89,7 @@ shared GET-and-cache client without new machinery, and a "small" scope of either
    ```
 
    `significance` (default `pathogenic, likely pathogenic`) takes ClinVar's clinical significance terms; an empty list takes every record.
-4. **Date, history, again**: as in [external/README.md](external.md): `--date 2026-11-26` for a business date, run the same
+4. **Date, history, again**: as in external/README.md: `--date 2026-11-26` for a business date, run the same
    command again and the date's rows are replaced whole, `--offline` uses the cache only, `--load inbox|python|none` picks another load
    route, `--lake-root DIR` writes a scratch copy of the lake instead of the real one.
 
@@ -211,10 +211,10 @@ is reference data for research and engineering, and its classifications change.
 
 ## See also
 
-[common/README.md](common.md) (the shared engine, writing a feed) · [external/README.md](external.md) (the same routine for
-the reference-data feeds) · [mrloader/README.md](mrloader.md) (a bank's files) · [the genomics module's guide](../../modules/genomics/docs/guide.md)
-· [DATA_GUIDE.md](../guides/DATA_GUIDE.md) (the data inbox).
+common/README.md (the shared engine, writing a feed) · external/README.md (the same routine for
+the reference-data feeds) · mrloader/README.md (a bank's files) · [the genomics module's guide](../guide.md)
+· DATA_GUIDE.md (the data inbox).
 
 ## Per-type guides
 
-One page per feed and one for your own files, with the daily command, the schedule, late and replaced days, the checks and the reference: [docs/guides/loads/README.md](../guides/loads/README.md) ([ClinVar](../guides/loads/load-clinvar.md), [Ensembl](../guides/loads/load-ensembl-genes.md), [your own VCF, gene and sample files](../guides/loads/load-genomics-files.md)).
+One page per feed and one for your own files, with the daily command, the schedule, late and replaced days, the checks and the reference: docs/guides/loads/README.md ([ClinVar](../guides/loads/load-clinvar.md), [Ensembl](../guides/loads/load-ensembl-genes.md), [your own VCF, gene and sample files](../guides/loads/load-genomics-files.md)).

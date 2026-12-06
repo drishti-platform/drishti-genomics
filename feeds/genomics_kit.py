@@ -36,8 +36,8 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-CONTRACTS = ROOT / "modules" / "genomics" / "packs" / "genomics" / "contracts"
+ROOT = Path(__file__).resolve().parents[1]      # this repository (the module's root)
+CONTRACTS = ROOT / "packs" / "genomics" / "contracts"
 KINDS = ("variant", "sample", "gene", "cohort")
 PACK = "genomics"
 

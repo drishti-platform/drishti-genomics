@@ -23,7 +23,7 @@
   <parent>
     <groupId>com.ash.drishti</groupId>
     <artifactId>drishti-module-parent</artifactId>
-    <version>${revision}</version>
+    <version>2.9.11.i9e</version>   <!-- the exact framework revision: a parent taken from a repository needs the literal version; it must equal .mvn/maven.config -->
     <relativePath/>   <!-- from the framework's SDK repository: mvn -s <drishti.home>/sdk/settings.xml -->
   </parent>
   <groupId>org.helixlab</groupId>

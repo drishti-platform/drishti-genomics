@@ -133,7 +133,7 @@ No samples ship: documents are read live from its connector `genomics-feeds` (pl
 |---|---|---|---|
 | Your own VCF files and gene, sample and cohort tables (the demo data is the module's synthetic samples) | Yours (the demo data is proprietary and part of Drishti) | no | variant, sample, gene, cohort |
 
-External data: Your own VCF files and gene, sample and cohort tables (the demo data is the module's synthetic samples). Each source's URL, licence and data feed are on the External data help page, [docs/guides/WORLD_DATA_GUIDE.md](../../../../docs/guides/WORLD_DATA_GUIDE.md).
+External data: Your own VCF files and gene, sample and cohort tables (the demo data is the module's synthetic samples). Each source's URL, licence and data feed are on the External data help page, docs/guides/WORLD_DATA_GUIDE.md.
 
 ## Enabling and dependencies
 
@@ -160,4 +160,4 @@ The pack's files are written by `tools/packgen/genomics_module/make.py`; its `--
 
 ## See also
 
-- [Packs](../../../../docs/guides/BUILD_GUIDE.md#31-the-packs-that-ship-turning-them-on-who-sees-which) and the [pack developer's guide](../../../../docs/guides/BUILD_GUIDE.md) (the README standard).
+- Packs and the pack developer's guide (the README standard).

@@ -37,7 +37,7 @@ Version 0.1.0, for Drishti framework i9e (`v2.9.11.i_9e`). You need a built fram
 
 ```
 DRISHTI_HOME=<a framework install>
-mvn -s $DRISHTI_HOME/sdk/settings.xml -Dmaven.repo.local=<repo> -Ddrishti.home=$DRISHTI_HOME verify     # build and test the module
+DRISHTI_HOME=$DRISHTI_HOME mvn -s $DRISHTI_HOME/sdk/settings.xml -Dmaven.repo.local=<repo> -Ddrishti.home=$DRISHTI_HOME verify     # build and test the module
 DRISHTI_HOME=$DRISHTI_HOME python3 -m pytest -q tests/test_start.py                                    # the start test through the SDK harness
 ```
 

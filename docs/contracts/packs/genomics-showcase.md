@@ -17,7 +17,7 @@
 
 # Data contracts of the genomics-showcase pack
 
-One section per command of the pack: the shape of its data, how it is stored and checked, and what a person still has to confirm. The rules every contract shares are in [the contracts README](../README.md); the index of every command is [packs/README.md](README.md). The pack's README, [modules/genomics/packs/genomics-showcase/README.md](../../../modules/genomics/packs/genomics-showcase/README.md), links each kind here and to its example (tools/packgen/common/guide_data.py) next to where each kind's data comes from (*Data retrieval*).
+One section per command of the pack: the shape of its data, how it is stored and checked, and what a person still has to confirm. The rules every contract shares are in the contracts README; the index of every command is packs/README.md. The pack's README, [modules/genomics/packs/genomics-showcase/README.md](../../../packs/genomics-showcase/README.md), links each kind here and to its example (tools/packgen/common/guide_data.py) next to where each kind's data comes from (*Data retrieval*).
 
 | Command | Kind | Class | Status | Fields | To review |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@ One gene of the synthetic genome: where it sits, what it does, how long its prot
 
 |  |  |
 |---|---|
-| Contract | [study-gene.contract.yaml](../../../modules/genomics/packs/genomics-showcase/contracts/study-gene.contract.yaml) · version 1.0 |
+| Contract | [study-gene.contract.yaml](../../../packs/genomics-showcase/contracts/study-gene.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -102,7 +102,7 @@ One patient's sample of the 1,500 of cohort ONC-1: the clinical tracks, the resp
 
 |  |  |
 |---|---|
-| Contract | [study-sample.contract.yaml](../../../modules/genomics/packs/genomics-showcase/contracts/study-sample.contract.yaml) · version 1.0 |
+| Contract | [study-sample.contract.yaml](../../../packs/genomics-showcase/contracts/study-sample.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -177,7 +177,7 @@ One variant site of the synthetic genome: its place, the change it makes to the 
 
 |  |  |
 |---|---|
-| Contract | [study-variant.contract.yaml](../../../modules/genomics/packs/genomics-showcase/contracts/study-variant.contract.yaml) · version 1.0 |
+| Contract | [study-variant.contract.yaml](../../../packs/genomics-showcase/contracts/study-variant.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -250,7 +250,7 @@ One sample carrying one variant: the genotype, the fraction of reads that show i
 
 |  |  |
 |---|---|
-| Contract | [variant-call.contract.yaml](../../../modules/genomics/packs/genomics-showcase/contracts/variant-call.contract.yaml) · version 1.0 |
+| Contract | [variant-call.contract.yaml](../../../packs/genomics-showcase/contracts/variant-call.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -314,7 +314,7 @@ One variant tested against one trait: the p-value, its negative log, the effect 
 
 |  |  |
 |---|---|
-| Contract | [association.contract.yaml](../../../modules/genomics/packs/genomics-showcase/contracts/association.contract.yaml) · version 1.0 |
+| Contract | [association.contract.yaml](../../../packs/genomics-showcase/contracts/association.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -385,7 +385,7 @@ One stretch of a sample's genome with a copy number other than two: an amplifica
 
 |  |  |
 |---|---|
-| Contract | [cnv-segment.contract.yaml](../../../modules/genomics/packs/genomics-showcase/contracts/cnv-segment.contract.yaml) · version 1.0 |
+| Contract | [cnv-segment.contract.yaml](../../../packs/genomics-showcase/contracts/cnv-segment.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
@@ -450,7 +450,7 @@ One gene in one biological pathway and the part it plays there. Twelve invented 
 
 |  |  |
 |---|---|
-| Contract | [pathway-gene.contract.yaml](../../../modules/genomics/packs/genomics-showcase/contracts/pathway-gene.contract.yaml) · version 1.0 |
+| Contract | [pathway-gene.contract.yaml](../../../packs/genomics-showcase/contracts/pathway-gene.contract.yaml) · version 1.0 |
 | Class | fundamental |
 | Status | active |
 | Source | synthetic: the seeded generator tools/packgen/genomics_showcase/make.py (nothing real: the genes, patients, protein and designs are invented) |
