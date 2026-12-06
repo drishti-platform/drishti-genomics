@@ -25,6 +25,7 @@ Dependencies run one way: this repository needs the framework (a pinned release 
 | `packs/`, `data/` | the module's three packs and its sample files |
 | `console/`, `elements/` | the pages (format 2) and the variant lollipop visual |
 | `lakes/`, `feeds/`, `engines/`, `homes/`, `lenses/` | lake, feed (ClinVar, Ensembl) and engine definitions, the genomicist's Home, the Research lens |
+| `run-configs/`, `drishti-genomics.code-workspace` | the IDE launchers: IntelliJ and PyCharm run configurations, the VS Code workspace |
 | `docs/` | Help (`help.yaml`), the guide, the loader pages and data contracts: all genomics Help is here and reaches the framework's Help through the module |
 | `distribution/` | `drishti.genomics.yaml`, the application's distribution file (brand, Research lens, Home roles) |
 | `tools/` | the sample generator and loader CLI; `testdata/` the committed synthetic data |
@@ -40,6 +41,10 @@ DRISHTI_HOME=<a framework install>
 DRISHTI_HOME=$DRISHTI_HOME mvn -s $DRISHTI_HOME/sdk/settings.xml -Dmaven.repo.local=<repo> -Ddrishti.home=$DRISHTI_HOME verify     # build and test the module
 DRISHTI_HOME=$DRISHTI_HOME python3 -m pytest -q tests/test_start.py                                    # the start test through the SDK harness
 ```
+
+**Guides.** [Deployment](docs/DEPLOYMENT_GUIDE.md) (install into a Drishti install, verify, upgrade, roll back, Linux, Windows and macOS),
+[QA](docs/QA_GUIDE.md) (the suites, what green looks like, the manual checks), [IDE](docs/IDE_GUIDE.md) (IntelliJ IDEA, PyCharm and VS Code, with the launchers in
+`run-configs/` and `drishti-genomics.code-workspace`); each also as a PDF beside it.
 
 To run it: place the packed module (`module.yaml` and its `.dmod`, packed against the install's exec jar) in `<home>/modules`, place
 `engine-genomics-workbench-<version>.jar` in `<home>/lib/engines` (the pin is `drishti.engines.version` in `pom.xml`), select

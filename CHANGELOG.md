@@ -5,6 +5,10 @@
 
 # Changelog
 
+## Unreleased
+
+- Guides: `docs/DEPLOYMENT_GUIDE.md`, `docs/QA_GUIDE.md`, `docs/IDE_GUIDE.md` (and PDFs); IDE launchers in `run-configs/` and `drishti-genomics.code-workspace`.
+
 ## 0.1.0 (for Drishti framework i9e, `v2.9.11.i_9e`)
 
 - First release as its own repository. The genomics module (VCF reader; kinds variant, sample, gene, cohort), its three packs (genomics, genomics

@@ -1,0 +1,43 @@
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL. See the LICENSE file in the root of this repository for the full terms.
+
+  Genomics: build module: the module's Java tests, the .dmod in java/genomics/target/dmod and the conformance checks C1-C14.
+  Use it when: after a clone or a pull (the one to click).
+  The framework install is $USER_HOME$/drishti-framework: change that one path in this file (or in the run configuration) if your install is elsewhere.
+-->
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Genomics: build module" type="MavenRunConfiguration" factoryName="Maven" folderName="IntelliJ-genomics-build">
+    <MavenSettings>
+      <option name="myGeneralSettings" />
+      <option name="myRunnerSettings" />
+      <option name="myRunnerParameters">
+        <MavenRunnerParameters>
+          <option name="profiles">
+            <set />
+          </option>
+          <option name="goals">
+            <list>
+              <option value="clean" />
+              <option value="verify" />
+              <option value="-s" />
+              <option value="$USER_HOME$/drishti-framework/sdk/settings.xml" />
+              <option value="-Ddrishti.home=$USER_HOME$/drishti-framework" />
+            </list>
+          </option>
+          <option name="pomFileName" />
+          <option name="profilesMap">
+            <map />
+          </option>
+          <option name="resolveToWorkspace" value="false" />
+          <option name="workingDirPath" value="$PROJECT_DIR$" />
+        </MavenRunnerParameters>
+      </option>
+    </MavenSettings>
+    <method v="2" />
+  </configuration>
+</component>
