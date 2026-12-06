@@ -94,7 +94,7 @@ def test_install_writes_only_the_application_folder_and_its_ini(s):
     import settingsfile
     keys = settingsfile.read(s.envs / "genomics.ini")
     assert keys["drishti.modules.home"] == f"{s.fw / 'modules'},{home / 'modules'}"
-    assert keys["drishti.engines.home"] == f"{s.fw / 'lib' / 'engines'},{home / 'engines'}"
+    assert keys["drishti.engine-lib.path"] == f"{s.fw / 'lib' / 'engines'},{home / 'engines'}"
     assert [f.name for f in settings_layers.layered("genomics", envs=s.envs)] == ["base.ini", "genomics.ini", "secrets.ini"]
 
 

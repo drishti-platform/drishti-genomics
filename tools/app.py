@@ -119,7 +119,7 @@ def install(a) -> int:
         say(f"console part in {target}: name {plugins} in the console's setting plugins.dirs")
     ini = layers.write_app(APP, {"drishti.distribution": str(folder / "distribution" / DISTRIBUTION.name),
                                  "drishti.modules.home": f"{fw / 'modules'},{folder / 'modules'}",
-                                 "drishti.engines.home": f"{fw / 'lib' / 'engines'},{folder / 'engines'}"}, envs=envs, modules=[APP])
+                                 "drishti.engine-lib.path": f"{fw / 'lib' / 'engines'},{folder / 'engines'}"}, envs=envs, modules=[APP])
     say(f"settings written: {ini}   (start with: python tools/drishti.py --app {APP} start server; DRISHTI_ENVS={envs})")
     return 0
 
