@@ -24,7 +24,7 @@ import org.springframework.http.ResponseEntity;
 /**
  * The kernel's door on every genomics route (pre-gate S1): the module holds the rows of its kinds in one snapshot read as the module, so
  * each route asks the kernel, as the person of the request, whether they may open every kind its answer is made of (their roles and the
- * kinds' packs, as the REST paths of the kernel ask) before a row leaves. A person without the genomics packs (the demo market-data user)
+ * kinds' packs, as the REST paths of the kernel ask) before a row leaves. A person without the genomics packs (the demo market_data user)
  * is refused with the kernel's own status and words; nothing of the snapshot is shared with them.
  */
 public final class GenomicsAccess {

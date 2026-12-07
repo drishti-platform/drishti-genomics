@@ -95,7 +95,7 @@ class GenomicsDataTest {
     }
 
     /**
-     * Pre-gate S1: every route asks the kernel as the person. The demo genomics user reads the rows; the demo market-data user (role
+     * Pre-gate S1: every route asks the kernel as the person. The demo genomics user reads the rows; the demo market_data user (role
      * market-data-reader, none of the genomics kinds) is refused with the kernel's 403 on every route, and no row leaves.
      */
     @Test

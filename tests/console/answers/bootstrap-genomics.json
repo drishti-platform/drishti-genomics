@@ -12,37 +12,37 @@
     },
     "BND" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "BOOK" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "CAL" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "CBANK" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "central-banks"
     },
     "CBNK" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "central-banks"
     },
     "CBSER" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "central-banks"
     },
     "CCP" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "CCR" : {
@@ -52,33 +52,33 @@
     },
     "CDS" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "CLR" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "CLYP" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "calypso"
     },
     "CMD" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "CMDC" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "CMDV" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "CNV" : {
       "loaded" : true,
@@ -87,7 +87,7 @@
     },
     "CO" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "news-and-markets"
     },
     "COLL" : {
@@ -102,18 +102,18 @@
     },
     "CORE" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "CORR" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "CORRC" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "CPMTM" : {
       "loaded" : false,
@@ -122,18 +122,18 @@
     },
     "CPTY" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "CPV" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "CRV" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "CSA" : {
       "loaded" : false,
@@ -142,7 +142,7 @@
     },
     "CTRD" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "trading"
     },
     "CVA" : {
@@ -157,13 +157,13 @@
     },
     "DESK" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "DIV" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "DMS" : {
       "loaded" : true,
@@ -187,48 +187,48 @@
     },
     "ECG" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "ECON" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "EDGAR" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "us-equities"
     },
     "ELEC" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "ENDR" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "endur"
     },
     "EQ" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "EQB" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "EQV" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "EQX" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "EXP" : {
       "loaded" : false,
@@ -237,28 +237,28 @@
     },
     "FACT" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "us-equities"
     },
     "FCST" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "FILING" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "us-equities"
     },
     "FISC" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "FIX" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "FRTB" : {
       "loaded" : false,
@@ -267,23 +267,23 @@
     },
     "FUND" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "funds"
     },
     "FUNDS" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "funds"
     },
     "FX" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "FXF" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "FXS" : {
       "loaded" : false,
@@ -292,17 +292,17 @@
     },
     "FXV" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "GDELT" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "gdelt-events"
     },
     "GDLT" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "gdelt-events"
     },
     "GENOMICS" : {
@@ -312,92 +312,92 @@
     },
     "GLEIF" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "gleif"
     },
     "GRP" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "HELD" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "funds"
     },
     "ICIX" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "ici"
     },
     "IDX" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "us-equities"
     },
     "INF" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "INFC" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "IRV" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "ISS" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "ITRD" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "trading"
     },
     "JUR" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "LABR" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "LE" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "LEI" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "gleif"
     },
     "LEIC" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "gleif"
     },
     "LEIG" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "gleif"
     },
     "LEIM" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "gleif"
     },
     "LEIR" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "gleif"
     },
     "LIM" : {
@@ -407,12 +407,12 @@
     },
     "LTRD" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "trading"
     },
     "MACRO" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "MC" : {
@@ -422,8 +422,8 @@
     },
     "MKT" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "MRSK" : {
       "loaded" : false,
@@ -432,12 +432,12 @@
     },
     "MURX" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "murex"
     },
     "NEWS" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "news-and-markets"
     },
     "NSET" : {
@@ -452,42 +452,42 @@
     },
     "NSTAT" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "national-statistics"
     },
     "NWMK" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "news-and-markets"
     },
     "OECD" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "oecd"
     },
     "OECDP" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "oecd"
     },
     "OECDS" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "oecd"
     },
     "OFFC" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "ONEWS" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "official-news"
     },
     "PARTY" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "PATHWAY" : {
@@ -522,12 +522,12 @@
     },
     "PREL" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "official-news"
     },
     "PRESS" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "official-news"
     },
     "PROT" : {
@@ -542,33 +542,33 @@
     },
     "PTRD" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "trading"
     },
     "PXH" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "us-equities"
     },
     "QUOTE" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "news-and-markets"
     },
     "REGE" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "REGN" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "REPO" : {
       "loaded" : false,
-      "module" : "market-data",
-      "pack" : "market-data"
+      "module" : "market_data",
+      "pack" : "market_data"
     },
     "RESIDUE" : {
       "loaded" : true,
@@ -602,7 +602,7 @@
     },
     "SIC" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "us-equities"
     },
     "SIMM" : {
@@ -617,7 +617,7 @@
     },
     "SOCI" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "SPV" : {
@@ -642,7 +642,7 @@
     },
     "STCAN" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "national-statistics"
     },
     "STR" : {
@@ -657,32 +657,32 @@
     },
     "SWPO" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "swapone"
     },
     "TOPIC" : {
       "loaded" : false,
-      "module" : "news-and-events",
+      "module" : "news_and_events",
       "pack" : "news-and-markets"
     },
     "TRACK" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "funds"
     },
     "TRD" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "trading"
     },
     "TRDR" : {
       "loaded" : false,
-      "module" : "reference-data",
+      "module" : "reference_data",
       "pack" : "core"
     },
     "TRDS" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "trading"
     },
     "TVAL" : {
@@ -692,12 +692,12 @@
     },
     "USEQ" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "us-equities"
     },
     "USEQS" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "us-equities"
     },
     "VCALL" : {
@@ -727,27 +727,27 @@
     },
     "WDEV" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-development"
     },
     "WDI" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-development"
     },
     "WDIS" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-development"
     },
     "WRLD" : {
       "loaded" : false,
-      "module" : "external-data",
+      "module" : "external_data",
       "pack" : "world-economy"
     },
     "WSSX" : {
       "loaded" : false,
-      "module" : "trading-systems",
+      "module" : "trading_systems",
       "pack" : "wss"
     },
     "XOFC" : {
@@ -987,7 +987,7 @@
           "description" : "Curves, surfaces, fixings and prices, the market data that feeds risk and valuations, in one place",
           "edition" : "market",
           "home" : {
-            "home" : "market-data",
+            "home" : "market_data",
             "sections" : {
               "capabilities" : false,
               "grammar" : false,
@@ -1345,11 +1345,11 @@
   },
   "modules" : [ {
     "console-menus" : [ ],
-    "docs" : [ "reference-data" ],
-    "domain" : "reference-data",
+    "docs" : [ "reference_data" ],
+    "domain" : "reference_data",
     "domain-label" : "",
     "features" : [ ],
-    "id" : "reference-data",
+    "id" : "reference_data",
     "loaded" : true,
     "menus" : [ ],
     "packs" : [ "core", "gleif" ],
@@ -1531,14 +1531,14 @@
       "subject" : true
     } ],
     "docs" : [ ],
-    "domain" : "market-data",
+    "domain" : "market_data",
     "domain-label" : "",
     "features" : [ ],
-    "id" : "market-data",
+    "id" : "market_data",
     "loaded" : true,
     "menus" : [ "curves", "volatility", "fx", "credit", "markets" ],
-    "packs" : [ "market-data" ],
-    "requires" : [ "reference-data" ],
+    "packs" : [ "market_data" ],
+    "requires" : [ "reference_data" ],
     "state" : null,
     "title" : "Market data",
     "version" : null,
@@ -1587,11 +1587,11 @@
     "domain" : "trading",
     "domain-label" : "",
     "features" : [ ],
-    "id" : "trading-systems",
+    "id" : "trading_systems",
     "loaded" : true,
     "menus" : [ "blotter" ],
     "packs" : [ "trading", "endur", "calypso", "murex", "wss", "swapone", "ici" ],
-    "requires" : [ "market-data", "reference-data" ],
+    "requires" : [ "market_data", "reference_data" ],
     "state" : null,
     "title" : "Trading systems",
     "version" : null,
@@ -1905,7 +1905,7 @@
     "loaded" : true,
     "menus" : [ "positions", "risk", "counterparties" ],
     "packs" : [ "market-risk", "counterparty-risk" ],
-    "requires" : [ "market-data", "reference-data", "trading-systems" ],
+    "requires" : [ "market_data", "reference_data", "trading_systems" ],
     "state" : null,
     "title" : "Risk",
     "version" : null,
@@ -1957,7 +1957,7 @@
         } ],
         "title" : "Economies"
       } ],
-      "domain" : "external-data",
+      "domain" : "external_data",
       "icon" : "globe2",
       "id" : "economies",
       "label" : "Economies",
@@ -2001,11 +2001,11 @@
       "label" : "Companies",
       "subject" : true
     } ],
-    "docs" : [ "external-data" ],
-    "domain" : "external-data",
+    "docs" : [ "external_data" ],
+    "domain" : "external_data",
     "domain-label" : "",
     "features" : [ ],
-    "id" : "external-data",
+    "id" : "external_data",
     "loaded" : true,
     "menus" : [ "markets", "economies", "companies" ],
     "packs" : [ "world-economy", "world-development", "national-statistics", "oecd", "central-banks", "funds", "us-equities" ],
@@ -2051,11 +2051,11 @@
       } ],
       "id" : "markets"
     } ],
-    "docs" : [ "news-and-events" ],
-    "domain" : "news-and-events",
+    "docs" : [ "news_and_events" ],
+    "domain" : "news_and_events",
     "domain-label" : "",
     "features" : [ ],
-    "id" : "news-and-events",
+    "id" : "news_and_events",
     "loaded" : true,
     "menus" : [ "markets" ],
     "packs" : [ "news-and-markets", "official-news", "gdelt-events" ],

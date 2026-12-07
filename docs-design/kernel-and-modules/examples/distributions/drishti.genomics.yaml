@@ -38,7 +38,7 @@ theme:
 
 modules:
   - { id: genomics, version: ">=0.1 <1", required: true, enabled: true }   # the SDK's genomics-sample module
-  # no banking, market-data or economy: their packs, functions, lenses, Help and files do not exist here
+  # no banking, market_data or economy: their packs, functions, lenses, Help and files do not exist here
 
 lenses:
   offered: [cohorts, variants, lab, cio]
