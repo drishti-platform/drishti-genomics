@@ -7,6 +7,9 @@
 
 ## Unreleased
 
+- Tests: the H2 panel-equivalence tests of the genomics packs (`H2SamplePanelEquivalenceTest`, `H2FixturePanelEquivalenceTest`) have their own home, `tests/it`: an
+  in-process Spring test project on the framework's SDK repository (framework tier), with this application's own showcase lake (`GenomicsShowcaseLake`: `testdata/`
+  through the framework's lake loader, into a folder of the test run). They no longer need a `genomics-showcase` lake in the framework.
 - Guides: `docs/DEPLOYMENT_GUIDE.md`, `docs/QA_GUIDE.md`, `docs/IDE_GUIDE.md` (and PDFs); IDE launchers in `run-configs/` and `drishti-genomics.code-workspace`.
 
 ## 0.1.0 (for Drishti framework i9e, `v2.9.11.i_9e`)

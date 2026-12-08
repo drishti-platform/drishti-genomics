@@ -30,7 +30,7 @@ import org.springframework.test.context.DynamicPropertySource;
 
         "drishti.security.enabled=true", "drishti.security.secret=test-secret-that-is-at-least-32-bytes-long",
         "drishti.packs.enabled=core,genomics-fixture",
-        "drishti.packs.extra-dirs=${drishti.h2.examples}",
+        "drishti.packs.extra-dirs=${drishti.app.root}/examples",
         "drishti.security.redact=NAME,TITLE,COUNTRY_NAME,VALUE",
         "drishti.security.roles.masked.kinds[0]=*", "drishti.security.roles.masked.raw=false",
         "drishti.security.roles.full.kinds[0]=*", "drishti.security.roles.full.raw=true"})
@@ -42,7 +42,6 @@ class H2FixturePanelEquivalenceTest {
     static {
         try {
             SITE = H2PanelEquivalence.site("fixture");
-            System.setProperty("drishti.h2.examples", Path.of(com.ash.lake.tck.TestRoots.repo(), "examples", "packs").toString());
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }

@@ -24,14 +24,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
-/** H2 on the packs drawn from their committed samples (the demo connector): {@link H2PanelEquivalence}. */
+/**
+ * H2 on the genomics showcase and protein-engineering packs, drawn from their lake: the lake is this application's own fixture
+ * ({@link GenomicsShowcaseLake}: testdata/ through the framework's lake loader into a folder of the test run), the one lake of this JVM.
+ * {@link H2PanelEquivalence}.
+ */
 @Tag("kernel")
 @SpringBootTest(properties = {"drishti.rachana.hot-reload=false", "drishti.sources.plugins.demo.settings.ticking=false",
 
         "drishti.security.enabled=true", "drishti.security.secret=test-secret-that-is-at-least-32-bytes-long",
-        "drishti.packs.enabled=core,genomics-showcase,protein-engineering,market_data,trading,retail-banking,logistics",
-        "drishti.packs.extra-dirs=${drishti.h2.examples}",
-        "drishti.security.redact=NAME,TITLE,COUNTRY_NAME,VALUE",
+        "drishti.packs.enabled=core,genomics-showcase,protein-engineering",
+                "drishti.security.redact=NAME,TITLE,COUNTRY_NAME,VALUE",
         "drishti.security.roles.masked.kinds[0]=*", "drishti.security.roles.masked.raw=false",
         "drishti.security.roles.full.kinds[0]=*", "drishti.security.roles.full.raw=true"})
 @AutoConfigureMockMvc
@@ -42,7 +45,6 @@ class H2SamplePanelEquivalenceTest {
     static {
         try {
             SITE = H2PanelEquivalence.site("samples");
-            System.setProperty("drishti.h2.examples", Path.of(com.ash.lake.tck.TestRoots.repo(), "examples", "packs").toString());
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
@@ -51,6 +53,9 @@ class H2SamplePanelEquivalenceTest {
     @DynamicPropertySource
     static void rachana(DynamicPropertyRegistry r) {
         r.add("drishti.rachana.dirs", SITE::toString);
+        r.add("drishti.data.dir", () -> GenomicsShowcaseLake.data().toString());
+        r.add("lake.data.dir", () -> GenomicsShowcaseLake.data().toString());
+        r.add("lake.lakes.dir", () -> GenomicsShowcaseLake.APP.resolve("lakes").toString());
     }
 
     @org.springframework.beans.factory.annotation.Autowired org.springframework.test.web.servlet.MockMvc mvc;
@@ -61,7 +66,7 @@ class H2SamplePanelEquivalenceTest {
     void theConvertedScreensDrawWhatTheInlinePanelsDrew() throws Exception {
         new H2PanelEquivalence() {
             { this.mvc = H2SamplePanelEquivalenceTest.this.mvc; this.tokens = H2SamplePanelEquivalenceTest.this.tokens; this.sutras = registry; }
-            @Override List<String> packs() { return List.of("genomics-showcase", "protein-engineering", "market_data", "trading", "retail-banking", "logistics"); }
+            @Override List<String> packs() { return List.of("genomics-showcase", "protein-engineering"); }
             @Override Path siteDir() { return SITE; }
         }.proveSame();
     }

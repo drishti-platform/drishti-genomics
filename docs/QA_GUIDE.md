@@ -44,11 +44,12 @@ Run **one heavy job at a time**: the SDK build test, the browser tests and a fra
 | Start tests | `tests/test_start.py` | the kernel plus this module, and nothing else, starts on a free port; without the module the distribution is refused by name (exit 2); the catalogue, Homes, commands, lake tables and GenUI fragments name no banking word | `DRISHTI_HOME`, the built `.dmod` |
 | SDK build test | `tools/test_sdk_builds_genomics.py` | the repository builds against the SDK folder alone (no kernel source): tests run, the `.dmod` is packed, the conformance checks pass. **Heavy: one Maven build** | `DRISHTI_HOME`, `mvn`, `DRISHTI_LOCAL_MAVEN_REPO` |
 | Loader tests | `tests/loaders` | VCF, gene, sample and cohort tables become the contract's rows; ClinVar and Ensembl feeds | `DRISHTI_FRAMEWORK` |
+| H2 panel tests | `tests/it` (`H2SamplePanelEquivalenceTest`, `H2FixturePanelEquivalenceTest`) | the converted screens of the genomics packs draw what their inline panels drew, over this application's own showcase lake built from `testdata/` | `DRISHTI_FRAMEWORK` (built with `build jar` and `build sdk --framework`), `DRISHTI_PYTHON`, `DRISHTI_LOCAL_MAVEN_REPO` |
 | Table tests | `tests/tools` | the table catalogue of the lake | none |
 | Console tests | `tests/console` (`test_genomics_lake.py`, `test_genomics_module.py`) | the lake builds from `testdata/`; the module's pages and API answer | `DRISHTI_FRAMEWORK` |
 | Browser tests | `tests/console/test_genomics_walk_browser.py`, `tests/framework/test_*_browser.py` | a browser walks the pages with no finance anywhere, the samples admin page, the modules beside the jar | `DRISHTI_FRAMEWORK`, the built `.dmod`, Playwright with Chromium |
 
-The Java tests of `tests/framework/*.java` and the files under `tests/framework/cut-from-framework/` are kept as text for the work listed in
+The other Java tests of `tests/framework/*.java` and the files under `tests/framework/cut-from-framework/` are kept as text for the work listed in
 [MIGRATION.md](https://github.com/drishti-platform/drishti-genomics/blob/v0.1.0/MIGRATION.md); they are not run by any suite above.
 
 ## 3. Run them
@@ -65,6 +66,10 @@ mvn -s "$DRISHTI_HOME/sdk/settings.xml" -Ddrishti.home="$DRISHTI_HOME" clean ver
 
 # the start tests (need the .dmod from the build)
 DRISHTI_HOME=<framework install> python3 -m pytest -q tests/test_start.py
+
+# the H2 panel tests (heavy: a Maven build and a server; the framework built with `build jar` and `build sdk --framework`)
+# after the module build above (the tests run on its .dmod); -Ddrishti.python: an interpreter with the drishti_lake wheel and deltalake
+mvn -f tests/it/pom.xml -s "$DRISHTI_FRAMEWORK/sdk/settings.xml" -Drevision=2.9.11.i9f -Ddrishti.framework="$DRISHTI_FRAMEWORK" -Ddrishti.python=<python> clean verify
 
 # the loaders and the table catalogue
 DRISHTI_FRAMEWORK=<framework> python3 -m pytest -q tests/loaders tests/tools

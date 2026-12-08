@@ -8,9 +8,10 @@
 Everything below was copied unchanged from the framework branch `i9e/phase0`; each needs its paths and imports re-pointed at this repository
 (and at `DRISHTI_FRAMEWORK`, a framework checkout or install) and then one run.
 
-- `tests/framework/*.java` (the in-process Spring tests: GenomicsDistributionServerTest, ExplainAboutTest, ExplainGlossaryTest, AskEndToEndTest,
-  H2FixturePanelEquivalenceTest, H2SamplePanelEquivalenceTest): they need the framework's `drishti-testkit` and test classes; run them as an
-  application test module against the framework's SDK repository, or replace them by process tests through `sdk_harness.py`.
+- `tests/framework/*.java` (the in-process Spring tests: GenomicsDistributionServerTest, ExplainAboutTest, ExplainGlossaryTest, AskEndToEndTest): they need the
+  framework's `drishti-testkit` and test classes; run them as an application test module against the framework's SDK repository, or replace them by process
+  tests through `sdk_harness.py`. **Done for the two H2 panel tests:** `H2SamplePanelEquivalenceTest` and `H2FixturePanelEquivalenceTest` now live in
+  `tests/it` (a Maven project on the framework tier of the SDK, `build sdk --framework`) with this application's own showcase lake built from `testdata/`.
 - `tests/console/*.py`, `tests/framework/test_*.py`: console tests that read `modules/genomics/...` and `config/...` of the framework tree.
 - `tests/loaders/`: loader tests and fixtures (`tools/loaders/common/tests`).
 - `tests/tools/`: the table-catalogue tests.
