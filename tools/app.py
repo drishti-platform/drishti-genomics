@@ -118,6 +118,7 @@ def install(a) -> int:
         shutil.copytree(PLUGIN_SRC, target, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         say(f"console part in {target}: name {plugins} in the console's setting plugins.dirs")
     ini = layers.write_app(APP, {"drishti.distribution": str(folder / "distribution" / DISTRIBUTION.name),
+                                 "drishti.distributions-dir": str(folder / "distribution"),
                                  "drishti.modules.home": f"{fw / 'modules'},{folder / 'modules'}",
                                  "drishti.engine-lib.path": f"{fw / 'lib' / 'engines'},{folder / 'engines'}"}, envs=envs, modules=[APP])
     say(f"settings written: {ini}   (start with: python tools/drishti.py --app {APP} start server; DRISHTI_ENVS={envs})")

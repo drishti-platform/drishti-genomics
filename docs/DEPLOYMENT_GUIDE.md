@@ -36,7 +36,7 @@ what the application adds. **Genomics and Banking never mix in one install.**
 | Your data: VCF files and gene, sample and cohort tables | you | the lake `genomicslake`, through the loader ([7](#7-load-your-data)) |
 
 `<app-home>` is the application's own folder (section 4); `<home>` is the framework install folder: the folder with `lib/`, `modules/`, `tools/drishti.py` and (for building) `sdk/`. The module needs the
-framework revision `.mvn/maven.config` names (`-Drevision=2.9.11.i9e`, release `v2.9.11.i_9e`); a package stamped for another server jar is refused at
+framework revision `.mvn/maven.config` names (`-Drevision=2.9.11.i9f`, release `v2.9.11.i_9f`); a package stamped for another server jar is refused at
 start, by name.
 
 ## 2. Prepare your environment
@@ -63,7 +63,7 @@ You need a framework folder at the revision named above, built once with its own
 
 ```bash
 cd <framework checkout>
-python3 tools/drishti.py build jar        # lib/drishti-server-2.9.11.i9e-exec.jar
+python3 tools/drishti.py build jar        # lib/drishti-server-2.9.11.i9f-exec.jar
 python3 tools/drishti.py build sdk        # sdk/: the Module SDK (settings.xml, repo/, harness/) a module builds against
 ```
 
@@ -132,7 +132,7 @@ py -3.13 tools\app.py install --app-home <app-home> --engines-build <engines bui
 py -3.13 "$env:DRISHTI_HOME\tools\drishti.py" --app genomics module list
 ```
 
-`genomics.ini` names `drishti.distribution` and the whole lists `drishti.modules.home` and `drishti.engine-lib.path` (the framework's folder first, then the
+`genomics.ini` names `drishti.distribution`, `drishti.distributions-dir` (the application's `distribution` folder) and the whole lists `drishti.modules.home` and `drishti.engine-lib.path` (the framework's folder first, then the
 application's), all absolute. `--engines-build` (or `DRISHTI_ENGINES_BUILD`) is the folder `drishti-engines` built `engine-genomics-workbench-<version>.jar` in; the version is the
 `drishti.engines.version` pin of `pom.xml`. Name the console's part in its `plugins.dirs` setting (`<app-home>/console-plugins`).
 

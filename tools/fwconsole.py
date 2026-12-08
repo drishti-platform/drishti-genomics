@@ -13,7 +13,7 @@ from pathlib import Path
 
 #: the variables a console conftest scrubs (testenv.scrub) that this application's own tests read at import: kept
 _KEEP = ("DRISHTI_HOME", "DRISHTI_FRAMEWORK", "DRISHTI_PYTHON", "DRISHTI_LOCAL_MAVEN_REPO", "DRISHTI_RISK_HOME", "DRISHTI_ENGINES_HOME",
-         "DRISHTI_TOOLS_HOME", "DRISHTI_ENGINE_REPO", "DRISHTI_LAKE_CACHE")
+         "DRISHTI_TOOLS_HOME", "DRISHTI_ENGINE_REPO", "DRISHTI_LAKE_CACHE", "DRISHTI_ENGINES_BUILD")
 
 
 def framework() -> Path | None:
