@@ -22,4 +22,9 @@ Drishti framework (one server, one console). It runs on Drishti framework i9e (`
 
 ## Known issues
 
-- [Tests moved from the framework that are still being re-pointed at this repository: see MIGRATION.md; list the parked rows at the freeze.]
+- **Tests moved from the framework are not all run here yet.** The Java tests of `tests/framework/*.java` and the files under
+  `tests/framework/cut-from-framework/` are kept as text and are not run by any suite; they need the framework's test kit or a rewrite as process tests.
+  The full list is in [MIGRATION.md](https://github.com/drishti-platform/drishti-genomics/blob/v0.1.0/MIGRATION.md).
+- **`engine-genomics-workbench` is still packed by the framework** (`drishti-engines`); this repository pins it but does not build it yet.
+- **Unsigned package:** the module's hash list is verified; signatures are checked from a later framework release.
+- **Windows** was not run for this release.

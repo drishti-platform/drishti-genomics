@@ -49,7 +49,7 @@ Run **one heavy job at a time**: the SDK build test, the browser tests and a fra
 | Browser tests | `tests/console/test_genomics_walk_browser.py`, `tests/framework/test_*_browser.py` | a browser walks the pages with no finance anywhere, the samples admin page, the modules beside the jar | `DRISHTI_FRAMEWORK`, the built `.dmod`, Playwright with Chromium |
 
 The Java tests of `tests/framework/*.java` and the files under `tests/framework/cut-from-framework/` are kept as text for the work listed in
-[MIGRATION.md](../MIGRATION.md); they are not run by any suite above.
+[MIGRATION.md](https://github.com/drishti-platform/drishti-genomics/blob/v0.1.0/MIGRATION.md); they are not run by any suite above.
 
 ## 3. Run them
 
