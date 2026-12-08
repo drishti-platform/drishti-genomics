@@ -143,3 +143,13 @@ import pytest as _tag_pytest  # noqa: E402
 _TAGGED = ['module', 'module_genomics']
 _mine = globals().get('pytestmark', [])
 pytestmark = [*(_mine if isinstance(_mine, (list, tuple)) else [_mine]), *(getattr(_tag_pytest.mark, _t) for _t in _TAGGED)]
+
+
+def test_a_page_names_the_library_by_the_modules_tag_not_its_plain_version(client, tmp_path, monkeypatch):
+    """The console serves /m/<id>/elements/<lib>/<tag>/ (version-<hash16> when the server gave a hash): module.version alone is a 404 in a real stack."""
+    _fresh(client, tmp_path, monkeypatch, None)
+    client.get("/t")
+    p = client.app.state.module_parts.part("genomics")
+    for name in ("explorer.html", "showcase.html"):
+        html = (p.folder / "console" / "pages" / name).read_text(encoding="utf-8")
+        assert "elements/drishti-genomics/{{ module.tag }}/drishti_genomics.js" in html and "module.version" not in html, name

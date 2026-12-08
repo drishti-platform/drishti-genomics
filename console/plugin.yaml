@@ -66,7 +66,7 @@ home:
     - {title: "A cohort: samples and variants", route: cohort, params: {id: COH-A}, cmd: "COHORT COH-A"}
     - {title: "A variant and its carriers", route: variant, params: {id: HX-A001}, cmd: "VARIANT HX-A001"}
 visuals:                     # the module's own visual types (the custom-visual SDK): kinds of drishti-chart's registry, from its library
-                             # elements/<library>/<file>, served at /m/genomics/elements/<library>/<module version>/<file>; each is glue over a
+                             # elements/<library>/<file>, served at /m/genomics/elements/<library>/<module tag>/<file>; each is glue over a
                              # generic drishti-chart kind (the drawing is the generic library's)
   - kind: genomics.lollipop
     library: drishti-genomics
