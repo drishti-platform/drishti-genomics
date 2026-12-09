@@ -98,6 +98,7 @@ py -3.13 -m pytest -q tests\test_start.py tests\loaders tests\tools tests\consol
 Verify the packaged module by hand, with the framework's tool (exit 0 when every check holds):
 
 ```bash
+export DRISHTI_HOME=<the framework install>
 python3 "$DRISHTI_HOME/tools/drishti.py" module verify --conformance java/genomics/target/dmod/genomics-0.1.1.dmod --project .
 ```
 
