@@ -190,15 +190,14 @@ class AskEndToEndTest {
 
     @Test
     void theAnthropicShapeIsSpokenToo() throws Exception {
-        var anthropic = new com.ash.drishtiplatform.framework.ai.ProviderConfig("ask", "anthropic", true, MODEL.url(""), "k-9", Duration.ofSeconds(5), 0, "ask",
-                Map.of("messages-path", "/v1/messages", "anthropic-version", "2023-06-01"),
-                List.of(new com.ash.drishtiplatform.framework.ai.ProviderConfig.ModelConfig("ask", "fake-claude", "chat", null, null, java.util.Set.of(), 0, 0)));
-        var reg = new com.ash.drishtiplatform.framework.ai.LlmRegistry(com.ash.drishtiplatform.framework.ai.ProviderFactories.discover(List.of()),
-                () -> new com.ash.drishtiplatform.framework.ai.ProviderConfigLoader.Loaded(List.of(anthropic), java.util.Map.of()), "");
-        reg.reload();
-        String text = new com.ash.drishtiplatform.framework.ai.LlmGateway(reg, com.ash.drishtiplatform.framework.ai.LlmPolicy.none()).chat(
-                new com.ash.drishtiplatform.framework.ai.CallContext("u", java.util.Set.of(), "ask"),
-                com.ash.drishtiplatform.framework.ai.ChatRequest.of("ask/ask", "SYS", "USER", 50, Duration.ofSeconds(5))).text();
+        java.nio.file.Path dir = java.nio.file.Files.createTempDirectory(java.nio.file.Path.of(System.getProperty("java.io.tmpdir")), "ai-anthropic");
+        java.nio.file.Files.writeString(dir.resolve("ask.yaml"), "type: anthropic\nbase-url: " + MODEL.url("") + "\napi-key: ${ASK_KEY}\nanthropic-version: \"2023-06-01\"\n"
+                + "messages-path: /v1/messages\ntimeout: 5s\nretries: 0\ndefault-model: ask\nmodels:\n  - name: ask\n    id: fake-claude\n    capabilities: [chat]\n");
+        var rt = com.ash.drishtiplatform.ai.api.AiRuntime.open(new com.ash.drishtiplatform.ai.api.AiRuntime.Settings(true, dir, "", com.ash.drishtiplatform.ai.api.PolicySettings.defaults(),
+                List.of(), k -> "ASK_KEY".equals(k) ? "k-9" : null, x -> { }, false, dir, com.ash.drishtiplatform.ai.api.McpGateway.Settings.defaults(), x -> { }, List.of(), List.of()));
+        String text = rt.gateway().withPolicy(com.ash.drishtiplatform.ai.api.LlmPolicy.none()).chat(
+                new com.ash.drishtiplatform.ai.api.CallContext("u", java.util.Set.of(), "ask"),
+                com.ash.drishtiplatform.ai.api.ChatRequest.of("ask/ask", "SYS", "USER", 50, Duration.ofSeconds(5))).text();
         assertThat(text).isEqualTo("It is a value-at-risk result.");
         FakeModel.Seen s = MODEL.last();
         assertThat(s.apiKey()).isEqualTo("k-9");
