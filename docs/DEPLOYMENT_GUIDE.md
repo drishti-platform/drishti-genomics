@@ -5,10 +5,10 @@
 
 # Drishti Genomics: deployment guide
 
-How to install Drishti Genomics 0.1.0 into a Drishti framework install, verify it, upgrade it and roll it back, on Linux, Windows and macOS. For
+How to install Drishti Genomics 0.1.1 into a Drishti framework install, verify it, upgrade it and roll it back, on Linux, Windows and macOS. For
 the checks after an install, [QA_GUIDE.md](QA_GUIDE.md); for building it from an IDE, [IDE_GUIDE.md](IDE_GUIDE.md).
 
-Drishti Genomics is **an application, not a second server**: a module package (`genomics-0.1.0.dmod`), one engine jar, and a distribution file
+Drishti Genomics is **an application, not a second server**: a module package (`genomics-0.1.1.dmod`), one engine jar, and a distribution file
 that the framework's one server and console load. The framework guide (the framework release's `DEPLOYMENT_AND_QA_GUIDE.md`) owns everything about the framework itself (settings file, secrets, security, services, clusters); this guide covers only
 what the application adds. **Genomics and Banking never mix in one install.**
 
@@ -30,7 +30,7 @@ what the application adds. **Genomics and Banking never mix in one install.**
 
 | Part | Where it comes from | Where it goes |
 |---|---|---|
-| The module package `genomics-0.1.0.dmod` (and its `.sha256`) | built here: `java/genomics/target/dmod/` | `<app-home>/modules/` |
+| The module package `genomics-0.1.1.dmod` (and its `.sha256`) | built here: `java/genomics/target/dmod/` | `<app-home>/modules/` |
 | The engine `engine-genomics-workbench-<version>.jar` | the version `drishti.engines.version` of `pom.xml` names (0.1.0), built by the Drishti Engines repository | `<app-home>/engines/` |
 | The distribution file `drishti.genomics.yaml` | `distribution/` of this repository | `<app-home>/distribution/`; `genomics.ini` names it |
 | Your data: VCF files and gene, sample and cohort tables | you | the lake `genomicslake`, through the loader ([7](#7-load-your-data)) |
@@ -94,20 +94,20 @@ mvn -s "$env:DRISHTI_HOME\sdk\settings.xml" "-Ddrishti.home=$env:DRISHTI_HOME" c
 ```
 
 Add `-DskipTests` to pack without running the module's tests. Add `-Dmaven.repo.local=<a folder>` to keep the build's downloads out of Maven's default repository (`DRISHTI_LOCAL_MAVEN_REPO` names it).
-**You should see:** `BUILD SUCCESS` and `java/genomics/target/dmod/genomics-0.1.0.dmod` with `genomics-0.1.0.dmod.sha256` beside it.
+**You should see:** `BUILD SUCCESS` and `java/genomics/target/dmod/genomics-0.1.1.dmod` with `genomics-0.1.1.dmod.sha256` beside it.
 
 Check the package once more, by the framework's own verifier (exit 0 when every rule holds):
 
 ```bash
-python3 "$DRISHTI_HOME/tools/drishti.py" module verify --conformance java/genomics/target/dmod/genomics-0.1.0.dmod --project .
-python3 "$DRISHTI_HOME/tools/drishti.py" module inspect java/genomics/target/dmod/genomics-0.1.0.dmod
+python3 "$DRISHTI_HOME/tools/drishti.py" module verify --conformance java/genomics/target/dmod/genomics-0.1.1.dmod --project .
+python3 "$DRISHTI_HOME/tools/drishti.py" module inspect java/genomics/target/dmod/genomics-0.1.1.dmod
 ```
 
-Windows: `py -3.13 "$env:DRISHTI_HOME\tools\drishti.py" module verify --conformance java\genomics\target\dmod\genomics-0.1.0.dmod --project .`
-Without a build, the manifest alone: `drishti.py module verify --manifest-only .` prints `manifest ok: genomics 0.1.0`.
+Windows: `py -3.13 "$env:DRISHTI_HOME\tools\drishti.py" module verify --conformance java\genomics\target\dmod\genomics-0.1.1.dmod --project .`
+Without a build, the manifest alone: `drishti.py module verify --manifest-only .` prints `manifest ok: genomics 0.1.1`.
 
 Try the module alone before you install it, on a free port and a temporary data folder (never the framework's own ports):
-`python3 "$DRISHTI_HOME/tools/drishti.py" module run java/genomics/target/dmod/genomics-0.1.0.dmod`.
+`python3 "$DRISHTI_HOME/tools/drishti.py" module run java/genomics/target/dmod/genomics-0.1.1.dmod`.
 
 ## 4. Install it into the framework
 
@@ -122,7 +122,7 @@ folder is only read.
 # Linux and macOS
 export DRISHTI_ENVS=<settings folder>         # holds base.ini (the install's own settings; the framework's config/settings.examples/base.ini is the example)
 python3 tools/app.py install --app-home <app-home> --engines-build <engines build folder>
-python3 "$DRISHTI_HOME/tools/drishti.py" --app genomics module list     # genomics-0.1.0.dmod is listed
+python3 "$DRISHTI_HOME/tools/drishti.py" --app genomics module list     # genomics-0.1.1.dmod is listed
 ```
 
 ```powershell
@@ -175,7 +175,7 @@ Add `--home <folder>` if the tools you run are not the install's own, and `--env
 
 | # | Check | You should see |
 |---|---|---|
-| 1 | `drishti.py module list` | `genomics-0.1.0.dmod` |
+| 1 | `drishti.py module list` | `genomics-0.1.1.dmod` |
 | 2 | `drishti.py status` | the server and the console running |
 | 3 | `drishti.py doctor --server http://<host>:<server port>` (add `--token-file <file>` once security is on) | green lines, exit 0 |
 | 4 | `drishti.py module list --loaded --server http://<host>:<server port> --token-file <file>` (an administrator's token) | `genomics` loaded and on |

@@ -3,10 +3,10 @@
   Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. PROPRIETARY AND CONFIDENTIAL.
 -->
 
-# Drishti Genomics 0.1.0: release notes
+# Drishti Genomics 0.1.1: release notes
 
 Drishti Genomics is a domain application for Drishti: variants, genes, samples and cohorts, the cohort showcase and the protein workbench, on the one
-Drishti framework (one server, one console). It runs on Drishti framework i9e (`v2.9.11.i_9e`). Every sample and variant shipped is synthetic.
+Drishti framework (one server, one console). It runs on Drishti framework i9f (`v2.9.11.i_9f`). Every sample and variant shipped is synthetic.
 
 ## What changes for users
 
@@ -24,7 +24,7 @@ Drishti framework (one server, one console). It runs on Drishti framework i9e (`
 
 - **Tests moved from the framework are not all run here yet.** The Java tests of `tests/framework/*.java` (the two H2 panel tests moved to `tests/it` and run) and the files under
   `tests/framework/cut-from-framework/` are kept as text and are not run by any suite; they need the framework's test kit or a rewrite as process tests.
-  The full list is in [MIGRATION.md](https://github.com/drishti-platform/drishti-genomics/blob/v0.1.0/MIGRATION.md).
+  The full list is in [MIGRATION.md](https://github.com/drishti-platform/drishti-genomics/blob/v0.1.1/MIGRATION.md).
 - **`engine-genomics-workbench` is still packed by the framework** (`drishti-engines`); this repository pins it but does not build it yet.
 - **Unsigned package:** the module's hash list is verified; signatures are checked from a later framework release.
 - **Windows** was not run for this release.

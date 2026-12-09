@@ -2,7 +2,7 @@
 """The genomics-only start: the framework's kernel plus this module and its distribution file, nothing else, through the SDK's start harness
 (<drishti.home>/sdk/harness/sdk_harness.py, shipped by the framework's `build sdk`).
 
-The module is built first (`mvn -s <drishti.home>/sdk/settings.xml -Ddrishti.home=<drishti.home> verify`, which packs java/genomics/target/dmod/genomics-0.1.0.dmod
+The module is built first (`mvn -s <drishti.home>/sdk/settings.xml -Ddrishti.home=<drishti.home> verify`, which packs java/genomics/target/dmod/genomics-0.1.1.dmod
 and runs the fourteen conformance checks). Run:  DRISHTI_HOME=<install> python3 -m pytest -q tests/test_start.py
 
 One JVM, heavy: one at a time."""
@@ -18,7 +18,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path(os.environ.get("DRISHTI_HOME", "")) if os.environ.get("DRISHTI_HOME") else None
 HARNESS = HOME / "sdk" / "harness" / "sdk_harness.py" if HOME else None
-DMOD = ROOT / "java" / "genomics" / "target" / "dmod" / "genomics-0.1.0.dmod"
+DMOD = ROOT / "java" / "genomics" / "target" / "dmod" / "genomics-0.1.1.dmod"
 DISTRIBUTION = ROOT / "distribution" / "drishti.genomics.yaml"
 
 pytestmark = [pytest.mark.module_genomics,

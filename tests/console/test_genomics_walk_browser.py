@@ -13,7 +13,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 """Drishti Genomics walked in a browser (KERNEL_AND_MODULES.md section 20.4): the one server jar started with ``--distribution genomics`` over a
-modules folder that holds the genomics module's package (java/genomics/target/dmod/genomics-0.1.0.dmod, which ``mvn verify`` makes) and nothing else, no
+modules folder that holds the genomics module's package (java/genomics/target/dmod/genomics-0.1.1.dmod, which ``mvn verify`` makes) and nothing else, no
 banking, a console in front of it.
 Its Home, every top-bar link, the Research lens, the module's pages (the gene's lollipop drawn) and Help open clean (the page walk's
 rules: no 4xx/5xx, no console error, nothing empty, within the budget); no finance is linked anywhere; the Elements gallery shows the

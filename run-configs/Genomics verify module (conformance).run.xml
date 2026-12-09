@@ -24,7 +24,7 @@
     <option name="ADD_CONTENT_ROOTS" value="true" />
     <option name="ADD_SOURCE_ROOTS" value="true" />
     <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tools/fw.py" />
-    <option name="PARAMETERS" value="drishti module verify --conformance $PROJECT_DIR$/java/genomics/target/dmod/genomics-0.1.0.dmod --project $PROJECT_DIR$" />
+    <option name="PARAMETERS" value="drishti module verify --conformance $PROJECT_DIR$/java/genomics/target/dmod/genomics-0.1.1.dmod --project $PROJECT_DIR$" />
     <option name="SHOW_COMMAND_LINE" value="false" />
     <option name="EMULATE_TERMINAL" value="false" />
     <option name="MODULE_MODE" value="false" />

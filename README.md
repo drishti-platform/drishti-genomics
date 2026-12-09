@@ -33,7 +33,7 @@ Dependencies run one way: this repository needs the framework (a pinned release 
 
 ## Install, build, run, test
 
-Version 0.1.0, for Drishti framework i9f (`v2.9.11.i_9f`). You need a built framework folder at the revision named in `.mvn/maven.config`
+Version 0.1.1, for Drishti framework i9f (`v2.9.11.i_9f`). You need a built framework folder at the revision named in `.mvn/maven.config`
 (`python tools/drishti.py build jar` and `build sdk --framework` make `<home>/lib` and `<home>/sdk`), the JDK and Maven it names, and Python 3.
 
 ```

@@ -67,7 +67,7 @@ def test_the_application_builds_from_the_sdk_folder_alone(tmp_path):
            "-Ddrishti.python=" + os.environ.get("DRISHTI_PYTHON", shutil.which("python3") or "python3"), "verify"]
     r = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-6000:] + r.stderr[-2000:]
-    dmod = work / "java" / "genomics" / "target" / "dmod" / "genomics-0.1.0.dmod"
+    dmod = work / "java" / "genomics" / "target" / "dmod" / "genomics-0.1.1.dmod"
     assert dmod.is_file()
     ok = subprocess.run([_java(), "-jar", str(_exec_jar()), "module", "verify", str(dmod), "--conformance", "--project", str(work / "java" / "genomics")],
                         capture_output=True, text=True)

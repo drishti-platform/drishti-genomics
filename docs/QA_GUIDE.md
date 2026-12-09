@@ -98,7 +98,7 @@ py -3.13 -m pytest -q tests\test_start.py tests\loaders tests\tools tests\consol
 Verify the packaged module by hand, with the framework's tool (exit 0 when every check holds):
 
 ```bash
-python3 "$DRISHTI_HOME/tools/drishti.py" module verify --conformance java/genomics/target/dmod/genomics-0.1.0.dmod --project .
+python3 "$DRISHTI_HOME/tools/drishti.py" module verify --conformance java/genomics/target/dmod/genomics-0.1.1.dmod --project .
 ```
 
 ## 4. What green looks like
@@ -123,7 +123,7 @@ Install ([DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md), sections 3 to 7), then tick
 | 3 | build the module | `BUILD SUCCESS`, the `.dmod` and its `.sha256` | ☐ | ☐ | ☐ |
 | 4 | `module verify --conformance` | exit 0 | ☐ | ☐ | ☐ |
 | 5 | `module run <dmod>` | a server on a free port with this module only; stop it | ☐ | ☐ | ☐ |
-| 6 | `python3 tools/app.py install --app-home <app-home> --engines-build <folder>`; `drishti.py --app genomics module list` | `genomics-0.1.0.dmod`; only `<app-home>` and `genomics.ini` were written | ☐ | ☐ | ☐ |
+| 6 | `python3 tools/app.py install --app-home <app-home> --engines-build <folder>`; `drishti.py --app genomics module list` | `genomics-0.1.1.dmod`; only `<app-home>` and `genomics.ini` were written | ☐ | ☐ | ☐ |
 | 7 | `drishti.py --app genomics start server` and `start console` | no `ERROR` in the logs; `status` shows both | ☐ | ☐ | ☐ |
 | 8 | `module list --loaded` (administrator token) | `genomics` loaded and on | ☐ | ☐ | ☐ |
 | 9 | the console: title, tagline, theme from the distribution | *Drishti Genomics*, its tagline | ☐ | ☐ | ☐ |

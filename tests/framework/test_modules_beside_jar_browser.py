@@ -15,7 +15,7 @@
 """Guards G5 and G7 of the modules beside the server jar (docs/architecture/KERNEL_AND_MODULES.md section 3.3; i7a plan A3, C1).
 
 G5: ONE server jar (its SHA-256 is the same at every start) and a modules folder that changes between restarts of one data folder: the
-genomics module at 0.1.0, then replaced by 0.1.1, then taken away. What runs is what the folder holds at that start, never an older
+genomics module at 0.1.1, then replaced by 0.1.2, then taken away. What runs is what the folder holds at that start, never an older
 copy kept from an earlier one. G7: an empty modules folder starts a server that is healthy and says it has no module. No browser; the
 servers are started and stopped with the shipped commands on scratch ports and a scratch data folder (not the owner's stack).
 
@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 from testenv import install_env  # noqa: E402
 import shutil
 import socket
@@ -107,8 +108,8 @@ def _genomics_package(tmp: Path, version: str) -> Path:
     folder = tmp / f"genomics-{version}-src"
     shutil.copytree(APP, folder, ignore=shutil.ignore_patterns("target", "__pycache__", ".git", "tests", "testdata", "docs-design"))
     text = (folder / "module.yaml").read_text(encoding="utf-8")
-    assert "version: 0.1.0" in text
-    (folder / "module.yaml").write_text(text.replace("version: 0.1.0", f"version: {version}", 1), encoding="utf-8")
+    assert re.search(r"^version: \S+$", text, re.M), "module.yaml has no version line"
+    (folder / "module.yaml").write_text(re.sub(r"^version: \S+$", f"version: {version}", text, count=1, flags=re.M), encoding="utf-8")
     jars = tmp / "jars"
     jars.mkdir(exist_ok=True)
     with zipfile.ZipFile(shipped) as z:
@@ -136,20 +137,20 @@ def _jar_hash() -> str:
 def test_G5_the_same_jar_runs_the_modules_the_folder_holds_at_each_start(work):
     modules = work / "modules"
     modules.mkdir()
-    first = _genomics_package(work, "0.1.0")
-    second = _genomics_package(work, "0.1.1")
+    first = _genomics_package(work, "0.1.1")
+    second = _genomics_package(work, "0.1.2")
     jar = _jar_hash()
     node = Node(work, modules)
     try:
-        # 0.1.0
+        # 0.1.1
         place(modules, first)
         said = node.start()
-        assert "module genomics 0.1.0 loaded" in said and node.loaded().get("genomics") is True
+        assert "module genomics 0.1.1 loaded" in said and node.loaded().get("genomics") is True
         node.stop()
-        # replaced by 0.1.1: the old file goes, the new one comes
+        # replaced by 0.1.2: the old file goes, the new one comes
         place(modules, second)
         said = node.start()
-        assert "module genomics 0.1.1 loaded" in said and "genomics 0.1.0 loaded" not in said, said[-1500:]
+        assert "module genomics 0.1.2 loaded" in said and "genomics 0.1.1 loaded" not in said, said[-1500:]
         assert node.loaded().get("genomics") is True
         node.stop()
         # taken away

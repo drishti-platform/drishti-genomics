@@ -39,7 +39,7 @@
   'use strict';
   const NS = (root.Drishti = root.Drishti || {});
   const E = (NS.elements = NS.elements || {});
-  const VERSION = '0.1.0';
+  const VERSION = '0.1.1';
   const KINDS = ['genomics.manhattan', 'genomics.oncoprint', 'genomics.lollipop'];
   /** The words of the module: a variant's impact, an alteration, a measured effect, each to a theme tone. */
   const IMPACT_TONES = { HIGH: 'bad', MODERATE: 'warn', LOW: 'muted' };
