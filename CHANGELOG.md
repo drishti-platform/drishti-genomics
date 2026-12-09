@@ -7,6 +7,7 @@
 
 ## Unreleased
 
+- Docs: README and QA guide follow the application install (`tools/app.py install`, `--app genomics`) and list the install, start and tool-guard tests with the variables they need (`DRISHTI_ENGINES_BUILD`).
 - Tests: the H2 panel-equivalence tests of the genomics packs (`H2SamplePanelEquivalenceTest`, `H2FixturePanelEquivalenceTest`) have their own home, `tests/it`: an
   in-process Spring test project on the framework's SDK repository (framework tier), with this application's own showcase lake (`GenomicsShowcaseLake`: `testdata/`
   through the framework's lake loader, into a folder of the test run). They no longer need a `genomics-showcase` lake in the framework.

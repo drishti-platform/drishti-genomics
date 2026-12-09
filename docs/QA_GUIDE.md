@@ -29,6 +29,7 @@ permanently:
 | `DRISHTI_HOME` | a framework **install** with `lib/` (the exec jar) and `sdk/` (`drishti.py build jar`, `build sdk`) | the start test, the SDK build test, the loader |
 | `DRISHTI_FRAMEWORK` | a framework **checkout or install** that has `drishti-console/` (the console's test harness) | `tests/console`, `tests/framework`, the loader tests. `DRISHTI_HOME` serves when `DRISHTI_FRAMEWORK` is not set |
 | `DRISHTI_LOCAL_MAVEN_REPO` | a folder for Maven's downloads (never Maven's default repository) | the SDK build test |
+| `DRISHTI_ENGINES_BUILD` | the folder `drishti-engines` built `engine-genomics-workbench-<version>.jar` in | `tests/tools/test_app_start.py` (the install-and-start test) |
 
 A test whose variable is missing is **skipped with its reason**, never failed: the skip line tells you which variable to set.
 
@@ -45,7 +46,9 @@ Run **one heavy job at a time**: the SDK build test, the browser tests and a fra
 | SDK build test | `tools/test_sdk_builds_genomics.py` | the repository builds against the SDK folder alone (no kernel source): tests run, the `.dmod` is packed, the conformance checks pass. **Heavy: one Maven build** | `DRISHTI_HOME`, `mvn`, `DRISHTI_LOCAL_MAVEN_REPO` |
 | Loader tests | `tests/loaders` | VCF, gene, sample and cohort tables become the contract's rows; ClinVar and Ensembl feeds | `DRISHTI_FRAMEWORK` |
 | H2 panel tests | `tests/it` (`H2SamplePanelEquivalenceTest`, `H2FixturePanelEquivalenceTest`) | the converted screens of the genomics packs draw what their inline panels drew, over this application's own showcase lake built from `testdata/` | `DRISHTI_FRAMEWORK` (built with `build jar` and `build sdk --framework`), `DRISHTI_PYTHON`, `DRISHTI_LOCAL_MAVEN_REPO` |
-| Table tests | `tests/tools` | the table catalogue of the lake | none |
+| Table tests | `tests/tools/test_genomics_tables.py` | the table catalogue of the lake | none |
+| Application install tests | `tests/tools/test_app_install.py`, `tests/tools/test_app_start.py` | `tools/app.py install` writes only the application's own folder and `genomics.ini` (never the framework install, `base.ini` or `secrets.ini`); an installed application starts with `--app genomics` | `DRISHTI_FRAMEWORK`; the start test also the built `.dmod` and `DRISHTI_ENGINES_BUILD` |
+| Tool guards | `tools/test_fw.py`, `tools/test_no_machine_paths.py` | the framework locator finds the install only through its variable; no launcher, script, default or document names a machine folder | Python only |
 | Console tests | `tests/console` (`test_genomics_lake.py`, `test_genomics_module.py`) | the lake builds from `testdata/`; the module's pages and API answer | `DRISHTI_FRAMEWORK` |
 | Browser tests | `tests/console/test_genomics_walk_browser.py`, `tests/framework/test_*_browser.py` | a browser walks the pages with no finance anywhere, the samples admin page, the modules beside the jar | `DRISHTI_FRAMEWORK`, the built `.dmod`, Playwright with Chromium |
 
@@ -59,7 +62,7 @@ From the root of this repository.
 ```bash
 # the documentation guards (no framework needed)
 python3 tools/check_docs.py                         # prints the problems; exit 1 when there are any
-python3 -m pytest -q tools/test_docs_guards.py
+python3 -m pytest -q tools/test_docs_guards.py tools/test_fw.py tools/test_no_machine_paths.py
 
 # build the module and run its Java tests, pack the .dmod, run C1-C14 (Linux and macOS)
 mvn -s "$DRISHTI_HOME/sdk/settings.xml" -Ddrishti.home="$DRISHTI_HOME" clean verify
@@ -120,8 +123,8 @@ Install ([DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md), sections 3 to 7), then tick
 | 3 | build the module | `BUILD SUCCESS`, the `.dmod` and its `.sha256` | ☐ | ☐ | ☐ |
 | 4 | `module verify --conformance` | exit 0 | ☐ | ☐ | ☐ |
 | 5 | `module run <dmod>` | a server on a free port with this module only; stop it | ☐ | ☐ | ☐ |
-| 6 | install the `.dmod` and the engine jar; `module list` | `genomics-0.1.0.dmod` | ☐ | ☐ | ☐ |
-| 7 | start server and console with the distribution | no `ERROR` in the logs; `status` shows both | ☐ | ☐ | ☐ |
+| 6 | `python3 tools/app.py install --app-home <app-home> --engines-build <folder>`; `drishti.py --app genomics module list` | `genomics-0.1.0.dmod`; only `<app-home>` and `genomics.ini` were written | ☐ | ☐ | ☐ |
+| 7 | `drishti.py --app genomics start server` and `start console` | no `ERROR` in the logs; `status` shows both | ☐ | ☐ | ☐ |
 | 8 | `module list --loaded` (administrator token) | `genomics` loaded and on | ☐ | ☐ | ☐ |
 | 9 | the console: title, tagline, theme from the distribution | *Drishti Genomics*, its tagline | ☐ | ☐ | ☐ |
 | 10 | sign in as a user with the role `genomicist` | the genomicist's Home with its cards | ☐ | ☐ | ☐ |

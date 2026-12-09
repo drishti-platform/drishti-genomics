@@ -28,8 +28,8 @@ Dependencies run one way: this repository needs the framework (a pinned release 
 | `run-configs/`, `drishti-genomics.code-workspace` | the IDE launchers: IntelliJ and PyCharm run configurations, the VS Code workspace |
 | `docs/` | Help (`help.yaml`), the guide, the loader pages and data contracts: all genomics Help is here and reaches the framework's Help through the module |
 | `distribution/` | `drishti.genomics.yaml`, the application's distribution file (brand, Research lens, Home roles) |
-| `tools/` | the sample generator and loader CLI; `testdata/` the committed synthetic data |
-| `tests/` | the start test (`tests/test_start.py`), and the tests moved from the framework (see `MIGRATION.md`) |
+| `tools/` | the application installer (`app.py`), the framework locator (`fw.py`), the sample generator and loader CLI, the settings reference generator and the doc guards; `testdata/` the committed synthetic data |
+| `tests/` | the start test, the install and start tests (`tests/tools`), the loader, console and browser tests, the H2 panel tests (`tests/it`), and the tests moved from the framework (see `MIGRATION.md`) |
 
 ## Install, build, run, test
 
