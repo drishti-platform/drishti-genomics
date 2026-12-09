@@ -32,8 +32,8 @@
   <packaging>pom</packaging>
   <name>genomics-module</name>
   <properties>
-    <!-- the platform engine this application needs, pinned to an exact drishti-engines version: engine-genomics-workbench-${drishti.engines.version}.jar
-         (built by drishti-engines, placed in <drishti.home>/lib/engines by this application's install; the framework no longer packs it) -->
+    <!-- the platform engine this application needs, pinned to an exact drishti-platform-engines version: engine-genomics-workbench-${drishti.engines.version}.jar
+         (built by drishti-platform-engines, placed in <drishti.home>/lib/engines by this application's install; the framework no longer packs it) -->
     <drishti.engines.version>0.1.0</drishti.engines.version>
   </properties>
   <modules>

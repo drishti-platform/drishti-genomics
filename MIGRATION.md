@@ -18,12 +18,12 @@ Everything below was copied unchanged from the framework branch `i9e/phase0`; ea
 - `tools/packgen/*`, `testdata/`, `examples/genomics-fixture/`, `docs-design/`: the generators, committed data, the retired fixture pack, design mock-ups.
   The generators write into `testdata/` here, from `data/samples/` and `feeds/`.
 - `lakes/genomics-showcase.yaml`: the showcase and protein-engineering tables, now this application's own lake (they were demo-lake entries of the framework's `config/lakes/demo.yaml`).
-- `engine-genomics-workbench` (drishti-engines) is still packed by the framework's `packaging/dist/pom.xml`; it moves to this application's pins.
+- `engine-genomics-workbench` (drishti-platform-engines) is still packed by the framework's `packaging/dist/pom.xml`; it moves to this application's pins.
 
 ## i9e phase 1 (genomics-out): what moved over from the framework, and what is still open
 
 - **Engine pin.** The framework no longer packs `engine-genomics-workbench`. This repository pins it (`drishti.engines.version` in `pom.xml`) and its install
-  must place `engine-genomics-workbench-<version>.jar` in `<drishti.home>/lib/engines`. The change needed in **drishti-engines** (not edited here): move
+  must place `engine-genomics-workbench-<version>.jar` in `<drishti.home>/lib/engines`. The change needed in **drishti-platform-engines** (not edited here): move
   `java/engine-genomics-workbench` (and its COMPATIBILITY / platform.yaml row) to this repository, or keep building it there but drop it from the
   platform-engine list; the framework's `packaging/dist` copy step and the `lib/README.md` row are already gone.
 - **Tests cut from the framework** (kept as text in `tests/framework/cut-from-framework/`, to re-create against the SDK harness): the workbench

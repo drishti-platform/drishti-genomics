@@ -17,7 +17,7 @@
     python3 tools/app.py install --app-home <folder> [--envs <settings folder>] [--engines-build <folder>]
 
 Reads the framework (DRISHTI_FRAMEWORK) and writes only: <app-home>/modules (the genomics .dmod and first-party.yaml), <app-home>/distribution,
-<app-home>/engines (engine-genomics-workbench-<version>.jar, from --engines-build or DRISHTI_ENGINES_BUILD, the folder drishti-engines built it in),
+<app-home>/engines (engine-genomics-workbench-<version>.jar, from --engines-build or DRISHTI_ENGINES_BUILD, the folder drishti-platform-engines built it in),
 <app-home>/console-plugins (the console part), and <settings folder>/genomics.ini (--envs, else DRISHTI_ENVS): the distribution and the whole
 lists of module and engine folders, the framework's first. It never writes the framework folder, base.ini or secrets.ini. Build first (Maven,
 docs/DEPLOYMENT_GUIDE.md section 3). Then start it: python tools/drishti.py --app genomics start server (DRISHTI_ENVS names the settings folder).
@@ -95,7 +95,7 @@ def install(a) -> int:
         die("name the folder the engine jar was built in: --engines-build or DRISHTI_ENGINES_BUILD")
     engine_jar = Path(built).expanduser() / f"engine-genomics-workbench-{engine_version()}.jar"
     if not engine_jar.is_file():
-        die(f"{engine_jar} is not there: build drishti-engines at the pin (drishti.engines.version of pom.xml)")
+        die(f"{engine_jar} is not there: build drishti-platform-engines at the pin (drishti.engines.version of pom.xml)")
     java = os.environ.get("DRISHTI_JAVA") or shutil.which("java") or die("no java on the PATH (or DRISHTI_JAVA)")
     cmd = [java, "-jar", str(jar), "module", "install", str(DMODS), "--into", str(folder / "modules"), "--only", "genomics"]
     say(" ".join(cmd[3:]))

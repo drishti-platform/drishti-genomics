@@ -133,7 +133,7 @@ py -3.13 "$env:DRISHTI_HOME\tools\drishti.py" --app genomics module list
 ```
 
 `genomics.ini` names `drishti.distribution`, `drishti.distributions-dir` (the application's `distribution` folder) and the whole lists `drishti.modules.home` and `drishti.engine-lib.path` (the framework's folder first, then the
-application's), all absolute. `--engines-build` (or `DRISHTI_ENGINES_BUILD`) is the folder `drishti-engines` built `engine-genomics-workbench-<version>.jar` in; the version is the
+application's), all absolute. `--engines-build` (or `DRISHTI_ENGINES_BUILD`) is the folder `drishti-platform-engines` built `engine-genomics-workbench-<version>.jar` in; the version is the
 `drishti.engines.version` pin of `pom.xml`. Name the console's part in its `plugins.dirs` setting (`<app-home>/console-plugins`).
 
 An install that already runs Banking keeps its own modules and distribution; install Genomics into **its own** framework folder.

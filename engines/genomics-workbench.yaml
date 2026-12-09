@@ -12,7 +12,7 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# config/engines/genomics-workbench.yaml: the genomics workbench engine of drishti-engines (docs/architecture/ENGINES_IN_DRISHTI.md): the
+# config/engines/genomics-workbench.yaml: the genomics workbench engine of drishti-platform-engines (docs/architecture/ENGINES_IN_DRISHTI.md): the
 # figures of the genomics board and the protein bench (summary, cohort matrix, activity by round, leaderboard). It comes from
 # engine-genomics-workbench-<version>.jar in <home>/lib/engines; without the JAR, or without the genomics module's packs (its nine kinds),
 # this file reads "not installed" or "blocked" in words and nothing else is affected. One shared session serves every viewer: the row rule
