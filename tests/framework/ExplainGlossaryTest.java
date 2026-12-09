@@ -13,13 +13,13 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishti.server;
+package com.ash.drishtiplatform.framework.server;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.ash.drishti.server.security.TokenVerifier;
+import com.ash.drishtiplatform.framework.server.security.TokenVerifier;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
@@ -53,7 +53,7 @@ class ExplainGlossaryTest {
 
     @Autowired MockMvc mvc;
     @Autowired TokenVerifier tokens;
-    @Autowired com.ash.drishti.engine.source.SourceRouter router;
+    @Autowired com.ash.drishtiplatform.framework.engine.source.SourceRouter router;
     private final ObjectMapper json = new ObjectMapper();
 
     private JsonNode explain(String role, String path) throws Exception {

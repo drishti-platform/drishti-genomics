@@ -17,8 +17,8 @@ package org.helixlab.genomics;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.ash.drishti.kernel.api.home.HomeData;
-import com.ash.drishti.kernel.api.home.HomeTable;
+import com.ash.drishtiplatform.api.kernel.api.home.HomeData;
+import com.ash.drishtiplatform.api.kernel.api.home.HomeTable;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.LinkedHashMap;

@@ -109,8 +109,8 @@ class GenomicsDataTest {
         List<Runnable> routes = List.of(() -> api.variants(null, null), () -> api.variant("HX-A001"), api::genes, () -> api.gene("TP53"), api::cohorts,
                 () -> api.cohort("COH-B"));
         for (Runnable r : routes) {
-            com.ash.drishti.kernel.api.services.Kernel.Refused e = org.junit.jupiter.api.Assertions.assertThrows(
-                    com.ash.drishti.kernel.api.services.Kernel.Refused.class, r::run);
+            com.ash.drishtiplatform.api.kernel.api.services.Kernel.Refused e = org.junit.jupiter.api.Assertions.assertThrows(
+                    com.ash.drishtiplatform.api.kernel.api.services.Kernel.Refused.class, r::run);
             assertThat(api.refused(e).getStatusCode().value()).isEqualTo(403);
         }
         Doors other = new Doors();
@@ -119,9 +119,9 @@ class GenomicsDataTest {
         ShowcaseData sd = new ShowcaseData();
         GenomicsBoard board = new GenomicsBoard(sd);
         ShowcaseController showcase = new ShowcaseController(sd, board, new ProteinBench(sd, board), other.access());
-        org.junit.jupiter.api.Assertions.assertThrows(com.ash.drishti.kernel.api.services.Kernel.Refused.class, () -> showcase.status(false));
-        org.junit.jupiter.api.Assertions.assertThrows(com.ash.drishti.kernel.api.services.Kernel.Refused.class, showcase::proteins);
-        org.junit.jupiter.api.Assertions.assertThrows(com.ash.drishti.kernel.api.services.Kernel.Refused.class, () -> showcase.associations(null));
+        org.junit.jupiter.api.Assertions.assertThrows(com.ash.drishtiplatform.api.kernel.api.services.Kernel.Refused.class, () -> showcase.status(false));
+        org.junit.jupiter.api.Assertions.assertThrows(com.ash.drishtiplatform.api.kernel.api.services.Kernel.Refused.class, showcase::proteins);
+        org.junit.jupiter.api.Assertions.assertThrows(com.ash.drishtiplatform.api.kernel.api.services.Kernel.Refused.class, () -> showcase.associations(null));
     }
 
     @Test

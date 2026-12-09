@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishti.server.explain;
+package com.ash.drishtiplatform.framework.server.explain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -21,7 +21,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.ash.drishti.server.security.TokenVerifier;
+import com.ash.drishtiplatform.framework.server.security.TokenVerifier;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
@@ -190,15 +190,15 @@ class AskEndToEndTest {
 
     @Test
     void theAnthropicShapeIsSpokenToo() throws Exception {
-        var anthropic = new com.ash.drishti.ai.ProviderConfig("ask", "anthropic", true, MODEL.url(""), "k-9", Duration.ofSeconds(5), 0, "ask",
+        var anthropic = new com.ash.drishtiplatform.framework.ai.ProviderConfig("ask", "anthropic", true, MODEL.url(""), "k-9", Duration.ofSeconds(5), 0, "ask",
                 Map.of("messages-path", "/v1/messages", "anthropic-version", "2023-06-01"),
-                List.of(new com.ash.drishti.ai.ProviderConfig.ModelConfig("ask", "fake-claude", "chat", null, null, java.util.Set.of(), 0, 0)));
-        var reg = new com.ash.drishti.ai.LlmRegistry(com.ash.drishti.ai.ProviderFactories.discover(List.of()),
-                () -> new com.ash.drishti.ai.ProviderConfigLoader.Loaded(List.of(anthropic), java.util.Map.of()), "");
+                List.of(new com.ash.drishtiplatform.framework.ai.ProviderConfig.ModelConfig("ask", "fake-claude", "chat", null, null, java.util.Set.of(), 0, 0)));
+        var reg = new com.ash.drishtiplatform.framework.ai.LlmRegistry(com.ash.drishtiplatform.framework.ai.ProviderFactories.discover(List.of()),
+                () -> new com.ash.drishtiplatform.framework.ai.ProviderConfigLoader.Loaded(List.of(anthropic), java.util.Map.of()), "");
         reg.reload();
-        String text = new com.ash.drishti.ai.LlmGateway(reg, com.ash.drishti.ai.LlmPolicy.none()).chat(
-                new com.ash.drishti.ai.CallContext("u", java.util.Set.of(), "ask"),
-                com.ash.drishti.ai.ChatRequest.of("ask/ask", "SYS", "USER", 50, Duration.ofSeconds(5))).text();
+        String text = new com.ash.drishtiplatform.framework.ai.LlmGateway(reg, com.ash.drishtiplatform.framework.ai.LlmPolicy.none()).chat(
+                new com.ash.drishtiplatform.framework.ai.CallContext("u", java.util.Set.of(), "ask"),
+                com.ash.drishtiplatform.framework.ai.ChatRequest.of("ask/ask", "SYS", "USER", 50, Duration.ofSeconds(5))).text();
         assertThat(text).isEqualTo("It is a value-at-risk result.");
         FakeModel.Seen s = MODEL.last();
         assertThat(s.apiKey()).isEqualTo("k-9");

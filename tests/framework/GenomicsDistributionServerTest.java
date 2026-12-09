@@ -13,19 +13,19 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-package com.ash.drishti.server.modules.host;
+package com.ash.drishtiplatform.framework.server.modules.host;
 
-import com.ash.lake.tck.TestRoots;
+import com.ash.drishtiplatform.lake.tck.TestRoots;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
-import com.ash.drishti.api.AsOf;
-import com.ash.drishti.api.EntityRef;
-import com.ash.drishti.engine.source.SourceRouter;
-import com.ash.drishti.module.runtime.ModuleHealth;
-import com.ash.drishti.module.conformance.ModuleConformance;
-import com.ash.drishti.server.modules.ModuleNode;
-import com.ash.drishti.testkit.ModuleFixtures;
+import com.ash.drishtiplatform.api.AsOf;
+import com.ash.drishtiplatform.api.EntityRef;
+import com.ash.drishtiplatform.framework.engine.source.SourceRouter;
+import com.ash.drishtiplatform.framework.module.runtime.ModuleHealth;
+import com.ash.drishtiplatform.framework.module.conformance.ModuleConformance;
+import com.ash.drishtiplatform.framework.server.modules.ModuleNode;
+import com.ash.drishtiplatform.framework.testkit.ModuleFixtures;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
@@ -103,7 +103,7 @@ class GenomicsDistributionServerTest {
             Files.writeString(cfg, "source:\n  files: '" + file.toAbsolutePath().normalize() + "'\n  as-of: 2026-11-16\n  id: " + e.getValue() + "\ntarget:\n  format: delta\n  path: '"
                     + lake.resolve("genomics").resolve(e.getKey()) + "'\n  domain: genomics\n  kind: " + e.getKey() + "\n  table: " + e.getKey() + "\n");
             java.io.ByteArrayOutputStream said = new java.io.ByteArrayOutputStream();
-            assertThat(com.ash.lake.load.LakeLoad.run(com.ash.drishti.lakehost.DrishtiLake.runtime(), new String[] {"--config", cfg.toString(), "-q"},
+            assertThat(com.ash.drishtiplatform.lake.load.LakeLoad.run(com.ash.drishtiplatform.framework.lakehost.DrishtiLake.runtime(), new String[] {"--config", cfg.toString(), "-q"},
                     new java.io.PrintStream(said, true, java.nio.charset.StandardCharsets.UTF_8))).as(e.getKey() + ": " + said.toString(java.nio.charset.StandardCharsets.UTF_8)).isZero();
         }
     }
@@ -190,9 +190,9 @@ class GenomicsDistributionServerTest {
      * binding variant where nothing serves it switches VARIANT off with the "needs data" page (409 DRS-1035), and only VARIANT.
      */
     @Test
-    void unbindingVariantGatesVariantWithItsNeedsDataPage(@Autowired com.ash.drishti.server.bindings.BindingService bindings,
-            @Autowired com.ash.drishti.registry.AccessRegistry registry) throws Exception {
-        if (registry instanceof com.ash.drishti.registry.EmbeddedAccessRegistry r) {
+    void unbindingVariantGatesVariantWithItsNeedsDataPage(@Autowired com.ash.drishtiplatform.framework.server.bindings.BindingService bindings,
+            @Autowired com.ash.drishtiplatform.framework.registry.AccessRegistry registry) throws Exception {
+        if (registry instanceof com.ash.drishtiplatform.framework.registry.EmbeddedAccessRegistry r) {
             r.refresh();                                          // its watch's next look: the installed package is a module of the server
         }
         assertThat(gated()).doesNotContainKey("VARIANT");

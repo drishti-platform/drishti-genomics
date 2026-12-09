@@ -23,7 +23,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.ash.drishti</groupId>
+    <groupId>com.ash.drishtiplatform.framework</groupId>
     <artifactId>drishti-parent</artifactId>
     <version>2.9.11.i9f</version>   <!-- the exact framework revision: it must equal .mvn/maven.config and the root pom -->
     <relativePath/>   <!-- from the framework's SDK repository -->
@@ -34,12 +34,12 @@
   <name>genomics-it</name>
   <description>The genomics application's in-process server tests: the H2 panel equivalence of its packs over its own showcase lake</description>
   <dependencies>
-    <dependency><groupId>com.ash.tools</groupId><artifactId>tools-codec</artifactId><scope>test</scope></dependency>
-    <dependency><groupId>com.ash.drishti</groupId><artifactId>drishti-server</artifactId><version>${project.version}</version><scope>test</scope></dependency>
-    <dependency><groupId>com.ash.drishti</groupId><artifactId>drishti-server</artifactId><version>${project.version}</version><type>test-jar</type><scope>test</scope></dependency>
-    <dependency><groupId>com.ash.drishti</groupId><artifactId>drishti-engine</artifactId><version>${project.version}</version><type>test-jar</type><scope>test</scope></dependency>
-    <dependency><groupId>com.ash.drishti</groupId><artifactId>drishti-testkit</artifactId><version>${project.version}</version><scope>test</scope></dependency>
-    <dependency><groupId>com.ash.drishti</groupId><artifactId>drishti-testroots</artifactId><version>${project.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-codec</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.framework</groupId><artifactId>drishti-server</artifactId><version>${project.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.framework</groupId><artifactId>drishti-server</artifactId><version>${project.version}</version><type>test-jar</type><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.framework</groupId><artifactId>drishti-engine</artifactId><version>${project.version}</version><type>test-jar</type><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.framework</groupId><artifactId>drishti-testkit</artifactId><version>${project.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.framework</groupId><artifactId>drishti-testroots</artifactId><version>${project.version}</version><scope>test</scope></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
   </dependencies>
   <properties>
@@ -103,11 +103,11 @@
         </executions>
         <configuration>
           <classpathDependencyExcludes>
-            <classpathDependencyExclude>com.ash.drishti:drishti-server</classpathDependencyExclude>
+            <classpathDependencyExclude>com.ash.drishtiplatform.framework:drishti-server</classpathDependencyExclude>
           </classpathDependencyExcludes>
           <additionalClasspathElements>
             <additionalClasspathElement>${project.build.directory}/install-kernel/drishti-server-${project.version}.jar</additionalClasspathElement>
-            <additionalClasspathElement>${settings.localRepository}/com/ash/drishti/drishti-server/${project.version}/drishti-server-${project.version}-tests.jar</additionalClasspathElement>
+            <additionalClasspathElement>${settings.localRepository}/com/ash/drishtiplatform/framework/drishti-server/${project.version}/drishti-server-${project.version}-tests.jar</additionalClasspathElement>
           </additionalClasspathElements>
           <!-- a JVM per test class (a module's functions are registered once per JVM), one at a time: each builds the one showcase lake and starts the one server -->
           <reuseForks>false</reuseForks>

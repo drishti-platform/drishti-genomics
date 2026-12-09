@@ -23,7 +23,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-    <groupId>com.ash.drishti.sdk</groupId>
+    <groupId>com.ash.drishtiplatform.framework.sdk</groupId>
     <artifactId>drishti-module-parent</artifactId>      <!-- Java 21, the shared-library versions of the kernel API, the plugin's defaults -->
     <version>1.0.0</version>
   </parent>
@@ -52,13 +52,13 @@
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>com.ash.drishti.sdk</groupId>
+        <groupId>com.ash.drishtiplatform.framework.sdk</groupId>
         <artifactId>drishti-kernel-api</artifactId>
         <version>${drishti.kernel-api.version}</version>
         <scope>provided</scope>                         <!-- never inside the .dmod: the kernel API class loader serves it -->
       </dependency>
       <dependency>
-        <groupId>com.ash.drishti.sdk</groupId>
+        <groupId>com.ash.drishtiplatform.framework.sdk</groupId>
         <artifactId>drishti-kernel-testkit</artifactId>
         <version>${drishti.kernel-api.version}</version>
         <scope>test</scope>                             <!-- KernelHarness, ModuleConformanceSuite, AbsenceSuite -->
@@ -74,7 +74,7 @@
   <build>
     <plugins>
       <plugin>
-        <groupId>com.ash.drishti.sdk</groupId>
+        <groupId>com.ash.drishtiplatform.framework.sdk</groupId>
         <artifactId>drishti-module-maven-plugin</artifactId>
         <version>1.0.0</version>
         <inherited>false</inherited>                    <!-- runs once, on the parent, after the sub-modules -->
@@ -110,7 +110,7 @@
       <build>
         <plugins>
           <plugin>
-            <groupId>com.ash.drishti.sdk</groupId>
+            <groupId>com.ash.drishtiplatform.framework.sdk</groupId>
             <artifactId>drishti-module-maven-plugin</artifactId>
             <executions>
               <execution><id>publish</id><phase>deploy</phase><goals><goal>publish</goal></goals></execution>   <!-- .dmod + .sha256 + release notes -->
