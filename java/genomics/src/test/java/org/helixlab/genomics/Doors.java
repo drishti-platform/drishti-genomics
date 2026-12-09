@@ -16,9 +16,9 @@
 package org.helixlab.genomics;
 
 import com.ash.drishtiplatform.api.AsOf;
-import com.ash.drishtiplatform.api.kernel.api.services.Access;
-import com.ash.drishtiplatform.api.kernel.api.services.Kernel;
-import com.ash.drishtiplatform.api.kernel.api.services.Person;
+import com.ash.drishtiplatform.api.kernel.services.Access;
+import com.ash.drishtiplatform.api.kernel.services.Kernel;
+import com.ash.drishtiplatform.api.kernel.services.Person;
 import java.lang.reflect.Proxy;
 import java.time.LocalDate;
 import java.util.List;

@@ -15,8 +15,8 @@
  */
 package org.helixlab.genomics;
 
-import com.ash.drishtiplatform.api.kernel.api.services.Kernel;
-import com.ash.drishtiplatform.api.kernel.api.services.Person;
+import com.ash.drishtiplatform.api.kernel.services.Kernel;
+import com.ash.drishtiplatform.api.kernel.services.Person;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.ResponseEntity;

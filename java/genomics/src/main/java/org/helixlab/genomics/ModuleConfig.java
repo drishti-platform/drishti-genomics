@@ -57,43 +57,43 @@ public class ModuleConfig {
     }
 
     @Bean
-    public com.ash.drishtiplatform.api.kernel.api.home.MeasureSource genomicsMeasures(GenomicsHome home) {
+    public com.ash.drishtiplatform.api.kernel.home.MeasureSource genomicsMeasures(GenomicsHome home) {
         return home.measures();
     }
 
     @Bean
-    public com.ash.drishtiplatform.api.kernel.api.home.HomeTable genomicsGwasTop(GenomicsHome home) {
+    public com.ash.drishtiplatform.api.kernel.home.HomeTable genomicsGwasTop(GenomicsHome home) {
         return home.tables().get(0);
     }
 
     @Bean
-    public com.ash.drishtiplatform.api.kernel.api.home.HomeTable genomicsManhattan(GenomicsHome home) {
+    public com.ash.drishtiplatform.api.kernel.home.HomeTable genomicsManhattan(GenomicsHome home) {
         return home.tables().get(1);
     }
 
     @Bean
-    public com.ash.drishtiplatform.api.kernel.api.home.HomeTable genomicsClinvar(GenomicsHome home) {
+    public com.ash.drishtiplatform.api.kernel.home.HomeTable genomicsClinvar(GenomicsHome home) {
         return home.tables().get(2);
     }
 
     @Bean
-    public com.ash.drishtiplatform.api.kernel.api.home.HomeTable genomicsLoads(GenomicsHome home) {
+    public com.ash.drishtiplatform.api.kernel.home.HomeTable genomicsLoads(GenomicsHome home) {
         return home.tables().get(3);
     }
 
     @Bean
-    public com.ash.drishtiplatform.api.kernel.api.home.HomeTable genomicsNeeds(GenomicsHome home) {
+    public com.ash.drishtiplatform.api.kernel.home.HomeTable genomicsNeeds(GenomicsHome home) {
         return home.tables().get(4);
     }
 
     @Bean
-    public com.ash.drishtiplatform.api.kernel.api.home.HomeTable genomicsCohorts(GenomicsHome home) {
+    public com.ash.drishtiplatform.api.kernel.home.HomeTable genomicsCohorts(GenomicsHome home) {
         return home.tables().get(5);
     }
 
     /** The kernel's door every route asks as the person (the kernel's own Kernel bean, from the kernel's context). */
     @Bean
-    public GenomicsAccess genomicsAccess(com.ash.drishtiplatform.api.kernel.api.services.Kernel kernel) {
+    public GenomicsAccess genomicsAccess(com.ash.drishtiplatform.api.kernel.services.Kernel kernel) {
         return new GenomicsAccess(kernel);
     }
 

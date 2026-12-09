@@ -15,9 +15,9 @@
  */
 package org.helixlab.genomics;
 
-import com.ash.drishtiplatform.api.kernel.api.module.ModuleApi;
-import com.ash.drishtiplatform.api.kernel.api.services.Kernel;
-import com.ash.drishtiplatform.api.kernel.api.services.Person;
+import com.ash.drishtiplatform.api.kernel.module.ModuleApi;
+import com.ash.drishtiplatform.api.kernel.services.Kernel;
+import com.ash.drishtiplatform.api.kernel.services.Person;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;

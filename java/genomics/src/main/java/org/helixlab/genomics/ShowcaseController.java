@@ -16,7 +16,7 @@
 
 package org.helixlab.genomics;
 
-import com.ash.drishtiplatform.api.kernel.api.module.ModuleApi;
+import com.ash.drishtiplatform.api.kernel.module.ModuleApi;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -206,8 +206,8 @@ public class ShowcaseController {
     }
 
     /** A refusal of the kernel's door: its status, code and words. */
-    @ExceptionHandler(com.ash.drishtiplatform.api.kernel.api.services.Kernel.Refused.class)
-    public ResponseEntity<Map<String, Object>> refusedByKernel(com.ash.drishtiplatform.api.kernel.api.services.Kernel.Refused e) {
+    @ExceptionHandler(com.ash.drishtiplatform.api.kernel.services.Kernel.Refused.class)
+    public ResponseEntity<Map<String, Object>> refusedByKernel(com.ash.drishtiplatform.api.kernel.services.Kernel.Refused e) {
         return GenomicsAccess.refusal(e);
     }
 

@@ -15,7 +15,7 @@
  */
 package org.helixlab.genomics;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider;
 import java.util.List;
 
 /** The Rachana function the module adds while it is loaded: {@code genomics_af_class(af)}, a variant's frequency class. */
