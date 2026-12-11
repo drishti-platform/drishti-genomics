@@ -17,7 +17,7 @@
 # drishti-kernel-api and the plugin API (com.ash.drishtiplatform.api) and nothing else of the kernel (conformance C1).
 format: 1
 id: genomics
-version: 0.1.1
+version: 0.1.2
 title: Genomics
 about: Variants, genes, samples and cohorts read from the genomics lake (the loader puts your VCF files and tables there); synthetic samples; the variant lollipop visual; the
   showcase's two packs, genomics-showcase and protein-engineering (a seeded, invented cohort and protein campaign of 200,000 rows)

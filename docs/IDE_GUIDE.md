@@ -80,7 +80,7 @@ The same thirteen actions exist in each IDE; each row names the IDE that carries
 | `Genomics: test SDK build (heavy)` | `pytest tools/test_sdk_builds_genomics.py`: one Maven build; one heavy job at a time | | yes | yes |
 | `Genomics: make samples` | `tools/make_samples.py`: the synthetic files in `data/samples` | | yes | yes |
 | `Genomics: load files (dry run)` | `tools/genomics_run.py --from-dir data/samples --dry-run`: reads and checks, writes nothing | | yes | yes |
-| `Genomics: verify module (manifest)` | `drishti.py module verify --manifest-only .`: prints `manifest ok: genomics 0.1.1` | | yes | yes |
+| `Genomics: verify module (manifest)` | `drishti.py module verify --manifest-only .`: prints `manifest ok: genomics <version>` | | yes | yes |
 | `Genomics: verify module (conformance)` | `drishti.py module verify --conformance <dmod> --project .` | | yes | yes |
 | `Genomics: run module alone` | `drishti.py module run <dmod>`: the kernel and this module on a free port | | yes | yes |
 
@@ -95,7 +95,7 @@ what it does and when to use it.
    `drishti.home` = `<home>`. (The two build launchers pass the same two things themselves; setting them in the IDE lets the import and the tool
    window resolve the parent too.)
 2. In the run drop-down, folder **IntelliJ-genomics-build**: press **Genomics: build module** (Shift+F10). **You should see** `BUILD SUCCESS` and
-   `java/genomics/target/dmod/genomics-0.1.1.dmod`.
+   `java/genomics/target/dmod/genomics-<version>.dmod`.
 3. **Run one Java test:** open `GenomicsHomeTest`, `ShowcaseTest` or `GenomicsDataTest` (`java/genomics/src/test/java/org/helixlab/genomics/`), press the
    gutter's green arrow, **Run**; **Debug** stops at your breakpoints. The module code sees the kernel API only: a class from the kernel's internals is
    not on the classpath (conformance C1 would fail it anyway).
@@ -109,7 +109,7 @@ IntelliJ Community has no JavaScript support: the visual's script (`elements/`) 
 1. **File, Open**, this repository's root. Set the interpreter once (section 2, step 5). The launchers are in the folders **PyCharm-genomics-test**
    and **PyCharm-genomics-run**.
 2. Run **Genomics: check docs** first: it needs nothing and prints nothing when the documents are right.
-3. After a build, run **Genomics: verify module (manifest)** (prints `manifest ok: genomics 0.1.1`), then **Genomics: test start**. A skipped test names
+3. After a build, run **Genomics: verify module (manifest)** (prints `manifest ok: genomics <version>`), then **Genomics: test start**. A skipped test names
    the missing variable in the *Run* window: set it ([QA_GUIDE.md section 1](QA_GUIDE.md#1-before-you-start)) and run again.
 4. **Debug** (Shift+F9) any launcher: the test and tool launchers are plain Python configurations, so breakpoints in `tools/` and `tests/` work. The
    tests that start a server or a browser run the framework's harness as a child process: break in the test, not in the child.

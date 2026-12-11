@@ -33,7 +33,7 @@ Dependencies run one way: this repository needs the framework (a pinned release 
 
 ## Install, build, run, test
 
-Version 0.1.1, for Drishti framework i9f (`v2.9.11.i_9f`). You need a built framework folder at the revision named in `.mvn/maven.config`
+Version 0.1.2, for Drishti framework i10a (`v2.9.11.i_10a`). You need a built framework folder at the revision named in `.mvn/maven.config`
 (`python tools/drishti.py build jar` and `build sdk --framework` make `<home>/lib` and `<home>/sdk`), the JDK and Maven it names, and Python 3.
 
 ```
@@ -42,7 +42,7 @@ DRISHTI_HOME=$DRISHTI_HOME mvn -s $DRISHTI_HOME/sdk/settings.xml -Dmaven.repo.lo
 DRISHTI_HOME=$DRISHTI_HOME python3 -m pytest -q tests/test_start.py                                    # the start test through the SDK harness
 ```
 
-**Guides.** [Deployment](docs/DEPLOYMENT_GUIDE.md) (install into a Drishti install, verify, upgrade, roll back, Linux, Windows and macOS),
+**Guides.** [Deployment](docs/DEPLOYMENT_GUIDE.md) (install into a Drishti install, verify, upgrade, roll back, Linux, Windows and macOS), [the Windows walkthrough](docs/WINDOWS_DEPLOYMENT_0.1.2.md) (numbered, PowerShell only, no `.exe`),
 [QA](docs/QA_GUIDE.md) (the suites, what green looks like, the manual checks), [IDE](docs/IDE_GUIDE.md) (IntelliJ IDEA, PyCharm and VS Code, with the launchers in
 `run-configs/` and `drishti-genomics.code-workspace`); each also as a PDF beside it.
 

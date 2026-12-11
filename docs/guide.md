@@ -90,7 +90,7 @@ Every call that applies takes the selection (`cluster=`, `box=`, `samples=`). A 
 *intermediate*, else *tolerated* (0 is the natural protein). A server without the packs says which kinds have no rows, on the page and
 in `showcase/status`, and asks nothing else.
 
-**How it is built.** `mvn verify` compiles the code, runs its tests, packs `target/dmod/genomics-0.1.1.dmod` and runs the conformance
+**How it is built.** `mvn verify` compiles the code, runs its tests, packs `target/dmod/genomics-<version>.dmod` and runs the conformance
 checks C1 to C14. See the [tutorial](#genomics-the-tutorial).
 
 **The showcase: two packs of invented data.** Besides the genomics pack the module carries two more packs, `genomics-showcase` and

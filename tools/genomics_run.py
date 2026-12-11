@@ -57,7 +57,7 @@ import os  # noqa: E402
 sys.path.insert(0, str(HERE.parent / "tools"))
 import fw as _fw  # noqa: E402  (the framework install: DRISHTI_FRAMEWORK, a clear stop when unset)
 FRAMEWORK = _fw.framework()   # the framework install or checkout
-sys.path[:0] = [str(HERE), str(FRAMEWORK / "tools" / "loaders" / "common")]
+sys.path[:0] = [str(HERE), str(HERE.parent / "feeds"), str(FRAMEWORK / "tools" / "loaders" / "common")]      # genomics_kit lives in feeds/
 import genomics_kit as G  # noqa: E402
 import pullkit as K  # noqa: E402
 

@@ -72,7 +72,7 @@ DRISHTI_HOME=<framework install> python3 -m pytest -q tests/test_start.py
 
 # the H2 panel tests (heavy: a Maven build and a server; the framework built with `build jar` and `build sdk --framework`)
 # after the module build above (the tests run on its .dmod); -Ddrishti.python: an interpreter with the drishti_lake wheel and deltalake
-mvn -f tests/it/pom.xml -s "$DRISHTI_FRAMEWORK/sdk/settings.xml" -Drevision=2.9.11.i9f -Ddrishti.framework="$DRISHTI_FRAMEWORK" -Ddrishti.python=<python> clean verify
+mvn -f tests/it/pom.xml -s "$DRISHTI_FRAMEWORK/sdk/settings.xml" -Drevision=<revision> -Ddrishti.framework="$DRISHTI_FRAMEWORK" -Ddrishti.python=<python> clean verify
 
 # the loaders and the table catalogue
 DRISHTI_FRAMEWORK=<framework> python3 -m pytest -q tests/loaders tests/tools
@@ -99,7 +99,7 @@ Verify the packaged module by hand, with the framework's tool (exit 0 when every
 
 ```bash
 export DRISHTI_HOME=<the framework install>
-python3 "$DRISHTI_HOME/tools/drishti.py" module verify --conformance java/genomics/target/dmod/genomics-0.1.1.dmod --project .
+python3 "$DRISHTI_HOME/tools/drishti.py" module verify --conformance java/genomics/target/dmod/genomics-<version>.dmod --project .
 ```
 
 ## 4. What green looks like
@@ -124,7 +124,7 @@ Install ([DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md), sections 3 to 7), then tick
 | 3 | build the module | `BUILD SUCCESS`, the `.dmod` and its `.sha256` | ☐ | ☐ | ☐ |
 | 4 | `module verify --conformance` | exit 0 | ☐ | ☐ | ☐ |
 | 5 | `module run <dmod>` | a server on a free port with this module only; stop it | ☐ | ☐ | ☐ |
-| 6 | `python3 tools/app.py install --app-home <app-home> --engines-build <folder>`; `drishti.py --app genomics module list` | `genomics-0.1.1.dmod`; only `<app-home>` and `genomics.ini` were written | ☐ | ☐ | ☐ |
+| 6 | `python3 tools/app.py install --app-home <app-home> --engines-build <folder>`; `drishti.py --app genomics module list` | `genomics-<version>.dmod`; only `<app-home>` and `genomics.ini` were written | ☐ | ☐ | ☐ |
 | 7 | `drishti.py --app genomics start server` and `start console` | no `ERROR` in the logs; `status` shows both | ☐ | ☐ | ☐ |
 | 8 | `module list --loaded` (administrator token) | `genomics` loaded and on | ☐ | ☐ | ☐ |
 | 9 | the console: title, tagline, theme from the distribution | *Drishti Genomics*, its tagline | ☐ | ☐ | ☐ |

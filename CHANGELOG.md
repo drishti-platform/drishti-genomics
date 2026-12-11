@@ -7,6 +7,9 @@
 
 ## Unreleased
 
+
+- **Version 0.1.2 (i10a)**, built on the i10a framework. The version is stated in `module.yaml` and the two poms (the package name follows it). `tools/genomics_run.py` finds `genomics_kit` in `feeds/` (it stopped with `ModuleNotFoundError`).
+- Guides: **`docs/WINDOWS_DEPLOYMENT_0.1.2.md`**, the numbered Windows walkthrough; versions in the guides are `<version>`.
 ## 0.1.1 (for Drishti framework i9f, `v2.9.11.i_9f`)
 
 - Rebuilt and pinned on framework `v2.9.11.i_9f` (0.1.0 was built on `v2.9.11.i_9e`); the module, the pom and the console library carry version 0.1.1.

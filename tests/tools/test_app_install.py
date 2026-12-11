@@ -56,13 +56,13 @@ def s(tmp_path, monkeypatch):
     (built / f"engine-genomics-workbench-{app.engine_version()}.jar").write_bytes(b"e")
     dmods = tmp_path / "dmod"
     dmods.mkdir()
-    (dmods / "genomics-0.1.1.dmod").write_bytes(b"d")
+    (dmods / "genomics-0.1.2.dmod").write_bytes(b"d")
     monkeypatch.setattr(app, "DMODS", dmods)
 
     def packer(cmd, env=None):
         modules = Path(cmd[cmd.index("--into") + 1])
         modules.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(dmods / "genomics-0.1.1.dmod", modules / "genomics-0.1.1.dmod")
+        shutil.copy2(dmods / "genomics-0.1.2.dmod", modules / "genomics-0.1.2.dmod")
         (modules / "first-party.yaml").write_text("first-party: []\n", encoding="utf-8")
         return SimpleNamespace(returncode=0)
 
@@ -88,7 +88,7 @@ def test_install_writes_only_the_application_folder_and_its_ini(s):
     assert app.install(ns(s, home)) == 0
     assert snapshot(s.fw) == before_fw
     assert {f.name: f.read_bytes() for f in s.envs.iterdir() if f.name != "genomics.ini"} == before_envs
-    assert (home / "modules" / "genomics-0.1.1.dmod").is_file() and (home / "distribution" / "drishti.genomics.yaml").is_file()
+    assert (home / "modules" / "genomics-0.1.2.dmod").is_file() and (home / "distribution" / "drishti.genomics.yaml").is_file()
     assert (home / "engines" / f"engine-genomics-workbench-{app.engine_version()}.jar").is_file()
     import settings_layers
     import settingsfile

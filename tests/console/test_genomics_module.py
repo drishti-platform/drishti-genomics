@@ -24,7 +24,7 @@ import server_answers
 
 CONSOLE = Path(__file__).resolve().parents[1]
 MODULE = Path(__file__).resolve().parents[2]     # the module (this repository: module.yaml, console/, elements/, docs/), as the server hands it over
-SHIPPED = {"modules": [{"id": "genomics", "version": "0.1.1", "state": "active", "title": "Genomics", "console": True, "claims": []}],
+SHIPPED = {"modules": [{"id": "genomics", "version": "0.1.2", "state": "active", "title": "Genomics", "console": True, "claims": []}],
            "fingerprint": "shipped"}
 
 
@@ -47,7 +47,7 @@ def _fresh(client, tmp_path, monkeypatch, listed: dict | None):
     async def public(path, raw=False, timeout=30.0):        # the server lists the shipped module while it is loaded, and hands it over
         if path == "/public/modules/console":
             return listed if listed is not None else SHIPPED
-        if path == "/public/modules/console/genomics/0.1.1" and listed is None:
+        if path == "/public/modules/console/genomics/0.1.2" and listed is None:
             return server_answers.module_zip(MODULE)
         from core.backend import BackendError
         raise BackendError(404, "DRS-4040", path)
@@ -59,12 +59,12 @@ def test_the_module_is_hosted_its_pages_use_elements_only_and_read_its_api(clien
     _fresh(client, tmp_path, monkeypatch, None)
     client.get("/t")
     p = client.app.state.module_parts.part("genomics")
-    assert p is not None and p.source == "server" and p.folder.name == "0.1.1"
+    assert p is not None and p.source == "server" and p.folder.name == "0.1.2"
     page = client.get("/m/genomics/genes/TP53")
     assert page.status_code == 200, page.text[:400]
     t = page.text
     assert 'data-genomics-route="gene"' in t and 'data-genomics-id="TP53"' in t and 'data-genomics-api="/m/genomics/api/"' in t
-    assert "/m/genomics/elements/drishti-genomics/0.1.1/drishti_genomics.js" in t
+    assert "/m/genomics/elements/drishti-genomics/0.1.2/drishti_genomics.js" in t
     html = (p.folder / "console" / "pages" / "explorer.html").read_text(encoding="utf-8")
     assert "<table" not in html and "<canvas" not in html and "<svg" not in html and "elements.grid(" in html
     go = client.get("/go?q=GENE%20TP53%20%3CGO%3E", follow_redirects=False)
@@ -90,7 +90,7 @@ def test_its_visual_is_in_the_gallery_while_hosted_and_gone_when_removed(client,
     assert set(mine) == {"genomics.lollipop", "genomics.manhattan", "genomics.oncoprint", "protein.dms", "protein.backbone", "protein.landscape"}
     assert mine["protein.dms"]["script"].endswith("/drishti_genomics.js") and client.get(mine["protein.dms"]["script"]).status_code == 200
 
-    removed = {"modules": [{"id": "genomics", "version": "0.1.1", "state": "off", "title": "Genomics", "console": False,
+    removed = {"modules": [{"id": "genomics", "version": "0.1.2", "state": "off", "title": "Genomics", "console": False,
                             "claims": ["function GENE", "function VARIANT", "function COHORT"]}], "fingerprint": "off"}
     _fresh(client, tmp_path / "again", monkeypatch, removed)
     client.get("/t")
@@ -128,7 +128,7 @@ def test_the_showcase_pages_host_elements_only_and_read_the_module_api(client, t
         t = page.text
         assert f'data-showcase="{mode}"' in t and 'data-genomics-api="/m/genomics/api/"' in t, path
         assert all(f'data-chart="{c}"' in t for c in cards), path
-        assert "/m/genomics/elements/drishti-genomics/0.1.1/drishti_genomics.js" in t and "drishti_genomics-showcase.js" in t
+        assert "/m/genomics/elements/drishti-genomics/0.1.2/drishti_genomics.js" in t and "drishti_genomics-showcase.js" in t
     html = (p.folder / "console" / "pages" / "showcase.html").read_text(encoding="utf-8")
     assert "<table" not in html and "<canvas" not in html and "<svg" not in html
     for word, where in (("GWAS%20RESPONSE", "/m/genomics/gwas/RESPONSE"), ("PROTEIN%20HLXK7", "/m/genomics/proteins/HLXK7"), ("DESIGNS%20HLXK7", "/m/genomics/designs/HLXK7")):
