@@ -23,7 +23,7 @@
   <parent>
     <groupId>com.ash.drishtiplatform.framework</groupId>
     <artifactId>drishti-module-parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>   <!-- the module parent's own version (the Drishti API's): a parent taken from a repository needs the literal version; the framework revision it runs on is its property drishti.framework.version, written by the SDK build -->
+    <version>0.9.0</version>   <!-- the module parent's own version (the Drishti API's): a parent taken from a repository needs the literal version; the framework revision it runs on is its property drishti.framework.version, written by the SDK build -->
     <relativePath/>   <!-- from the framework's SDK repository: mvn -s <drishti.home>/sdk/settings.xml -->
   </parent>
   <groupId>org.helixlab</groupId>
@@ -34,7 +34,7 @@
   <properties>
     <!-- the platform engine this application needs, pinned to an exact drishti-platform-engines version: engine-genomics-workbench-${drishti.engines.version}.jar
          (built by drishti-platform-engines, placed in <drishti.home>/lib/engines by this application's install; the framework no longer packs it) -->
-    <drishti.engines.version>0.1.0</drishti.engines.version>
+    <drishti.engines.version>0.2.0</drishti.engines.version>
   </properties>
   <modules>
     <module>java/genomics</module>

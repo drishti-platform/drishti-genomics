@@ -3,6 +3,47 @@
   Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. PROPRIETARY AND CONFIDENTIAL.
 -->
 
+# Drishti Genomics 0.1.2: release notes
+
+Release date: 2026-12-11.
+
+Drishti Genomics 0.1.2 runs on Drishti framework i10a (`v2.9.11.i_10a`) with Drishti Platform Engines 0.2.0 (`engine-genomics-workbench`). Every sample and variant shipped is synthetic.
+
+## What changes for users
+
+- Nothing changes on screen. The Genomics Home, the Research lens, Help and guides are as in 0.1.1.
+
+## What changes for operators
+
+- The revision is `2.9.11.i10a` (`.mvn/maven.config`; the module parent and the IT project follow); `tools/genomics_run.py` finds `genomics_kit` in `feeds/` (it stopped with `ModuleNotFoundError`).
+- Upgrade: [README.md](README.md), [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) and, on Windows, [docs/WINDOWS_DEPLOYMENT_0.1.2.md](docs/WINDOWS_DEPLOYMENT_0.1.2.md).
+
+## Known issues
+
+- **Tests moved from the framework are not all run here yet** (the Java tests of `tests/framework/*.java` that are not `tests/it`; see MIGRATION.md).
+- **Unsigned package:** the module's hash list is verified; signatures are checked from a later framework release.
+
+The versions that go together:
+
+| Product | Version | Tag |
+|---|---|---|
+| Drishti (framework) | i10a | `v2.9.11.i_10a` |
+| Drishti API | 0.9.0 | `v0.9.0` |
+| Drishti AI | 0.9.0 | `v0.9.0` |
+| Drishti Platform Engines | 0.2.0 | `v0.2.0` |
+| Rachana | 1.7.0 | `v1.7.0` |
+| Drishti Elements | 3.8.1 | `v3.8.1` |
+| Drishti Lake | 0.9.5 | `v0.9.5` |
+| Drishti Tools | 1.2.0 | `v1.2.0` |
+| GenUI sample | 1.2.2 | `v1.2.2` |
+| Drishti Rūpaka | 0.9.0 | `v0.9.0` |
+| Drishti Banking | 1.1.0 | `v1.1.0` |
+| Drishti Risk | 0.2.5 | `v0.2.5` |
+| Drishti Genomics | 0.1.2 | `v0.1.2` |
+
+Known items of i10a (all products): some Python tools tests that start a JVM are load-sensitive (they pass alone); the Rūpaka standalone host is not in i10a (Rūpaka 0.9.0 is the `rupaka` module);
+twelve framework mechanisms are covered only through Banking's tests; the Analytics engine is off by default until measured; the cluster Net tests are parked for Drill B (the final i10).
+
 # Drishti Genomics 0.1.1: release notes
 
 Drishti Genomics is a domain application for Drishti: variants, genes, samples and cohorts, the cohort showcase and the protein workbench, on the one

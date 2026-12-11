@@ -5,11 +5,34 @@
 
 # Changelog
 
-## Unreleased
+## 0.1.2 (2026-12-11; for Drishti framework i10a, `v2.9.11.i_10a`)
 
 
 - **Version 0.1.2 (i10a)**, built on the i10a framework. The version is stated in `module.yaml` and the two poms (the package name follows it). `tools/genomics_run.py` finds `genomics_kit` in `feeds/` (it stopped with `ModuleNotFoundError`).
 - Guides: **`docs/WINDOWS_DEPLOYMENT_0.1.2.md`**, the numbered Windows walkthrough; versions in the guides are `<version>`.
+**Part of Drishti i10a, the structure release (2026-12-11).** The extension API, Drishti AI, the platform engines and Rūpaka are products of their own, the server is carved into capability jars, and every Maven coordinate is `com.ash.drishtiplatform.<product>`. The versions that go together (the index repository's `COMPATIBILITY.md`, row `i10a`):
+
+| Product | Version | Tag |
+|---|---|---|
+| Drishti (framework) | i10a | `v2.9.11.i_10a` |
+| Drishti API | 0.9.0 | `v0.9.0` |
+| Drishti AI | 0.9.0 | `v0.9.0` |
+| Drishti Platform Engines | 0.2.0 | `v0.2.0` |
+| Rachana | 1.7.0 | `v1.7.0` |
+| Drishti Elements | 3.8.1 | `v3.8.1` |
+| Drishti Lake | 0.9.5 | `v0.9.5` |
+| Drishti Tools | 1.2.0 | `v1.2.0` |
+| GenUI sample | 1.2.2 | `v1.2.2` |
+| Drishti Rūpaka | 0.9.0 | `v0.9.0` |
+| Drishti Banking | 1.1.0 | `v1.1.0` |
+| Drishti Risk | 0.2.5 | `v0.2.5` |
+| Drishti Genomics | 0.1.2 | `v0.1.2` |
+
+Known items of i10a (all products): some Python tools tests that start a JVM are load-sensitive (they pass alone); the Rūpaka standalone host is not in i10a (Rūpaka 0.9.0 is the `rupaka` module);
+twelve framework mechanisms are covered only through Banking's tests; the Analytics engine is off by default until measured; the cluster Net tests are parked for Drill B (the final i10).
+
+Upgrade from 0.1.1: build the i10a framework first ([Deployment and QA guide](https://github.com/drishti-platform/drishti/blob/v2.9.11.i_10a/docs/DEPLOYMENT_AND_QA_GUIDE.md), section 4.1) and the platform engines 0.2.0 (`engine-genomics-workbench`), then `tools/app.py install` here ([README](README.md), [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)); on Windows [docs/WINDOWS_DEPLOYMENT_0.1.2.md](docs/WINDOWS_DEPLOYMENT_0.1.2.md).
+
 ## 0.1.1 (for Drishti framework i9f, `v2.9.11.i_9f`)
 
 - Rebuilt and pinned on framework `v2.9.11.i_9f` (0.1.0 was built on `v2.9.11.i_9e`); the module, the pom and the console library carry version 0.1.1.
