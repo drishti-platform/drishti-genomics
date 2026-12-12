@@ -16,7 +16,7 @@ For the person who keeps the genomics module's data fresh. Two jobs, both ending
    command checks them against the contracts and loads them. No conversion by hand.
 
 The engine is the shared one (common/README.md): no second pull-and-load machinery. Depth on the module:
-[modules/genomics/docs/guide.md](../guide.md); on feeds: WORLD_DATA_GUIDE.md section 19.
+[docs/guide.md](../guide.md); on feeds: WORLD_DATA_GUIDE.md section 19.
 
 On Linux write `python3`; on Windows `py -3.13` and `\` in paths. `PY` below stands for that interpreter.
 
@@ -31,12 +31,12 @@ On Linux write `python3`; on Windows `py -3.13` and `\` in paths. `PY` below sta
 | your sample table | `genomics_run.py` | `genomics/sample` | one row per sample (replaces the VCF's row of the same id) | yours |
 | your cohort table | `genomics_run.py` | `genomics/cohort` | one row per cohort | yours |
 
-Every row is in the contract of its kind (`modules/genomics/packs/genomics/contracts/<kind>.contract.yaml`): the key is `VARIANT_ID`, `SAMPLE_ID`,
+Every row is in the contract of its kind (`packs/genomics/contracts/<kind>.contract.yaml`): the key is `VARIANT_ID`, `SAMPLE_ID`,
 `GENE` or `COHORT_ID`; numbers are numbers, lists are lists. The public feeds add columns the contract does not list (`CLNSIG`,
 `REVIEW_STATUS`, `CONDITIONS`, `CLINVAR_ID` on variants; `ENSEMBL_ID`, `BIOTYPE`, `DESCRIPTION` on genes); they are kept in the lake.
 
-The feeds' pages (source, licence, schedule, options) are generated: [`modules/genomics/feeds/clinvar.md`](../../feeds/clinvar.md) and
-[`modules/genomics/feeds/ensembl.md`](../../feeds/ensembl.md). The code: `clinvar.py`, `ensembl.py` (the feeds), `genomics_run.py` (your
+The feeds' pages (source, licence, schedule, options) are generated: [`feeds/clinvar.md`](../../feeds/clinvar.md) and
+[`feeds/ensembl.md`](../../feeds/ensembl.md). The code: `clinvar.py`, `ensembl.py` (the feeds), `genomics_run.py` (your
 files) and `genomics_kit.py` (the readers and the contract checks they share).
 
 **Why not gnomAD or 1000 Genomes.** gnomAD is a GraphQL API and the 1000 Genomes slices are tabix-indexed VCF on FTP: neither fits the

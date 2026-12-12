@@ -35,7 +35,7 @@
 Known items of i10a (all products): some Python tools tests that start a JVM are load-sensitive (they pass alone); the Rūpaka standalone host is not in i10a (Rūpaka 0.9.0 is the `rupaka` module);
 twelve framework mechanisms are covered only through Banking's tests; the Analytics engine is off by default until measured; the cluster Net tests are parked for Drill B (the final i10).
 
-Upgrade from 0.1.1: build the i10a framework first ([Deployment and QA guide](https://github.com/drishti-platform/drishti/blob/v2.9.11.i_10a/docs/DEPLOYMENT_AND_QA_GUIDE.md), section 4.1) and the platform engines 0.2.0 (`engine-genomics-workbench`), then `tools/app.py install` here ([README](README.md), [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)); on Windows [docs/WINDOWS_DEPLOYMENT_0.1.2.md](docs/WINDOWS_DEPLOYMENT_0.1.2.md).
+Upgrade from 0.1.1: build the i10a framework first ([Deployment and QA guide](https://github.com/drishti-platform/drishti/blob/v2.9.11.i_10a/docs/DEPLOYMENT_AND_QA_GUIDE.md), section 4.1) and the platform engines 0.2.0 (`engine-genomics-workbench`), then `tools/app.py install` here ([README](README.md), [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)); on Windows [docs/WINDOWS_DEPLOYMENT_0.1.2.md](docs/WINDOWS_DEPLOYMENT.md).
 
 ## 0.1.1 (for Drishti framework i9f, `v2.9.11.i_9f`)
 

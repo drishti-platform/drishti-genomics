@@ -49,7 +49,7 @@ the generic library's. The Elements gallery shows each while the module is loade
 
 ## The showcase: one protein, read and rewritten
 
-The showcase (its design: `docs/architecture/GENOMICS_SHOWCASE.md`) is two screens over about 200,000
+The showcase is two screens over about 200,000
 synthetic rows in two packs of the module, `genomics` and `protein`: a cohort of patients that points at one gene, and that gene's
 protein measured change by change and redesigned over eight rounds. Everything is invented (seed 20261116) and every page says so.
 
@@ -119,7 +119,7 @@ position and amino acid (`dms-score`). Each pack's README lists every kind's fie
 (the `drishti.genomics` distribution, `docs/architecture/KERNEL_AND_MODULES.md` section 4) that helps sell the
 system outside finance: two hero screens, one for **genomics** and one for **protein engineering**, joined by one story, on about
 **200,000 rows** of synthetic, seeded data that load on a laptop with no network. The mock-ups are in
-`docs/architecture/mockups/genomics-showcase/index.html`; the questions for the owner are in section 12.
+`docs-design/mockups/genomics-showcase/index.html`; the questions for the owner are in section 12.
 
 ### 1. The idea in one paragraph
 
@@ -351,7 +351,7 @@ with their own pages.
 ## The genomics-showcase pack
 
 A synthetic cohort of 1,500 patients read against one invented gene, `HLXK7`. It is a pack of the **genomics module**
-(`modules/genomics/`), made to show Drishti outside finance: the same words, links, pages and Explain drill-down over genes, variants,
+(this repository), made to show Drishti outside finance: the same words, links, pages and Explain drill-down over genes, variants,
 samples and association tests instead of trades and curves. Every record is invented (the genes `HLX…`, the patients, the numbers) and
 every screen that shows it says *Synthetic*.
 
@@ -398,7 +398,7 @@ Every kind's data contract and example, where its data comes from (an external s
 ## The protein-engineering pack
 
 Four invented proteins and the campaign that redesigned one of them: **Helixase-7**, the enzyme of gene `HLXK7` (312 amino acids). A
-pack of the **genomics module** (`modules/genomics/`), the other half of the showcase: genomics reads the changes nature made, protein
+pack of the **genomics module** (this repository), the other half of the showcase: genomics reads the changes nature made, protein
 engineering writes our own, and the join is the protein. Every record is invented and every screen that shows it says *Synthetic*.
 
 ### What is in it

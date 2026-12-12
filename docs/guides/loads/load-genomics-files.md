@@ -133,7 +133,7 @@ lock: free
 
 ## Reference
 
-**What it writes.** Lake `genomicslake`, tables `genomics/variant` (one row per position and alternate allele), `genomics/sample` (one per sample column or table row), `genomics/gene`, `genomics/cohort`. Every row is in the contract of its kind (`modules/genomics/packs/genomics/contracts/<kind>.contract.yaml`; the key is `VARIANT_ID`, `SAMPLE_ID`, `GENE` or `COHORT_ID`; numbers are numbers, lists are lists). Column names match without regard to case; CSV may be comma, tab or semicolon separated; a column the contract does not list is kept. A table's name must start with `gene`, `sample` or `cohort`; a VCF ends in `.vcf` or `.vcf.gz`.
+**What it writes.** Lake `genomicslake`, tables `genomics/variant` (one row per position and alternate allele), `genomics/sample` (one per sample column or table row), `genomics/gene`, `genomics/cohort`. Every row is in the contract of its kind (`packs/genomics/contracts/<kind>.contract.yaml`; the key is `VARIANT_ID`, `SAMPLE_ID`, `GENE` or `COHORT_ID`; numbers are numbers, lists are lists). Column names match without regard to case; CSV may be comma, tab or semicolon separated; a column the contract does not list is kept. A table's name must start with `gene`, `sample` or `cohort`; a VCF ends in `.vcf` or `.vcf.gz`.
 
 **A real example** (the fixture `trio_2026-11-26.vcf`, a trio of samples with `##SAMPLE` lines):
 
