@@ -17,6 +17,10 @@
 
 # Bring your data: Protein design (`design`)
 
+[Index](README.md) › [Protein engineering showcase](pack-protein-engineering.md) › Protein design
+
+Previous: [Design round](design-round.md) · Next: [Deep mutational scan score](dms-score.md) · [All kinds of the pack](pack-protein-engineering.md)
+
 Your own protein design data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `DESIGN` · kind `design` · pack `protein-engineering` · module `genomics`.
 
 ## 1. What the data is
@@ -225,3 +229,5 @@ schtasks /Create /F /TN "Drishti load design" /SC WEEKLY /D MON,TUE,WED,THU,FRI 
 | Upload refuses: required fields missing | a line lacks `DESIGN_ID`, `PROTEIN`, `ROUND`, `PARENT`, `N_CHANGES`, `CHANGES`, `ACTIVITY`, `DELTA_TM`, `MODEL_SCORE`, `STATUS`, `EMB_X`, `EMB_Y` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Design round](design-round.md) · Next: [Deep mutational scan score](dms-score.md) · [All kinds of the pack](pack-protein-engineering.md)

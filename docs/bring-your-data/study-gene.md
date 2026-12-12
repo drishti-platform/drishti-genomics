@@ -17,6 +17,10 @@
 
 # Bring your data: Study gene (`study-gene`)
 
+[Index](README.md) › [Genomics showcase](pack-genomics-showcase.md) › Study gene
+
+Previous: [Pathway membership](pathway-gene.md) · Next: [Study sample](study-sample.md) · [All kinds of the pack](pack-genomics-showcase.md)
+
 Your own study gene data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `SGENE` · kind `study-gene` · pack `genomics-showcase` · module `genomics`.
 
 ## 1. What the data is
@@ -251,3 +255,5 @@ schtasks /Create /F /TN "Drishti load study-gene" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `GENE`, `CHROM`, `START`, `END`, `STRAND`, `ROLE`, `PROTEIN_LENGTH`, `DRIVER`, `VARIANTS`, `ALTERED_SAMPLES`, `ALTERED_FRACTION` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Pathway membership](pathway-gene.md) · Next: [Study sample](study-sample.md) · [All kinds of the pack](pack-genomics-showcase.md)

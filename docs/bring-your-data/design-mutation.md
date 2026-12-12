@@ -17,6 +17,10 @@
 
 # Bring your data: Design change (`design-mutation`)
 
+[Index](README.md) › [Protein engineering showcase](pack-protein-engineering.md) › Design change
+
+Previous: none (first kind of the pack) · Next: [Design round](design-round.md) · [All kinds of the pack](pack-protein-engineering.md)
+
 Your own design change data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `DMUT` · kind `design-mutation` · pack `protein-engineering` · module `genomics`.
 
 ## 1. What the data is
@@ -220,3 +224,5 @@ schtasks /Create /F /TN "Drishti load design-mutation" /SC WEEKLY /D MON,TUE,WED
 | Upload refuses: required fields missing | a line lacks `DESIGN_MUTATION_ID`, `DESIGN_ID`, `PROTEIN`, `ROUND`, `POS`, `AA_FROM`, `AA_TO`, `MUTATION` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Design round](design-round.md) · [All kinds of the pack](pack-protein-engineering.md)

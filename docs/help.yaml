@@ -37,44 +37,73 @@ sections:
   pages:
   - title: 'Bring your data: one page per kind'
     file: bring-your-data/README.md
+  - title: 'Bring your data: the Genomics pack'
+    file: bring-your-data/pack-genomics.md
+    group: 'Genomics'
   - title: 'Bring your data: clinvar-variant'
     file: bring-your-data/clinvar-variant.md
+    group: 'Genomics'
   - title: 'Bring your data: cohort'
     file: bring-your-data/cohort.md
+    group: 'Genomics'
   - title: 'Bring your data: ensembl-gene'
     file: bring-your-data/ensembl-gene.md
+    group: 'Genomics'
   - title: 'Bring your data: gene'
     file: bring-your-data/gene.md
+    group: 'Genomics'
   - title: 'Bring your data: sample'
     file: bring-your-data/sample.md
+    group: 'Genomics'
   - title: 'Bring your data: variant'
     file: bring-your-data/variant.md
+    group: 'Genomics'
+  - title: 'Bring your data: the Genomics showcase pack'
+    file: bring-your-data/pack-genomics-showcase.md
+    group: 'Genomics showcase'
   - title: 'Bring your data: Association of a variant with a trait'
     file: bring-your-data/association.md
+    group: 'Genomics showcase'
   - title: 'Bring your data: Copy-number segment'
     file: bring-your-data/cnv-segment.md
+    group: 'Genomics showcase'
   - title: 'Bring your data: Pathway membership'
     file: bring-your-data/pathway-gene.md
+    group: 'Genomics showcase'
   - title: 'Bring your data: Study gene'
     file: bring-your-data/study-gene.md
+    group: 'Genomics showcase'
   - title: 'Bring your data: Study sample'
     file: bring-your-data/study-sample.md
+    group: 'Genomics showcase'
   - title: 'Bring your data: Study variant'
     file: bring-your-data/study-variant.md
+    group: 'Genomics showcase'
   - title: 'Bring your data: Variant call'
     file: bring-your-data/variant-call.md
+    group: 'Genomics showcase'
+  - title: 'Bring your data: the Protein engineering showcase pack'
+    file: bring-your-data/pack-protein-engineering.md
+    group: 'Protein engineering showcase'
   - title: 'Bring your data: Design change'
     file: bring-your-data/design-mutation.md
+    group: 'Protein engineering showcase'
   - title: 'Bring your data: Design round'
     file: bring-your-data/design-round.md
+    group: 'Protein engineering showcase'
   - title: 'Bring your data: Protein design'
     file: bring-your-data/design.md
+    group: 'Protein engineering showcase'
   - title: 'Bring your data: Deep mutational scan score'
     file: bring-your-data/dms-score.md
+    group: 'Protein engineering showcase'
   - title: 'Bring your data: Protein'
     file: bring-your-data/protein.md
+    group: 'Protein engineering showcase'
   - title: 'Bring your data: Residue contact'
     file: bring-your-data/residue-contact.md
+    group: 'Protein engineering showcase'
   - title: 'Bring your data: Residue'
     file: bring-your-data/residue.md
+    group: 'Protein engineering showcase'
 # <<< bring-your-data
