@@ -16,6 +16,7 @@ and the plugin API only, and it carries no finance: Drishti Genomics boots the k
 | Part | What |
 |---|---|
 | The data | the genomics lake's tables `genomics.variant`, `.sample`, `.gene`, `.cohort`, read through the genomics pack's connector; your VCF files and tables reach it through the genomics loader |
+| Bring your data | [one guide per loadable kind](bring-your-data/README.md) (20 kinds of the three packs): the JSON Lines shape, the three ways to load it, the checks, the errors; generated from the contracts |
 | Kinds | `variant`, `sample`, `gene` and `cohort` (the cohorts computed from the samples unless loaded) |
 | Functions | `VARIANT <id>`, `GENE <symbol>`, `COHORT <id>`, `GWAS <trait>`, `PROTEIN <gene>`, `DESIGNS <gene>`; the Rachana function `genomics_af_class(af)` |
 | Pages | under `/m/genomics/`: variants, genes (with the lollipop), cohorts; the showcase: the linked board, its guided mode, the protein workbench |
