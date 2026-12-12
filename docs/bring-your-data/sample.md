@@ -31,7 +31,7 @@ Your own samples: one row per sample with its cohort, sex, population and the va
 
 ## 2. The JSONL shape
 
-A file is **JSON Lines**: one JSON object per line, one line per record, `UPPER_SNAKE` field names, UTF-8, plain or gzip (`.jsonl`, `.jsonl.gz`; `.zip` and `.tar.gz` are read too). The one home of every field (its meaning, unit, example and checks) is [the sample contract](../contracts/packs/genomics.md#sample-sample); the table below is generated from it and only says what to send.
+A file is **JSON Lines**: one JSON object per line, one line per record, `UPPER_SNAKE` field names, UTF-8, plain or gzip (`.jsonl`, `.jsonl.gz`; `.zip` and `.tar.gz` are read too). The one home of every field (its meaning, unit, example and checks) is [the sample contract](../../packs/genomics/contracts/sample.contract.yaml); the table below is generated from it and only says what to send.
 
 | Field | Type | Send it | Links to |
 |---|---|---|---|

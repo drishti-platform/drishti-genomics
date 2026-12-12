@@ -7,6 +7,8 @@
 
 ## Unreleased (i10b)
 
+- **The documentation guard accepts explicit anchors** (`<a id="...">`, as Banking's does), and the six Bring-your-data guides of the commandless `genomics` pack link their contract files.
+
 - **The genomics pack's contracts are named `<kind>.contract.yaml`** (`packs/genomics/contracts/`: clinvar-variant, cohort, ensembl-gene, gene, sample, variant), as the other two packs' are, so the contract tool sees them; the loader kit, the tests and the guides name the new files.
 
 ## 0.1.2 (2026-12-11; for Drishti framework i10a, `v2.9.11.i_10a`)

@@ -31,7 +31,7 @@ Your own genes: one row per gene with its chromosome, start, protein length and 
 
 ## 2. The JSONL shape
 
-A file is **JSON Lines**: one JSON object per line, one line per record, `UPPER_SNAKE` field names, UTF-8, plain or gzip (`.jsonl`, `.jsonl.gz`; `.zip` and `.tar.gz` are read too). The one home of every field (its meaning, unit, example and checks) is [the gene contract](../contracts/packs/genomics.md#gene-gene); the table below is generated from it and only says what to send.
+A file is **JSON Lines**: one JSON object per line, one line per record, `UPPER_SNAKE` field names, UTF-8, plain or gzip (`.jsonl`, `.jsonl.gz`; `.zip` and `.tar.gz` are read too). The one home of every field (its meaning, unit, example and checks) is [the gene contract](../../packs/genomics/contracts/gene.contract.yaml); the table below is generated from it and only says what to send.
 
 | Field | Type | Send it | Links to |
 |---|---|---|---|
