@@ -67,7 +67,7 @@
     }).catch((e) => said('variant', e));
   } else if (route === 'gene') {
     const chartHost = root.querySelector('[data-genomics-chart]');
-    Promise.all([get('genes/' + enc(id)), E.visuals && E.visuals.genomics ? E.visuals.genomics.ready : E.load('drishti-chart')]).then(([g, C]) => {
+    Promise.all([get('genes/' + enc(id)), E.visuals && E.visuals.genomics ? E.visuals.genomics.ready : Promise.all([E.load('drishti-chart-core'), E.load('drishti-chart-kinds')]).then((both) => Object.assign({}, both[0], both[1]))]).then(([g, C]) => {
       grid('variants', g.variants, VARIANT_COLUMNS, 'VARIANT_ID');
       new C.Chart(chartHost, { kind: 'genomics.lollipop', title: g.GENE + ' (' + g.PROTEIN_LENGTH + ' aa)', data: { rows: g.variants }, id: 'VARIANT_ID',
         length: g.PROTEIN_LENGTH, domains: g.DOMAINS || [] }, { height: 320 });

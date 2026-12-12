@@ -13,7 +13,7 @@
  *
  * See the LICENSE file in the root of this repository for the full terms.
  */
-/* The genomics module's domain library (modules/genomics/elements/drishti-genomics/) under Node: every kind is glue over drishti-chart's
+/* The genomics module's domain library (modules/genomics/elements/drishti-genomics/) under Node: every kind is glue over drishti-chart-kinds'
    generic kinds (the owner's rule: the drawing capability is in the generic library), built from its own sample and from the shapes the
    module's server answers (GenomicsShowcase*: the association plot, the cohort matrix, the lollipop, the scan, the structure, the
    campaign). The drawn screens are tested in a browser (test_genomics_showcase_browser.py). */
@@ -22,8 +22,10 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as C from '../../web/static/vendor/drishti-elements/3.6.0-dev/elements/drishti-chart/src/drishti_index.js';
+import * as CORE from '../../web/static/vendor/drishti-elements/4.0.0/elements/drishti-chart-core/src/drishti_index.js';
+import * as KINDS from '../../web/static/vendor/drishti-elements/4.0.0/elements/drishti-chart-kinds/src/drishti_index.js';
 
+const C = Object.assign({}, CORE, KINDS);
 const require = createRequire(import.meta.url);
 const LIB = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'modules', 'genomics', 'elements', 'drishti-genomics');
 globalThis.Drishti = { elements: { load: () => Promise.resolve(C) } };

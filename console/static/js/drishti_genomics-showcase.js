@@ -306,7 +306,7 @@
   }
 
   root.dataset.state = 'loading';
-  Promise.all([E.visuals && E.visuals.genomics ? E.visuals.genomics.ready : E.load('drishti-chart'), E.load('drishti-grid'), get('showcase/status')]).then(([chartLib, , status]) => {
+  Promise.all([E.visuals && E.visuals.genomics ? E.visuals.genomics.ready : Promise.all([E.load('drishti-chart-core'), E.load('drishti-chart-kinds')]).then((both) => Object.assign({}, both[0], both[1])), E.load('drishti-grid-view'), get('showcase/status')]).then(([chartLib, , status]) => {
     C = chartLib;
     if (missing(status)) { return; }
     if (mode === 'bench') { bench(); } else { board(); }
