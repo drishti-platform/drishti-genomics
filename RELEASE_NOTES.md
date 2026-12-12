@@ -3,6 +3,44 @@
   Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. PROPRIETARY AND CONFIDENTIAL.
 -->
 
+# Drishti Genomics 0.1.3: release notes
+
+Release date: 2026-12-12.
+
+Drishti Genomics 0.1.3 runs on Drishti framework i10b (`v2.9.11.i_10b`) with Drishti Platform Engines 0.3.0 (`engine-genomics-workbench`) and Elements 4.0.0 (`>=4.0 <5`). Every sample and variant shipped is synthetic.
+
+## What changes for users
+
+- The pages are drawn with the fine libraries of Elements 4.0.0; every page, command and figure is as in 0.1.2.
+- The six Bring-your-data guides of the commandless `genomics` pack link their contract files, which are named `<kind>.contract.yaml` as the other packs' are.
+
+## What changes for operators
+
+- The revision is `2.9.11.i10b` (`.mvn/maven.config`; the module parent and the IT project follow): a 0.1.2 package does not load on i10b, rebuild and install it. Upgrade: [README.md](README.md), [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) and, on Windows, [docs/WINDOWS_DEPLOYMENT.md](docs/WINDOWS_DEPLOYMENT.md).
+
+## Known issues
+
+- **Tests moved from the framework are not all run here yet** (the Java tests of `tests/framework/*.java` that are not `tests/it`; see MIGRATION.md).
+- **Unsigned package:** the module's hash list is verified; signatures are checked from a later framework release.
+
+The versions that go together:
+
+| Product | Version | Tag |
+|---|---|---|
+| Drishti (framework) | i10b | `v2.9.11.i_10b` |
+| Drishti API | 0.10.0 | `v0.10.0` |
+| Drishti AI | 0.9.0 | `v0.9.0` |
+| Drishti Platform Engines | 0.3.0 | `v0.3.0` |
+| Rachana | 1.8.0 | `v1.8.0` |
+| Drishti Elements | 4.0.0 | `v4.0.0` |
+| Drishti Lake | 0.9.6 | `v0.9.6` |
+| Drishti Tools | 1.2.0 | `v1.2.0` |
+| GenUI sample | 1.3.0 | `v1.3.0` |
+| Drishti Rūpaka | 0.10.0 | `v0.10.0` |
+| Drishti Banking | 1.2.0 | `v1.2.0` |
+| Drishti Risk | 0.2.6 | `v0.2.6` |
+| Drishti Genomics | 0.1.3 | `v0.1.3` |
+
 # Drishti Genomics 0.1.2: release notes
 
 Release date: 2026-12-11.
