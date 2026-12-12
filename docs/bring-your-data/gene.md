@@ -17,6 +17,10 @@
 
 # Bring your data: gene (`gene`)
 
+[Index](README.md) › [Genomics](pack-genomics.md) › gene
+
+Previous: [ensembl-gene](ensembl-gene.md) · Next: [sample](sample.md) · [All kinds of the pack](pack-genomics.md)
+
 Your own gene data, loaded into Drishti from a file. Kind `gene` · pack `genomics` · module `genomics`.
 
 ## 1. What the data is
@@ -206,3 +210,5 @@ schtasks /Create /F /TN "Drishti load gene" /SC WEEKLY /D MON,TUE,WED,THU,FRI /S
 | the gene page says which table is not loaded | the lake has no `genomics.gene` rows | load a gene table |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [ensembl-gene](ensembl-gene.md) · Next: [sample](sample.md) · [All kinds of the pack](pack-genomics.md)

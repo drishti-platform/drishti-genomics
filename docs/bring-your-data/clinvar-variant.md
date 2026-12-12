@@ -17,6 +17,10 @@
 
 # Bring your data: clinvar-variant (`clinvar-variant`)
 
+[Index](README.md) › [Genomics](pack-genomics.md) › clinvar-variant
+
+Previous: none (first kind of the pack) · Next: [cohort](cohort.md) · [All kinds of the pack](pack-genomics.md)
+
 Your own clinvar-variant data, loaded into Drishti from a file. Kind `clinvar-variant` · pack `genomics` · module `genomics`.
 
 ## 1. What the data is
@@ -209,3 +213,5 @@ schtasks /Create /F /TN "Drishti load clinvar-variant" /SC WEEKLY /D MON,TUE,WED
 | rejected: *no business date ...* | neither the name, the `.ready` nor the rows give a date | put the date in the name |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [cohort](cohort.md) · [All kinds of the pack](pack-genomics.md)

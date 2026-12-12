@@ -17,6 +17,10 @@
 
 # Bring your data: Association of a variant with a trait (`association`)
 
+[Index](README.md) › [Genomics showcase](pack-genomics-showcase.md) › Association of a variant with a trait
+
+Previous: none (first kind of the pack) · Next: [Copy-number segment](cnv-segment.md) · [All kinds of the pack](pack-genomics-showcase.md)
+
 Your own association of a variant with a trait data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `ASSOC` · kind `association` · pack `genomics-showcase` · module `genomics`.
 
 ## 1. What the data is
@@ -224,3 +228,5 @@ schtasks /Create /F /TN "Drishti load association" /SC WEEKLY /D MON,TUE,WED,THU
 | Upload refuses: required fields missing | a line lacks `ASSOC_ID`, `TRAIT`, `VARIANT_ID`, `CHROM`, `POS`, `GENE`, `P`, `NEG_LOG10_P`, `R2_LEAD` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Copy-number segment](cnv-segment.md) · [All kinds of the pack](pack-genomics-showcase.md)

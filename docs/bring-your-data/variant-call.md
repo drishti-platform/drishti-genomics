@@ -17,6 +17,10 @@
 
 # Bring your data: Variant call (`variant-call`)
 
+[Index](README.md) › [Genomics showcase](pack-genomics-showcase.md) › Variant call
+
+Previous: [Study variant](study-variant.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-genomics-showcase.md)
+
 Your own variant call data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `VCALL` · kind `variant-call` · pack `genomics-showcase` · module `genomics`.
 
 ## 1. What the data is
@@ -220,3 +224,5 @@ schtasks /Create /F /TN "Drishti load variant-call" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `CALL_ID`, `SAMPLE_ID`, `VARIANT_ID`, `GENE`, `GENOTYPE`, `VAF`, `DEPTH` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Study variant](study-variant.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-genomics-showcase.md)

@@ -17,6 +17,10 @@
 
 # Bring your data: Study variant (`study-variant`)
 
+[Index](README.md) › [Genomics showcase](pack-genomics-showcase.md) › Study variant
+
+Previous: [Study sample](study-sample.md) · Next: [Variant call](variant-call.md) · [All kinds of the pack](pack-genomics-showcase.md)
+
 Your own study variant data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `SVARIANT` · kind `study-variant` · pack `genomics-showcase` · module `genomics`.
 
 ## 1. What the data is
@@ -225,3 +229,5 @@ schtasks /Create /F /TN "Drishti load study-variant" /SC WEEKLY /D MON,TUE,WED,T
 | Upload refuses: required fields missing | a line lacks `VARIANT_ID`, `CHROM`, `POS`, `REF`, `ALT`, `GENE`, `CONSEQUENCE`, `IMPACT`, `CARRIERS` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Study sample](study-sample.md) · Next: [Variant call](variant-call.md) · [All kinds of the pack](pack-genomics-showcase.md)

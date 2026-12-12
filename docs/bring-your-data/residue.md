@@ -17,6 +17,10 @@
 
 # Bring your data: Residue (`residue`)
 
+[Index](README.md) › [Protein engineering showcase](pack-protein-engineering.md) › Residue
+
+Previous: [Residue contact](residue-contact.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-protein-engineering.md)
+
 Your own residue data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `RESIDUE` · kind `residue` · pack `protein-engineering` · module `genomics`.
 
 ## 1. What the data is
@@ -225,3 +229,5 @@ schtasks /Create /F /TN "Drishti load residue" /SC WEEKLY /D MON,TUE,WED,THU,FRI
 | Upload refuses: required fields missing | a line lacks `RESIDUE_ID`, `PROTEIN`, `POS`, `AA`, `SECONDARY`, `DOMAIN`, `BURIAL`, `ACTIVE_SITE`, `X`, `Y`, `Z`, `MEAN_ACTIVITY`, `MEAN_STABILITY` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Residue contact](residue-contact.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-protein-engineering.md)

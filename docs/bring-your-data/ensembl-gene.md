@@ -17,6 +17,10 @@
 
 # Bring your data: ensembl-gene (`ensembl-gene`)
 
+[Index](README.md) › [Genomics](pack-genomics.md) › ensembl-gene
+
+Previous: [cohort](cohort.md) · Next: [gene](gene.md) · [All kinds of the pack](pack-genomics.md)
+
 Your own ensembl-gene data, loaded into Drishti from a file. Kind `ensembl-gene` · pack `genomics` · module `genomics`.
 
 ## 1. What the data is
@@ -201,3 +205,5 @@ schtasks /Create /F /TN "Drishti load ensembl-gene" /SC WEEKLY /D MON,TUE,WED,TH
 | rejected: *no business date ...* | neither the name, the `.ready` nor the rows give a date | put the date in the name |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [cohort](cohort.md) · Next: [gene](gene.md) · [All kinds of the pack](pack-genomics.md)
