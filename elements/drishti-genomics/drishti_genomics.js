@@ -228,7 +228,7 @@
     });
   }
 
-  const ready = E.load ? E.load('drishti-chart').then((C) => { install(C); installProtein(C); return C; }) : Promise.reject(new Error('drishti-core is not loaded'));
+  const ready = E.load ? Promise.all([E.load('drishti-chart-core'), E.load('drishti-chart-kinds')]).then((both) => { const C = Object.assign({}, both[0], both[1]); install(C); installProtein(C); return C; }) : Promise.reject(new Error('drishti-kernel is not loaded'));
   E.visuals = E.visuals || {};
   const was = E.visuals.genomics;
   E.visuals.genomics = { module: 'genomics', library: 'drishti-genomics', version: VERSION, kinds: (was ? was.kinds : []).filter((k) => KINDS.indexOf(k) < 0 && PROTEIN_KINDS.indexOf(k) < 0).concat(KINDS, PROTEIN_KINDS),

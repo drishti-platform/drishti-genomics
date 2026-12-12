@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * An Explain block as the showcase's answers carry it (drishti-core's ExplainResult, read by the chart's Explain and the page's records
+ * An Explain block as the showcase's answers carry it (drishti-visual's ExplainResult, read by the chart's Explain and the page's records
  * grid): the sentence, the steps the server took with their tables and row counts, the records behind the figure and where to go next.
  * The page writes none of the words.
  */
