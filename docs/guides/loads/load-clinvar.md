@@ -130,7 +130,7 @@ From a running server: `drishti.py dataload status` (waiting files, failures wit
 
 ## Reference
 
-**What it writes.** Lake `genomicslake`; symbolic table names `genomics/variant`. The data contract of every field: `modules/genomics/packs/genomics/contracts/variant.yaml` (the module guide: [guide.md](../../guide.md)). The day's files are `<data>/datafeeds/clinvar/<date>/<table>.<date>.jsonl.gz` with a `manifest.json` (licence, SHA-256 and row count of each file). Settings, datasets and options: [`modules/genomics/feeds/clinvar.md`](../../../feeds/clinvar.md) (generated from `modules/genomics/feeds/clinvar.yaml`).
+**What it writes.** Lake `genomicslake`; symbolic table names `genomics/variant`. The data contract of every field: `modules/genomics/packs/genomics/contracts/variant.contract.yaml` (the module guide: [guide.md](../../guide.md)). The day's files are `<data>/datafeeds/clinvar/<date>/<table>.<date>.jsonl.gz` with a `manifest.json` (licence, SHA-256 and row count of each file). Settings, datasets and options: [`modules/genomics/feeds/clinvar.md`](../../../feeds/clinvar.md) (generated from `modules/genomics/feeds/clinvar.yaml`).
 
 **Input and date rules.** Nothing to prepare. The panel is the `genes` option of `modules/genomics/feeds/clinvar.yaml` (any HGNC symbols); `--set genes=MLH1,MSH2,APC --set max-per-gene=500` overrides it for one run, and `significance` takes ClinVar's clinical significance terms (an empty list takes every record). Each run is a snapshot of the panel on its business date: a variant ClinVar reclassifies shows its new significance from the next date on, and older dates keep what they said. Running it again on the same date left the lake at 568 rows for that date (replaced, not doubled).
 
