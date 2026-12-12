@@ -54,6 +54,14 @@ To run it: `python tools/drishti.py --app genomics start server` and `start cons
 Banking never mix in one install.** To load your own files: `python3 tools/genomics_run.py --dry-run` (VCF, gene, sample and cohort tables).
 Every sample and variant shipped is synthetic.
 
-The framework version is `.mvn/maven.config` (`-Drevision`); the index repository (`drishti-platform`, `platform.yaml` `applications:`) names
-which framework tag and which tag of this repository make a release: `python make_bundle.py --application drishti.genomics`. What changed:
+## Compatibility
+
+| Needs | Pin |
+|---|---|
+| Drishti framework | `v2.9.11.i_10b` (the revision is the `-Drevision=` line of `.mvn/maven.config`) |
+| Drishti Platform Engines | 0.3.0 (`drishti.engines.version` in `pom.xml`; the genomics workbench engine) |
+| Drishti Elements | `>=4.0 <5` (`elements:` in `module.yaml`) |
+
+The version of this application is the `version:` of `module.yaml`. The index repository (`drishti-platform`, `platform.yaml` `applications:`) names
+which framework tag and which tag of this repository make a release: `python make_bundle.py --application drishti.genomics`. History:
 [CHANGELOG.md](CHANGELOG.md), [RELEASE_NOTES.md](RELEASE_NOTES.md).
