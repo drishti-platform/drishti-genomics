@@ -73,6 +73,3 @@ Four invented proteins and the campaign that redesigned one of them, Helixase-7 
 Written as paths, as a page never links out of its own package:
 
 - the framework: `drishti/docs/bring-your-data/README.md`
-- Banking, module banking: `drishti-banking/modules/banking/docs/bring-your-data/README.md`
-- Banking, module trading_systems: `drishti-banking/modules/trading_systems/docs/bring-your-data/README.md`
-- the sample modules: `drishti-modules/docs/bring-your-data/README.md`
