@@ -76,7 +76,7 @@ sleep 30
 python3.13 tools/drishti.py dataload run --wait
 ```
 
-Real output of that run (scratch server with Genomics 0.1.2 installed; exit 0):
+Real output of that run (scratch server with Genomics 0.1.3 installed; exit 0):
 
 ```text
 cycle 20261212T063645Z-oryxpro: done
