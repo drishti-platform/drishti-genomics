@@ -15,6 +15,8 @@
 -->
 # Load your own genomics files every day
 
+The same four kinds as JSON Lines through the server's data inbox, the Upload screen or `lake build`, one page each: [variant](../../bring-your-data/variant.md), [sample](../../bring-your-data/sample.md), [gene](../../bring-your-data/gene.md) and [cohort](../../bring-your-data/cohort.md) (the index: [Bring your data](../../bring-your-data/README.md)).
+
 Your VCF files (plain or gzipped) and gene, sample or cohort tables (CSV, TSV or JSON Lines), dropped in one folder and loaded by one command: it checks every row against the genomics contracts, loads `genomics/variant`, `genomics/sample`, `genomics/gene` and `genomics/cohort`
 into the lake **`genomicslake`**, the tables the genomics module's screens read (the module opens no VCF file itself: the files go through the loader into the lake). The public sources (ClinVar, Ensembl) are separate: [ClinVar](load-clinvar.md) and [Ensembl](load-ensembl-genes.md).
 
