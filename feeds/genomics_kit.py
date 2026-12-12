@@ -17,7 +17,7 @@
 the check of every row against its contract. It reads files and returns rows; it writes nothing and talks to no server (the feeds
 clinvar.py and ensembl.py, and genomics_run.py for your own files, use it).
 
-    contract(kind)                the kind's contract (packs/genomics/contracts/<kind>.yaml): fields, types, key
+    contract(kind)                the kind's contract (packs/genomics/contracts/<kind>.contract.yaml): fields, types, key
     check_row(kind, row)          (the row with its values in the contract's types, None) or (None, the reason it is refused)
     read_vcf(path)                (variant rows, sample rows) of a VCF 4.x file, plain or .gz, the one VCF reader of the product
     read_table(path, kind)        the rows of a CSV or JSON Lines file (plain or .gz), cells turned into the contract's types
@@ -53,7 +53,7 @@ def contract(kind: str) -> dict:
     """The contract of a kind of the genomics pack: {kind, key, fields: {NAME: type}}."""
     if kind not in _CONTRACTS:
         import yaml
-        p = CONTRACTS / f"{kind}.yaml"
+        p = CONTRACTS / f"{kind}.contract.yaml"
         if not p.is_file():
             raise GenomicsError(f"no contract for kind '{kind}' ({p}); the kinds are {', '.join(KINDS)}")
         doc = yaml.safe_load(p.read_text(encoding="utf-8"))

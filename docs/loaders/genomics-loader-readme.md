@@ -31,7 +31,7 @@ On Linux write `python3`; on Windows `py -3.13` and `\` in paths. `PY` below sta
 | your sample table | `genomics_run.py` | `genomics/sample` | one row per sample (replaces the VCF's row of the same id) | yours |
 | your cohort table | `genomics_run.py` | `genomics/cohort` | one row per cohort | yours |
 
-Every row is in the contract of its kind (`modules/genomics/packs/genomics/contracts/<kind>.yaml`): the key is `VARIANT_ID`, `SAMPLE_ID`,
+Every row is in the contract of its kind (`modules/genomics/packs/genomics/contracts/<kind>.contract.yaml`): the key is `VARIANT_ID`, `SAMPLE_ID`,
 `GENE` or `COHORT_ID`; numbers are numbers, lists are lists. The public feeds add columns the contract does not list (`CLNSIG`,
 `REVIEW_STATUS`, `CONDITIONS`, `CLINVAR_ID` on variants; `ENSEMBL_ID`, `BIOTYPE`, `DESCRIPTION` on genes); they are kept in the lake.
 
