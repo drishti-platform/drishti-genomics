@@ -147,7 +147,7 @@ py -3.13 tools\drishti.py lake build --from C:\landing\pathway-gene.2026-11-27.j
     --lake genomics-showcase --pack packs\genomics-showcase --kind pathway-gene --connector genomics-showcase-store --key PATHWAY_GENE_ID
 ```
 
-The lake file (`config/lakes/genomics-showcase.yaml`) decides the table's place, layout and mode (replace as shipped: a re-run replaces the date, never doubles it; the Data lake and data load guide (Help), section 5.3, replace and append). `--plan` says what it would do and writes nothing; `--signal $DRISHTI_SERVER` tells a running server at once. Exit **0** loaded, **2** loaded with rejected rows (each reason printed), **1** failed (nothing committed), **3** another load holds the lake's lock (wait and repeat).
+The lake file (`genomics-showcase.yaml`, in the site's `config/lakes/` or in a module's `lakes/` folder) decides the table's place, layout and mode (replace as shipped: a re-run replaces the date, never doubles it; the Data lake and data load guide (Help), section 5.3, replace and append). `--plan` says what it would do and writes nothing; `--signal $DRISHTI_SERVER` tells a running server at once. Exit **0** loaded, **2** loaded with rejected rows (each reason printed), **1** failed (nothing committed), **3** another load holds the lake's lock (wait and repeat).
 
 ## 5. Check it on the screens
 
@@ -208,7 +208,8 @@ schtasks /Create /F /TN "Drishti load pathway-gene" /SC WEEKLY /D MON,TUE,WED,TH
 | `failed/`: *... is neither a date ... nor an extension* | a word sits between the table and the date | use `pathway-gene.2026-11-27.jsonl.gz` |
 | `failed/`: a kind of this name is in two packs | the name alone cannot route it | write `pack:` and `kind:` in the `.ready` |
 | `failed/`: *its .ready file says N rows, the file holds M* | the file was cut short, or `rows:` is wrong | resend it, then `dataload retry <file>` |
-| *lake genomics-showcase has no table for ...* | the lake file has no entry for the table | add it to `config/lakes/genomics-showcase.yaml` |
+| *loaded into ..., but no connector reads it: the connector of pathway-gene reads genomics-showcase* | the file named another lake, or the kind has several connectors | remove `lake:` from the `.ready` file and the rule (a kind with one connector loads into its lake by itself), or write `lake: genomics-showcase` |
+| *lake genomics-showcase has no table for ...* | the lake file has no entry for the table | add it to `genomics-showcase.yaml` (the site's `config/lakes/` or the module's `lakes/` folder) |
 | rejected: *not JSON (...)* or *not a JSON object* | a line is not one JSON object | write one object per line |
 | rejected: *no id (field 'PATHWAY_GENE_ID' is missing or empty)* | a line has no key | fill `PATHWAY_GENE_ID` on every line |
 | rejected: *the id field 'PATHWAY_GENE_ID' is not a single value* | the key holds a list or an object | write one value |

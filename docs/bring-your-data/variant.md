@@ -147,7 +147,7 @@ py -3.13 tools\drishti.py lake build --from C:\landing\variant.2026-11-27.jsonl.
     --lake genomicslake --pack packs\genomics --kind variant --connector genomics-store
 ```
 
-The lake file (`config/lakes/genomicslake.yaml`) decides the table's place, layout and mode (replace as shipped: a re-run replaces the date, never doubles it; the Data lake and data load guide (Help), section 5.3, replace and append). `--plan` says what it would do and writes nothing; `--signal $DRISHTI_SERVER` tells a running server at once. Exit **0** loaded, **2** loaded with rejected rows (each reason printed), **1** failed (nothing committed), **3** another load holds the lake's lock (wait and repeat).
+The lake file (`genomicslake.yaml`, in the site's `config/lakes/` or in a module's `lakes/` folder) decides the table's place, layout and mode (replace as shipped: a re-run replaces the date, never doubles it; the Data lake and data load guide (Help), section 5.3, replace and append). `--plan` says what it would do and writes nothing; `--signal $DRISHTI_SERVER` tells a running server at once. Exit **0** loaded, **2** loaded with rejected rows (each reason printed), **1** failed (nothing committed), **3** another load holds the lake's lock (wait and repeat).
 
 ## 5. Check it on the screens
 
@@ -208,7 +208,8 @@ schtasks /Create /F /TN "Drishti load variant" /SC WEEKLY /D MON,TUE,WED,THU,FRI
 | `failed/`: *... is neither a date ... nor an extension* | a word sits between the table and the date | use `variant.2026-11-27.jsonl.gz` |
 | `failed/`: a kind of this name is in two packs | the name alone cannot route it | write `pack:` and `kind:` in the `.ready` |
 | `failed/`: *its .ready file says N rows, the file holds M* | the file was cut short, or `rows:` is wrong | resend it, then `dataload retry <file>` |
-| *lake genomicslake has no table for ...* | the lake file has no entry for the table | add it to `config/lakes/genomicslake.yaml` |
+| *loaded into ..., but no connector reads it: the connector of variant reads genomicslake* | the file named another lake, or the kind has several connectors | remove `lake:` from the `.ready` file and the rule (a kind with one connector loads into its lake by itself), or write `lake: genomicslake` |
+| *lake genomicslake has no table for ...* | the lake file has no entry for the table | add it to `genomicslake.yaml` (the site's `config/lakes/` or the module's `lakes/` folder) |
 | rejected: *not JSON (...)* or *not a JSON object* | a line is not one JSON object | write one object per line |
 | rejected: *no business date ...* | neither the name, the `.ready` nor the rows give a date | put the date in the name |
 | the variant page says which table is not loaded | the lake has no `genomics.variant` rows for the date | load the file (inbox, Upload or `lake build`), or the VCF through the genomics loader |
