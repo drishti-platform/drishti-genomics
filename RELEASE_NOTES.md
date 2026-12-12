@@ -16,7 +16,7 @@ Drishti Genomics 0.1.2 runs on Drishti framework i10a (`v2.9.11.i_10a`) with Dri
 ## What changes for operators
 
 - The revision is `2.9.11.i10a` (`.mvn/maven.config`; the module parent and the IT project follow); `tools/genomics_run.py` finds `genomics_kit` in `feeds/` (it stopped with `ModuleNotFoundError`).
-- Upgrade: [README.md](README.md), [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) and, on Windows, [docs/WINDOWS_DEPLOYMENT_0.1.2.md](docs/WINDOWS_DEPLOYMENT_0.1.2.md).
+- Upgrade: [README.md](README.md), [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) and, on Windows, [docs/WINDOWS_DEPLOYMENT_0.1.2.md](docs/WINDOWS_DEPLOYMENT.md).
 
 ## Known issues
 

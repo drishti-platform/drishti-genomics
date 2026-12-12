@@ -4,7 +4,7 @@
 One path, numbered, copy-pasteable PowerShell, from a built Drishti i10a framework to Genomics 0.1.2 running, loaded with the sample cohort and checked. **No `.exe` is placed on the machine**: Java (the Temurin ZIP), Python (`py`) and Maven (its ZIP, unpacked)
 only; every command is `py -3.13 tools\app.py ...` or `py -3.13 tools\drishti.py ...`. The reference is the [deployment guide](DEPLOYMENT_GUIDE.md); the tests are in the [QA guide](QA_GUIDE.md). **Genomics and Banking never mix in one install**: use a framework folder of its own for each.
 
-**It starts where the framework walkthrough ends.** Do the steps 1 to 8 of [WINDOWS_DEPLOYMENT_i10a.md](https://github.com/drishti-platform/drishti/blob/main/docs/WINDOWS_DEPLOYMENT_i10a.md) first (Java, Python, the release, the build, the libraries, `setup`) and its step 4a (the module SDK):
+**It starts where the framework walkthrough ends.** Do the steps 1 to 8 of [WINDOWS_DEPLOYMENT.md](https://github.com/drishti-platform/drishti/blob/main/docs/WINDOWS_DEPLOYMENT.md) first (Java, Python, the release, the build, the libraries, `setup`) and its step 4a (the module SDK):
 they are not repeated here. The framework build also built the platform engines, among them the one Genomics installs (`engine-genomics-workbench`). Genomics 0.1.2 needs the **i10a** framework: the revision in this repository's `.mvn\maven.config` is the one the package is stamped for.
 **After the release is tagged**: the tag is `v0.1.2` (the application bundle `drishti-genomics-0.1.2-source.zip` of the index repository's release page holds the framework, this repository at that tag and checksums). Before that, the same steps work on this repository's `i10/develop` branch.
 
