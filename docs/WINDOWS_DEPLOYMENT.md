@@ -1,12 +1,12 @@
 <!-- Copyright (c) 2026 Ashutosh Sinha. Proprietary. All rights reserved. -->
-# Drishti Genomics 0.1.3: Windows deployment walkthrough
+# Drishti Genomics: Windows deployment walkthrough
 
-One path, numbered, copy-pasteable PowerShell, from a built Drishti i10b framework to Genomics 0.1.3 running, loaded with the sample cohort and checked. **No `.exe` is placed on the machine**: Java (the Temurin ZIP), Python (`py`) and Maven (its ZIP, unpacked)
+One path, numbered, copy-pasteable PowerShell, from a built Drishti framework to Genomics running, loaded with the sample cohort and checked. **No `.exe` is placed on the machine**: Java (the Temurin ZIP), Python (`py`) and Maven (its ZIP, unpacked)
 only; every command is `py -3.13 tools\app.py ...` or `py -3.13 tools\drishti.py ...`. The reference is the [deployment guide](DEPLOYMENT_GUIDE.md); the tests are in the [QA guide](QA_GUIDE.md). **Genomics and Banking never mix in one install**: use a framework folder of its own for each.
 
 **It starts where the framework walkthrough ends.** Do the steps 1 to 8 of [WINDOWS_DEPLOYMENT.md](https://github.com/drishti-platform/drishti/blob/main/docs/WINDOWS_DEPLOYMENT.md) first (Java, Python, the release, the build, the libraries, `setup`) and its step 4a (the module SDK):
-they are not repeated here. The framework build also built the platform engines, among them the one Genomics installs (`engine-genomics-workbench`). Genomics 0.1.3 needs the **i10b** framework: the revision in this repository's `.mvn\maven.config` is the one the package is stamped for.
-**After the release is tagged**: the tag is `v0.1.3` (the application bundle `drishti-genomics-0.1.3-source.zip` of the index repository's release page holds the framework, this repository at that tag and checksums). Before that, the same steps work on this repository's `i10/develop` branch.
+they are not repeated here. The framework build also built the platform engines, among them the one Genomics installs (`engine-genomics-workbench`). Genomics needs the framework release its row in the index repository's COMPATIBILITY.md names: the revision in this repository's `.mvn\maven.config` is the one the package is stamped for.
+**From a release**: the application bundle `drishti-genomics-<version>-source.zip` of the index repository's release page holds the framework, this repository at its tag and checksums. **From unreleased source**, the same steps work on a branch of this repository.
 
 Folders: the platform `C:\drishti-platform` (the framework `C:\drishti-platform\drishti`, the engines `C:\drishti-platform\drishti-platform-engines`), Genomics `C:\drishti-platform\drishti-genomics`, Genomics' own folder `C:\drishti-apps\genomics`, the settings folder `$env:USERPROFILE\drishti-envs-genomics`.
 One PowerShell window.
@@ -30,10 +30,10 @@ $env:DRISHTI_ENVS = "$env:USERPROFILE\drishti-envs-genomics"
 
 ## 2. The source
 
-**After the release is tagged**: unpack `drishti-genomics-0.1.3-source.zip` and move its `drishti-genomics` folder next to `drishti`. Before the tag: this repository's `i10/develop` zip (the repository page, *Code, Download ZIP*), its folder renamed `drishti-genomics`.
+**From a release**: unpack `drishti-genomics-<version>-source.zip` and move its `drishti-genomics` folder next to `drishti`. **From unreleased source**: the zip of a branch of this repository (the repository page, *Code, Download ZIP*), its folder renamed `drishti-genomics`.
 
 ```powershell
-Expand-Archive "$env:USERPROFILE\Downloads\drishti-genomics-0.1.3-source.zip" -DestinationPath C:\drishti-unpack-genomics
+Expand-Archive "$env:USERPROFILE\Downloads\drishti-genomics-<version>-source.zip" -DestinationPath C:\drishti-unpack-genomics
 Move-Item C:\drishti-unpack-genomics\drishti-genomics C:\drishti-platform\drishti-genomics
 dir C:\drishti-platform\drishti-genomics
 ```
@@ -48,7 +48,7 @@ mvn -s "$env:DRISHTI_HOME\sdk\settings.xml" "-Ddrishti.home=$env:DRISHTI_HOME" -
 dir java\genomics\target\dmod
 ```
 
-*You should see* `all 18 conformance checks passed`, `BUILD SUCCESS` and `java\genomics\target\dmod\genomics-0.1.3.dmod` with its `.sha256`. (Leave `-DskipTests` out to run the module's own Java tests too, a few minutes more.) `Non-resolvable import POM` or
+*You should see* `all 18 conformance checks passed`, `BUILD SUCCESS` and `java\genomics\target\dmod\genomics-<version>.dmod` with its `.sha256`. (Leave `-DskipTests` out to run the module's own Java tests too, a few minutes more.) `Non-resolvable import POM` or
 `drishti-module-parent` not found means the SDK of step 4a of the framework walkthrough is missing.
 
 ## 4. The settings folder, then install
@@ -60,7 +60,7 @@ py -3.13 tools\app.py install --engines-build C:\drishti-platform\drishti-platfo
 dir C:\drishti-apps\genomics\modules, C:\drishti-apps\genomics\engines
 ```
 
-*You should see* `1 package(s) in …\modules: genomics-0.1.3.dmod`, `engine-genomics-workbench-<version>.jar` in `engines`, `distribution` and `console-plugins\genomics` placed, and `settings written: …\genomics.ini`. The `dev.ini` that the framework's `setup` made is the `base.ini` (folders and Python of the install).
+*You should see* `1 package(s) in …\modules: genomics-<version>.dmod`, `engine-genomics-workbench-<version>.jar` in `engines`, `distribution` and `console-plugins\genomics` placed, and `settings written: …\genomics.ini`. The `dev.ini` that the framework's `setup` made is the `base.ini` (folders and Python of the install).
 The framework folder, `base.ini` and `secrets.ini` are never written. Stop the framework first when it runs.
 
 ## 5. Start, and check
