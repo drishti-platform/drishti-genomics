@@ -17,7 +17,7 @@
    the module's server's (GenomicsBoard, ProteinBench); a selection made on a card (a peak, a cluster, a rectangle, a cell, a round, a
    design) is sent as the next call's parameters and the answer is drawn. The cards are drishti-chart charts of the module's kinds
    (drishti-genomics: glue over the generic kinds) and drishti-grid grids; the channels of the design's section 4 are told on
-   drishti-core's bus so another page part may follow them. No table, canvas or svg of its own, no number formatted by hand, no colour. */
+   drishti-kernel's bus so another page part may follow them. No table, canvas or svg of its own, no number formatted by hand, no colour. */
 (function () {
   'use strict';
   const root = document.querySelector('[data-showcase]');
@@ -69,9 +69,9 @@
     p.textContent = (e && e.call ? 'This page could not read ' + api + e.call + ': ' : 'This page failed: ') + ((e && e.message) || String(e))
       + (e && e.status ? ' (HTTP ' + e.status + ')' : '') + '. ' + (e && e.call ? advice(e) : 'Open the page again; if it fails again, the browser console names the error.');
   }
-  function tell(channel, ids) { E.core.bus.emit(E.core.selectionTopic(channel), { channel: channel, ids: ids, source: root }); }
-  const pct = (v) => (v === null || v === undefined ? '—' : E.core.formatPercent(v, { decimals: 0 }));
-  const count = (v) => (v === null || v === undefined ? '—' : E.core.formatNumber(v, { decimals: 0 }));
+  function tell(channel, ids) { E.kernel.bus.emit(E.kernel.selectionTopic(channel), { channel: channel, ids: ids, source: root }); }
+  const pct = (v) => (v === null || v === undefined ? '—' : E.values.formatPercent(v, { decimals: 0 }));
+  const count = (v) => (v === null || v === undefined ? '—' : E.values.formatNumber(v, { decimals: 0 }));
 
   /* the records grid: the rows of the last Explain (its columns as the server named them) */
   const grids = {};
@@ -80,7 +80,7 @@
     if (!host) { return null; }
     if (grids[name]) { grids[name].destroy(); }
     host.textContent = '';
-    const g = new E.grid.Grid(host, { rows: rows, columns: columns, getRowId: (r) => String(key ? r[key] : rows.indexOf(r)), label: host.getAttribute('aria-label'), layout: 'wells', density: 'compact' });
+    const g = new E.libs['drishti-grid-view'].Grid(host, { rows: rows, columns: columns, getRowId: (r) => String(key ? r[key] : rows.indexOf(r)), label: host.getAttribute('aria-label'), layout: 'wells', density: 'compact' });
     if (onRow) { g.on('cellClicked', (c) => { if (c && c.data) { onRow(c.data); } }); }
     grids[name] = g;
     return g;
@@ -189,9 +189,9 @@
     if (mode === 'guided') { guided(); }
   }
 
-  /* the guided mode (genomics C): drishti-core's Tour walks the board's own cards, four steps with the presenter's sentence */
+  /* the guided mode (genomics C): drishti-app's Tour walks the board's own cards, four steps with the presenter's sentence */
   function guided() {
-    new E.core.Tour(root, { steps: 4, onStep: () => Object.keys(charts).forEach((k) => { if (charts[k].engine) { charts[k].engine.resize(); } }) });
+    new E.app.Tour(root, { steps: 4, onStep: () => Object.keys(charts).forEach((k) => { if (charts[k].engine) { charts[k].engine.resize(); } }) });
   }
 
   // ---------------------------------------------------------------- the workbench (protein A)
