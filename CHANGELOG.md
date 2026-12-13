@@ -7,7 +7,7 @@
 
 ## 0.1.3 (2026-12-12; for Drishti framework i10b, `v2.9.11.i_10b`)
 
-- **Version 0.1.3 (i10b).** The module requires Elements `>=4.0 <5` (the fine libraries of Elements 4.0.0), builds on Drishti API 0.10.0 and pins Drishti Platform Engines 0.3.0 (`engine-genomics-workbench`); the revision is `2.9.11.i10b`.
+- **Version 0.1.3 (i10b).** The module requires Elements `>=4.0 <5` (the fine libraries of Elements 4.0.1), builds on Drishti API 0.10.0 and pins Drishti Platform Engines 0.3.0 (`engine-genomics-workbench`); the revision is `2.9.11.i10b`.
 
 - **The documentation guard accepts explicit anchors** (`<a id="...">`, as Banking's does), and the six Bring-your-data guides of the commandless `genomics` pack link their contract files.
 
@@ -22,7 +22,7 @@
 | Drishti AI | 0.9.0 | `v0.9.0` |
 | Drishti Platform Engines | 0.3.0 | `v0.3.0` |
 | Rachana | 1.8.0 | `v1.8.0` |
-| Drishti Elements | 4.0.0 | `v4.0.0` |
+| Drishti Elements | 4.0.1 | `v4.0.1` |
 | Drishti Lake | 0.9.6 | `v0.9.6` |
 | Drishti Tools | 1.2.0 | `v1.2.0` |
 | GenUI sample | 1.3.0 | `v1.3.0` |

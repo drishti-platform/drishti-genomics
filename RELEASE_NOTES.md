@@ -7,11 +7,11 @@
 
 Release date: 2026-12-12.
 
-Drishti Genomics 0.1.3 runs on Drishti framework i10b (`v2.9.11.i_10b`) with Drishti Platform Engines 0.3.0 (`engine-genomics-workbench`) and Elements 4.0.0 (`>=4.0 <5`). Every sample and variant shipped is synthetic.
+Drishti Genomics 0.1.3 runs on Drishti framework i10b (`v2.9.11.i_10b`) with Drishti Platform Engines 0.3.0 (`engine-genomics-workbench`) and Elements 4.0.1 (`>=4.0 <5`). Every sample and variant shipped is synthetic.
 
 ## What changes for users
 
-- The pages are drawn with the fine libraries of Elements 4.0.0; every page, command and figure is as in 0.1.2.
+- The pages are drawn with the fine libraries of Elements 4.0.1; every page, command and figure is as in 0.1.2.
 - The six Bring-your-data guides of the commandless `genomics` pack link their contract files, which are named `<kind>.contract.yaml` as the other packs' are.
 
 ## What changes for operators
@@ -32,7 +32,7 @@ The versions that go together:
 | Drishti AI | 0.9.0 | `v0.9.0` |
 | Drishti Platform Engines | 0.3.0 | `v0.3.0` |
 | Rachana | 1.8.0 | `v1.8.0` |
-| Drishti Elements | 4.0.0 | `v4.0.0` |
+| Drishti Elements | 4.0.1 | `v4.0.1` |
 | Drishti Lake | 0.9.6 | `v0.9.6` |
 | Drishti Tools | 1.2.0 | `v1.2.0` |
 | GenUI sample | 1.3.0 | `v1.3.0` |
