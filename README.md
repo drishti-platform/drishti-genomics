@@ -56,11 +56,13 @@ Every sample and variant shipped is synthetic.
 
 ## Compatibility
 
-| Needs | Pin |
+| Needs | Where the pin is |
 |---|---|
-| Drishti framework | `v2.9.11.i_10b` (the revision is the `-Drevision=` line of `.mvn/maven.config`) |
-| Drishti Platform Engines | 0.3.0 (`drishti.engines.version` in `pom.xml`; the genomics workbench engine) |
-| Drishti Elements | `>=4.0 <5` (`elements:` in `module.yaml`) |
+| Drishti framework | the `-Drevision=` line of `.mvn/maven.config` |
+| Drishti Platform Engines | `drishti.engines.version` in `pom.xml` (the genomics workbench engine) |
+| Drishti Elements | `elements:` in `module.yaml` |
+
+The versions that go together are in the index repository's [COMPATIBILITY.md](https://github.com/drishti-platform/drishti-platform/blob/main/COMPATIBILITY.md).
 
 The version of this application is the `version:` of `module.yaml`. The index repository (`drishti-platform`, `platform.yaml` `applications:`) names
 which framework tag and which tag of this repository make a release: `python make_bundle.py --application drishti.genomics`. History:
