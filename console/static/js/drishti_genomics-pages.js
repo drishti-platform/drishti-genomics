@@ -31,7 +31,7 @@
     }));
   }
   function host(name) { return root.querySelector('[data-grid="' + name + '"]'); }
-  function said(name, e) { const h = host(name); if (h) { E.core.toast({ text: e.message, timeout: 8000 }); h.dataset.state = 'failed'; } }
+  function said(name, e) { const h = host(name); if (h) { E.kernel.toast({ text: e.message, timeout: 8000 }); h.dataset.state = 'failed'; } }
   function link(kind, field) {
     return { field: field, headerName: field.replace(/_/g, ' '), cellRenderer: (p) => {
       const a = document.createElement('a');
@@ -40,10 +40,11 @@
       return a;
     } };
   }
+  const gridLib = E.load('drishti-grid-view');                      // the grid is a library of its own in Elements 4: loaded here, not by the page's head
   function grid(name, rows, columns, key) {
     const h = host(name);
-    if (!h) { return; }
-    new E.grid.Grid(h, { rows: rows, columns: columns, getRowId: (r) => String(r[key]), label: h.getAttribute('aria-label'), layout: 'wells', density: 'compact' });
+    if (!h) { return Promise.resolve(); }
+    return gridLib.then((G) => { new G.Grid(h, { rows: rows, columns: columns, getRowId: (r) => String(r[key]), label: h.getAttribute('aria-label'), layout: 'wells', density: 'compact' }); });
   }
   const VARIANT_COLUMNS = [link('variants', 'VARIANT_ID'), link('genes', 'GENE'), { field: 'CHROM' }, { field: 'POS', type: 'number' }, { field: 'REF' },
     { field: 'ALT' }, { field: 'CONSEQUENCE' }, { field: 'IMPACT' }, { field: 'PROTEIN_POS', type: 'number' }, { field: 'CARRIERS', type: 'number' },
@@ -61,16 +62,17 @@
     get('cohorts/' + enc(id)).then((b) => grid('variants', b.variants, VARIANT_COLUMNS, 'VARIANT_ID')).catch((e) => said('variants', e));
   } else if (route === 'variant') {
     get('variants/' + enc(id)).then((v) => {
-      grid('variant', Object.keys(v).filter((k) => k !== 'SAMPLES').map((k) => ({ FIELD: k, VALUE: v[k] === null ? '' : String(v[k]) })),
-        [{ field: 'FIELD' }, { field: 'VALUE' }], 'FIELD');
-      grid('carriers', (v.SAMPLES || []).map((s) => ({ SAMPLE_ID: s })), [{ field: 'SAMPLE_ID' }], 'SAMPLE_ID');
+      return Promise.all([grid('variant', Object.keys(v).filter((k) => k !== 'SAMPLES').map((k) => ({ FIELD: k, VALUE: v[k] === null ? '' : String(v[k]) })),
+        [{ field: 'FIELD' }, { field: 'VALUE' }], 'FIELD'),
+      grid('carriers', (v.SAMPLES || []).map((s) => ({ SAMPLE_ID: s })), [{ field: 'SAMPLE_ID' }], 'SAMPLE_ID')]);
     }).catch((e) => said('variant', e));
   } else if (route === 'gene') {
     const chartHost = root.querySelector('[data-genomics-chart]');
     Promise.all([get('genes/' + enc(id)), E.visuals && E.visuals.genomics ? E.visuals.genomics.ready : Promise.all([E.load('drishti-chart-core'), E.load('drishti-chart-kinds')]).then((both) => Object.assign({}, both[0], both[1]))]).then(([g, C]) => {
-      grid('variants', g.variants, VARIANT_COLUMNS, 'VARIANT_ID');
+      const drawn = grid('variants', g.variants, VARIANT_COLUMNS, 'VARIANT_ID');
       new C.Chart(chartHost, { kind: 'genomics.lollipop', title: g.GENE + ' (' + g.PROTEIN_LENGTH + ' aa)', data: { rows: g.variants }, id: 'VARIANT_ID',
         length: g.PROTEIN_LENGTH, domains: g.DOMAINS || [] }, { height: 320 });
+      return drawn;
     }).catch((e) => said('variants', e));
   }
 }());
