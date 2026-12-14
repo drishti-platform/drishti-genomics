@@ -5,6 +5,10 @@
 
 # Changelog
 
+## Unreleased (i11)
+
+- **The integration tests set `drishti.items.governance.imports-dir`** (the item store key; it was `drishti.bi.governance.imports-dir`, A1 S4 sweep).
+
 ## 0.1.3 (2026-12-12; for Drishti framework i10b, `v2.9.11.i_10b`)
 
 - **Version 0.1.3 (i10b).** The module requires Elements `>=4.0 <5` (the fine libraries of Elements 4.0.1), builds on Drishti API 0.10.0 and pins Drishti Platform Engines 0.3.0 (`engine-genomics-workbench`); the revision is `2.9.11.i10b`.
