@@ -6,9 +6,9 @@ module: genomics
 title: Genomics
 domain: genomics
 distributions: [drishti.genomics, drishti.all]
-summary: The genomics sample module, built from the Module SDK alone; the kinds variant, sample, gene and cohort, the functions VARIANT, GENE and COHORT, and the variant lollipop visual.
+summary: Drishti Genomics, built from the Module SDK alone; the kinds variant, sample, gene and cohort, the functions VARIANT, GENE and COHORT, and the variant lollipop visual.
 ---
-# Genomics
+# Drishti Genomics
 
 A third party's module (publisher Helix Lab, a sample) made from the Module SDK's archetype and finished by hand. It uses the kernel API
 and the plugin API only, and it carries no finance: Drishti Genomics boots the kernel with this module alone.

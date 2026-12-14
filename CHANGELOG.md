@@ -7,6 +7,8 @@
 
 ## Unreleased (i11)
 
+- **The module's docs and manifest call it Drishti Genomics** (the owner's name for it), not "the genomics sample".
+
 - **The module design example names `rupaka:`** (the manifest block `bi:` is retired, A1 S5).
 
 - **The integration tests set `drishti.items.governance.imports-dir`** (the item store key; it was `drishti.bi.governance.imports-dir`, A1 S4 sweep).
