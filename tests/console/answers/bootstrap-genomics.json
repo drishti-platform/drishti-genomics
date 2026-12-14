@@ -774,6 +774,7 @@
       "owner" : "Ashutosh Sinha",
       "product" : "Drishti Genomics",
       "product_native" : "दृष्टि",
+      "product_short" : "Genomics",
       "tagline" : "What is in this cohort's data?"
     },
     "domains" : {
@@ -1135,7 +1136,8 @@
           "default_mode" : "light",
           "default_theme" : "green",
           "help_title" : "Drishti Genomics Help",
-          "product_native" : "दृष्टि"
+          "product_native" : "दृष्टि",
+          "product_short" : "Genomics"
         }
       },
       "pinned" : {

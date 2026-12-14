@@ -22,6 +22,7 @@ kernel: ">=2.9.11 <2.10"
 
 brand:
   product: Drishti Genomics
+  product_short: Genomics
   product_native: दृष्टि
   tagline: What is in this cohort's data?
   owner: Ashutosh Sinha
