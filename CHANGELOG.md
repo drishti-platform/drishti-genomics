@@ -7,6 +7,8 @@
 
 ## Unreleased (i11)
 
+- **The module design example names `rupaka:`** (the manifest block `bi:` is retired, A1 S5).
+
 - **The integration tests set `drishti.items.governance.imports-dir`** (the item store key; it was `drishti.bi.governance.imports-dir`, A1 S4 sweep).
 
 ## 0.1.3 (2026-12-12; for Drishti framework i10b, `v2.9.11.i_10b`)

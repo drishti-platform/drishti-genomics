@@ -74,7 +74,7 @@ console:
 
 functions: functions.yaml                 # SAMPLE, COHORT, VARIANT, VARX, AF, HWE, LD, QC
 lenses: lenses/lenses.yaml                # cohorts
-bi: { reports: bi/reports }
+rupaka: { reports: rupaka/reports }
 
 docs:
   readme: docs/README.md
