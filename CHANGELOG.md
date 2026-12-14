@@ -7,6 +7,8 @@
 
 ## Unreleased (i11)
 
+- **The engines pin follows the i11 framework's (`drishti.engines.version` 0.4.0-SNAPSHOT).** Platform Engines is 0.4.0-SNAPSHOT on i11, so `app.py install` could not find `engine-genomics-workbench-0.3.0.jar`. Held on `wip/i11-engines-pin`: it moves to `main` with the i11 framework pin at release prep (the released pin stays 0.3.0 until then).
+
 - **The module's docs and manifest call it Drishti Genomics** (the owner's name for it), not "the genomics sample".
 
 - **The module design example names `rupaka:`** (the manifest block `bi:` is retired, A1 S5).
