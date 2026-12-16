@@ -42,6 +42,7 @@ java: {jars: [genomics.jar], lib: [], entry: org.helixlab.genomics.GenomicsModul
 console: {plugin: console/plugin.yaml, menus: [genomics]}
 data: {needs: data/needs.yaml}
 functions: [{word: VARIANT}, {word: GENE}, {word: COHORT}, {word: GWAS}, {word: PROTEIN}, {word: DESIGNS}]
+libraries: [genomics@1]
 docs:
   readme: docs/README.md
   help: docs/help.yaml
