@@ -16,25 +16,25 @@
 -->
 <!-- The genomics module (the SDK's sample, KERNEL_AND_MODULES.md section 4) in the one module layout: its .dmod content at this folder's top
      (module.yaml, packs/, console/, data/, docs/, elements/) and its code as the Maven project java/genomics, which this pom only
-     aggregates. java/genomics builds the jar; packaging/dist packs this folder with it into genomics-0.1.3.dmod and runs C1-C14. -->
+     aggregates. java/genomics builds the jar; packaging/dist packs this folder with it into genomics-0.1.4.dmod and runs C1-C14. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <!-- the SDK's parent (drishti-module-parent), resolved from the framework's SDK repository (<drishti.home>/sdk): the one version, ${revision}, is the framework's, in .mvn/maven.config -->
   <parent>
     <groupId>com.ash.drishtiplatform.framework</groupId>
     <artifactId>drishti-module-parent</artifactId>
-    <version>0.10.0</version>   <!-- the module parent's own version (the Drishti API's): a parent taken from a repository needs the literal version; the framework revision it runs on is its property drishti.framework.version, written by the SDK build -->
+    <version>0.11.0</version>   <!-- the module parent's own version (the Drishti API's): a parent taken from a repository needs the literal version; the framework revision it runs on is its property drishti.framework.version, written by the SDK build -->
     <relativePath/>   <!-- from the framework's SDK repository: mvn -s <drishti.home>/sdk/settings.xml -->
   </parent>
   <groupId>org.helixlab</groupId>
   <artifactId>genomics-module</artifactId>
-  <version>0.1.3</version>
+  <version>0.1.4</version>
   <packaging>pom</packaging>
   <name>genomics-module</name>
   <properties>
     <!-- the platform engine this application needs, pinned to an exact drishti-platform-engines version: engine-genomics-workbench-${drishti.engines.version}.jar
          (built by drishti-platform-engines, placed in <drishti.home>/lib/engines by this application's install; the framework no longer packs it) -->
-    <drishti.engines.version>0.4.0-SNAPSHOT</drishti.engines.version>
+    <drishti.engines.version>0.4.0</drishti.engines.version>
   </properties>
   <modules>
     <module>java/genomics</module>

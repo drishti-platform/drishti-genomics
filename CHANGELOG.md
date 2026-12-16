@@ -5,7 +5,7 @@
 
 # Changelog
 
-## Unreleased (i11)
+## 0.1.4 (2026-12-15; for Drishti framework i11, `v2.9.11.i_11`)
 
 - **The engines pin follows the i11 framework's (`drishti.engines.version` 0.4.0-SNAPSHOT).** Platform Engines is 0.4.0-SNAPSHOT on i11, so `app.py install` could not find `engine-genomics-workbench-0.3.0.jar`. Held on `wip/i11-engines-pin`: it moves to `main` with the i11 framework pin at release prep (the released pin stays 0.3.0 until then).
 

@@ -22,8 +22,8 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as CORE from '../../web/static/vendor/drishti-elements/4.0.1/elements/drishti-chart-core/src/drishti_index.js';
-import * as KINDS from '../../web/static/vendor/drishti-elements/4.0.1/elements/drishti-chart-kinds/src/drishti_index.js';
+import * as CORE from '../../web/static/vendor/drishti-elements/4.1.0/elements/drishti-chart-core/src/drishti_index.js';
+import * as KINDS from '../../web/static/vendor/drishti-elements/4.1.0/elements/drishti-chart-kinds/src/drishti_index.js';
 
 const C = Object.assign({}, CORE, KINDS);
 const require = createRequire(import.meta.url);
