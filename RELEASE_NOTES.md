@@ -3,6 +3,45 @@
   Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. PROPRIETARY AND CONFIDENTIAL.
 -->
 
+# Drishti Genomics 0.1.4: release notes
+
+Release date: 2026-12-15.
+
+Drishti Genomics 0.1.4 runs on Drishti framework i11 (`v2.9.11.i_11`) with Drishti Platform Engines 0.4.0 (`engine-genomics-workbench`) and Elements 4.1.0. Every sample and variant shipped is synthetic.
+
+## What changes for users
+
+- The module's documents and manifest call it Drishti Genomics. Every page, command and figure is as in 0.1.3.
+
+## What changes for operators
+
+- The revision is `2.9.11.i11` and the engines pin follows the framework's (Platform Engines 0.4.0): a 0.1.3 package does not load on i11, rebuild and install it. Upgrade: [README.md](README.md), [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
+- The module's manifest block `bi:` is retired; the design example names `rupaka:`.
+
+## Known issues
+
+- **Tests moved from the framework are not all run here yet** (the Java tests of `tests/framework/*.java` that are not `tests/it`; see the repository's MIGRATION file).
+- **Unsigned package:** the module's hash list is verified; signatures are checked from a later framework release.
+
+The versions that go together:
+
+| Product | Version | Tag |
+|---|---|---|
+| Drishti (framework) | i11 | `v2.9.11.i_11` |
+| Drishti API | 0.11.0 | `v0.11.0` |
+| Drishti AI | 0.9.1 | `v0.9.1` |
+| Drishti Platform Engines | 0.4.0 | `v0.4.0` |
+| Drishti Math | 0.2.0 | `v0.2.0` |
+| Rachana | 1.9.0 | `v1.9.0` |
+| Drishti Elements | 4.1.0 | `v4.1.0` |
+| Drishti Lake | 0.10.0 | `v0.10.0` |
+| Drishti Tools | 1.2.0 | `v1.2.0` |
+| GenUI sample | 1.4.0 | `v1.4.0` |
+| Drishti Rūpaka | 0.11.0 | `v0.11.0` |
+| Drishti Banking | 1.3.0 | `v1.3.0` |
+| Drishti Risk | 0.3.0 | `v0.3.0` |
+| Drishti Genomics | 0.1.4 | `v0.1.4` |
+
 # Drishti Genomics 0.1.3: release notes
 
 Release date: 2026-12-12.
