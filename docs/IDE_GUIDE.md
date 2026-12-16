@@ -26,12 +26,12 @@ launchers run: [QA_GUIDE.md](QA_GUIDE.md).
 
 | IDE | Open this folder | It shows | What it is for |
 |---|---|---|---|
-| IntelliJ IDEA (Community or Ultimate) | this repository (its `pom.xml`) | folder **IntelliJ-genomics-build** | the Java module: edit, build, run the module's tests |
-| PyCharm | this repository | folders **PyCharm-genomics-test** and **PyCharm-genomics-run** | the Python tests, the sample generator, the loader, the framework's module verifier |
+| IntelliJ IDEA (Community or Ultimate) | this repository (its `pom.xml`) | folder **PyCharm-genomics-build** (with the Python plugin) | the Java module: edit, build, run the module's tests |
+| PyCharm | this repository | folders **PyCharm-genomics-build**, **PyCharm-genomics-test** and **PyCharm-genomics-run** | the Python tests, the sample generator, the loader, the framework's module verifier |
 | VS Code | `drishti-genomics.code-workspace` | Terminal, Run Task and the Run and Debug list | all of it in one window |
 
-Open each folder in **one** IDE at a time; two IDEs on one folder fight over their settings. IntelliJ lists the PyCharm launchers under *Unknown*
-unless it has the Python plugin: run those in PyCharm.
+Open each folder in **one** IDE at a time; two IDEs on one folder fight over their settings. Every launcher in `run-configs/` is a Python configuration that calls `tools/fw.py`; IntelliJ lists them under *Unknown*
+unless it has the Python plugin: without it, run them in PyCharm or run the Maven command of section 3 in a terminal.
 
 ## 2. One-time setup
 
@@ -60,7 +60,7 @@ unless it has the Python plugin: run those in PyCharm.
    `playwright`). Nothing is installed for you.
 6. **VS Code:** File, Open Workspace from File, `drishti-genomics.code-workspace`; accept the recommended extensions (Extension Pack for Java, Python,
    Pylance, YAML). Set the JDK path in the workspace's `java.configuration.runtimes` to yours, select the interpreter (*Python: Select Interpreter*),
-   and start VS Code from the terminal that has `DRISHTI_HOME`.
+   and start VS Code from the terminal that has `DRISHTI_FRAMEWORK`.
 
 No IDE file is generated for you: a `.idea` folder you make yourself stays out of git.
 
@@ -70,8 +70,8 @@ The same thirteen actions exist in each IDE; each row names the IDE that carries
 
 | Launcher | Does | IntelliJ | PyCharm | VS Code task |
 |---|---|---|---|---|
-| `Genomics: build module` | `mvn -s <home>/sdk/settings.xml -Ddrishti.home=<home> clean verify`: Java tests, the `.dmod`, conformance C1 to C14 | yes | | yes |
-| `Genomics: build module (skip tests)` | the same with `-DskipTests` | yes | | yes |
+| `Genomics: build module` | `mvn -s <home>/sdk/settings.xml -Ddrishti.home=<home> clean verify`: Java tests, the `.dmod`, conformance C1 to C18 (through `tools/fw.py mvn`) | yes | yes | yes |
+| `Genomics: build module (skip tests)` | the same with `-DskipTests` | yes | yes | yes |
 | `Genomics: check docs` | `tools/check_docs.py` | | yes | yes |
 | `Genomics: test docs guards` | `pytest tools/test_docs_guards.py` | | yes | yes |
 | `Genomics: test start` | `pytest tests/test_start.py` (needs `DRISHTI_HOME`, the built `.dmod`) | | yes | yes |
@@ -94,7 +94,7 @@ what it does and when to use it.
    **Settings, Build Tools, Maven, User settings file** = `<home>/sdk/settings.xml` (tick *Override*), and under **Maven, Runner, Properties** add
    `drishti.home` = `<home>`. (The two build launchers pass the same two things themselves; setting them in the IDE lets the import and the tool
    window resolve the parent too.)
-2. In the run drop-down, folder **IntelliJ-genomics-build**: press **Genomics: build module** (Shift+F10). **You should see** `BUILD SUCCESS` and
+2. In the run drop-down, folder **PyCharm-genomics-build**: press **Genomics: build module** (Shift+F10). **You should see** `BUILD SUCCESS` and
    `java/genomics/target/dmod/genomics-<version>.dmod`.
 3. **Run one Java test:** open `GenomicsHomeTest`, `ShowcaseTest` or `GenomicsDataTest` (`java/genomics/src/test/java/org/helixlab/genomics/`), press the
    gutter's green arrow, **Run**; **Debug** stops at your breakpoints. The module code sees the kernel API only: a class from the kernel's internals is
@@ -123,7 +123,7 @@ IntelliJ Community has no JavaScript support: the visual's script (`elements/`) 
    documentation check, the sample generator, the loader dry run), which run under the debugger with breakpoints. The Java tests appear in the **Testing**
    view once the Java extension has imported `java/genomics/pom.xml` (it needs the settings file and `drishti.home` of section 4, step 1; run
    *Genomics: build module* first, which does not).
-3. The tasks read `${env:DRISHTI_HOME}`, so start VS Code from a terminal where it is set. On Windows the same tasks run in PowerShell with `py -3.13`.
+3. The tasks read `${env:DRISHTI_FRAMEWORK}` and `${env:DRISHTI_LOCAL_MAVEN_REPO}`, so start VS Code from a terminal where they are set. On Windows the same tasks run in PowerShell with `py -3.13`.
 4. **Several products in one window:** *File, Add Folder to Workspace* for each checkout (the framework, Rachana, Elements, Lake), then *Save Workspace
    As* into a folder of your own; each product's own workspace file keeps its tasks.
 

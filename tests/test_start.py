@@ -3,7 +3,7 @@
 (<drishti.home>/sdk/harness/sdk_harness.py, shipped by the framework's `build sdk`).
 
 The module is built first (`mvn -s <drishti.home>/sdk/settings.xml -Ddrishti.home=<drishti.home> verify`, which packs java/genomics/target/dmod/genomics-0.1.3.dmod
-and runs the fourteen conformance checks). Run:  DRISHTI_HOME=<install> python3 -m pytest -q tests/test_start.py
+and runs the conformance checks). Run:  DRISHTI_HOME=<install> python3 -m pytest -q tests/test_start.py
 
 One JVM, heavy: one at a time."""
 from __future__ import annotations

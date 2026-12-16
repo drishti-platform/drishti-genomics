@@ -6,7 +6,7 @@
 
   PROPRIETARY AND CONFIDENTIAL. See the LICENSE file in the root of this repository for the full terms.
 
-  Genomics: build module (skip tests): pack the .dmod and run C1-C14 without the module's Java tests.
+  Genomics: build module (skip tests): pack the .dmod and run C1-C18 without the module's Java tests.
   Use it when: you only need the package.
   The framework install is the environment variable DRISHTI_FRAMEWORK (set it where the IDE starts; docs/IDE_GUIDE.md section 2): no machine path is written here.
 -->

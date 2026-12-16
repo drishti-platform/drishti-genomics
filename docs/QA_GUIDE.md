@@ -40,7 +40,7 @@ Run **one heavy job at a time**: the SDK build test, the browser tests and a fra
 | Suite | Where | What it proves | Needs |
 |---|---|---|---|
 | Module unit tests | `java/genomics/src/test` (`GenomicsHomeTest`, `ShowcaseTest`, `GenomicsDataTest`) | the Home, the showcase and the data readers | JDK 21, Maven, `DRISHTI_HOME` |
-| Conformance C1 to C14 | run by the build, or `drishti.py module verify --conformance` | the package rules, the API ranges, licence headers, only the kernel API used | the framework's exec jar |
+| Conformance C1 to C18 | run by the build, or `drishti.py module verify --conformance` | the package rules, the API ranges, licence headers, only the kernel API used | the framework's exec jar |
 | Documentation guards | `tools/check_docs.py`, `tools/test_docs_guards.py` | every relative link and `#anchor` resolves; every file has the copyright header; no unfinished marker, no path into a framework checkout, no orphan document | Python only |
 | Start tests | `tests/test_start.py` | the kernel plus this module, and nothing else, starts on a free port; without the module the distribution is refused by name (exit 2); the catalogue, Homes, commands, lake tables and GenUI fragments name no banking word | `DRISHTI_HOME`, the built `.dmod` |
 | SDK build test | `tools/test_sdk_builds_genomics.py` | the repository builds against the SDK folder alone (no kernel source): tests run, the `.dmod` is packed, the conformance checks pass. **Heavy: one Maven build** | `DRISHTI_HOME`, `mvn`, `DRISHTI_LOCAL_MAVEN_REPO` |
@@ -53,7 +53,7 @@ Run **one heavy job at a time**: the SDK build test, the browser tests and a fra
 | Browser tests | `tests/console/test_genomics_walk_browser.py`, `tests/framework/test_*_browser.py` | a browser walks the pages with no finance anywhere, the samples admin page, the modules beside the jar | `DRISHTI_FRAMEWORK`, the built `.dmod`, Playwright with Chromium |
 
 The other Java tests of `tests/framework/*.java` and the files under `tests/framework/cut-from-framework/` are kept as text for the work listed in
-[MIGRATION.md](https://github.com/drishti-platform/drishti-genomics/blob/v0.1.0/MIGRATION.md); they are not run by any suite above.
+[MIGRATION.md](../MIGRATION.md); they are not run by any suite above.
 
 ## 3. Run them
 
@@ -64,7 +64,7 @@ From the root of this repository.
 python3 tools/check_docs.py                         # prints the problems; exit 1 when there are any
 python3 -m pytest -q tools/test_docs_guards.py tools/test_fw.py tools/test_no_machine_paths.py
 
-# build the module and run its Java tests, pack the .dmod, run C1-C14 (Linux and macOS)
+# build the module and run its Java tests, pack the .dmod, run C1-C18 (Linux and macOS)
 mvn -s "$DRISHTI_HOME/sdk/settings.xml" -Ddrishti.home="$DRISHTI_HOME" clean verify
 
 # the start tests (need the .dmod from the build)
@@ -105,7 +105,7 @@ python3 "$DRISHTI_HOME/tools/drishti.py" module verify --conformance java/genomi
 ## 4. What green looks like
 
 - **Maven:** `Tests run: …, Failures: 0, Errors: 0` for the three test classes, then `BUILD SUCCESS`, and the `.dmod` with its `.sha256`.
-- **Conformance:** every check C1 to C14 passes; the command exits 0.
+- **Conformance:** every check C1 to C18 passes; the command exits 0.
 - **pytest:** a last line of the form `N passed, M skipped`, **no `failed`, no `error`**. Read the skips: each prints its reason (`needs DRISHTI_HOME`,
   `needs the built module`, `not collected without a framework checkout`). A skip because you did not set a variable is fine to leave while you work
   on another suite; for a release **every suite runs with its variables set and none is skipped**.

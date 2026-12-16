@@ -6,7 +6,7 @@
 
   PROPRIETARY AND CONFIDENTIAL. See the LICENSE file in the root of this repository for the full terms.
 
-  Genomics: build module: the module's Java tests, the .dmod in java/genomics/target/dmod and the conformance checks C1-C14.
+  Genomics: build module: the module's Java tests, the .dmod in java/genomics/target/dmod and the conformance checks C1-C18.
   Use it when: after a clone or a pull (the one to click).
   The framework install is the environment variable DRISHTI_FRAMEWORK (set it where the IDE starts; docs/IDE_GUIDE.md section 2): no machine path is written here.
 -->

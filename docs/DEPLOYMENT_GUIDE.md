@@ -31,7 +31,7 @@ what the application adds. **Genomics and Banking never mix in one install.**
 | Part | Where it comes from | Where it goes |
 |---|---|---|
 | The module package `genomics-<version>.dmod` (and its `.sha256`) | built here: `java/genomics/target/dmod/` | `<app-home>/modules/` |
-| The engine `engine-genomics-workbench-<version>.jar` | the version `drishti.engines.version` of `pom.xml` names (0.1.0), built by the Drishti Engines repository | `<app-home>/engines/` |
+| The engine `engine-genomics-workbench-<version>.jar` | the version `drishti.engines.version` of `pom.xml` names, built by the Drishti Engines repository | `<app-home>/engines/` |
 | The distribution file `drishti.genomics.yaml` | `distribution/` of this repository | `<app-home>/distribution/`; `genomics.ini` names it |
 | Your data: VCF files and gene, sample and cohort tables | you | the lake `genomicslake`, through the loader ([7](#7-load-your-data)) |
 
@@ -81,7 +81,7 @@ exits 0, or says what to fix.
 ## 3. Build the module
 
 From the root of this repository. The module's tests run in this build, and the framework's packer and verifier then pack the `.dmod` and run the
-fourteen conformance checks (C1 to C14) on it; a failed check fails the build.
+conformance checks (C1 to C18) on it; a failed check fails the build.
 
 ```bash
 # Linux and macOS
@@ -244,7 +244,7 @@ To remove Genomics altogether: stop, delete `<app-home>` and `<settings folder>/
 |---|---|
 | the start stops and names module `genomics` | the distribution requires it and no `.dmod` is in `modules/`: install it ([4](#4-install-it-into-the-framework)) |
 | the package is refused: *stamped for another build* | it was packed against another server jar: build again with `-Ddrishti.home` of **this** install |
-| `module verify --conformance` fails a check | the output names the check (C1 to C14) and the file; fix it, build again |
+| `module verify --conformance` fails a check | the output names the check (C1 to C18) and the file; fix it, build again |
 | Maven cannot resolve `drishti-module-parent` | the `-s <home>/sdk/settings.xml` is missing, or `sdk/` was not built (`drishti.py build sdk`), or the version in `pom.xml` differs from the install's |
 | Java older than 21 | every Drishti tool refuses it by name: set `DRISHTI_JAVA_HOME` or `JAVA_HOME` to a JDK 21 |
 | the Home is empty | the lake has no tables yet: load the sample files ([7](#7-load-your-data)) |
