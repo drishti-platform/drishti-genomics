@@ -5,6 +5,10 @@
 
 # Changelog
 
+## Unreleased
+
+- **SIMM removed (owner decision 2026-12-17).** The recorded bootstrap answer (`tests/console/answers/bootstrap-genomics.json`) no longer lists the SIMM engine, words, menu entries and features, and the finance-page list of the browser walk no longer names `/simm`. Re-record the answer with `ConsoleAnswersRecordTest` once the framework without SIMM is released.
+
 ## 0.1.4 (2026-12-15; for Drishti framework i11, `v2.9.11.i_11`)
 
 - **The engines pin follows the i11 framework's (`drishti.engines.version` 0.4.0-SNAPSHOT).** Platform Engines is 0.4.0-SNAPSHOT on i11, so `app.py install` could not find `engine-genomics-workbench-0.3.0.jar`. Held on `wip/i11-engines-pin`: it moves to `main` with the i11 framework pin at release prep (the released pin stays 0.3.0 until then).
