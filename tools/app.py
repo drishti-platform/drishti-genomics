@@ -81,9 +81,10 @@ def install(a) -> int:
     folder = app_home(a.app_home, fw)
     sys.path.insert(0, str(fw / "tools"))
     try:
-        import settings_layers as layers
-    except ImportError:
-        die(f"the framework {fw} has no tools/settings_layers.py (the layered settings, module model MM04): use a framework revision that has it")
+        import sdkwheel  # noqa: F401  (the framework's pinned Drishti API wheel on the path; DRISHTI_API_HOME for development)
+        from drishti_sdk import settings as layers
+    except ImportError as e:
+        die(f"the framework {fw} gives no drishti_sdk ({e}): use a framework revision with tools/sdkwheel.py and its pinned wheel")
     envs = Path(a.envs).expanduser() if a.envs else layers.envs_dir()
     if not sorted(DMODS.glob("genomics-*.dmod")):
         die(f"no genomics package in {DMODS}: build it first (mvn -s <framework>/sdk/settings.xml -Ddrishti.home=<framework> clean verify)")
