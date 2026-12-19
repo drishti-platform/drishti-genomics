@@ -17,6 +17,7 @@ The framework is a stand-in folder made read-only; the Java packer is replaced b
 import os
 import shutil
 import stat
+import re
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -29,9 +30,18 @@ import app  # noqa: E402
 import fw  # noqa: E402
 
 REAL = fw.framework() if os.environ.get("DRISHTI_FRAMEWORK") else None
-NEEDS = ("tools/settingsfile.py", "tools/settings_layers.py", "tools/drishti.py", "drishti-console/core/settings_ini.py")
+EXTRA = "tools/drishti.py"
+
+def _needs(real) -> tuple[str, ...]:
+    """The framework files the install reads: the pinned Drishti API wheel (tools/sdkwheel.py, its pin and the wheel the pin names), and tools/drishti.py."""
+    pin = real / "lib" / "api-wheel.pin" if real else None
+    version = re.search(r"^version=(\S+)", pin.read_text(encoding="utf-8"), re.M) if pin and pin.is_file() else None
+    wheel = f"lib/wheels/drishti_client-{version.group(1)}-py3-none-any.whl" if version else "lib/wheels/drishti_client-(no pin)"
+    return ("tools/sdkwheel.py", "tools/wheelpin.py", "lib/api-wheel.pin", wheel, EXTRA)
+
+NEEDS = _needs(REAL)
 pytestmark = pytest.mark.skipif(REAL is None or not all((REAL / n).is_file() for n in NEEDS),
-                                reason="needs DRISHTI_FRAMEWORK: a framework revision with tools/settings_layers.py (MM04)")
+                                reason="needs DRISHTI_FRAMEWORK: a framework revision with tools/sdkwheel.py and its pinned wheel in lib/wheels")
 
 
 def snapshot(folder: Path):
@@ -90,13 +100,12 @@ def test_install_writes_only_the_application_folder_and_its_ini(s):
     assert {f.name: f.read_bytes() for f in s.envs.iterdir() if f.name != "genomics.ini"} == before_envs
     assert (home / "modules" / "genomics-0.1.4.dmod").is_file() and (home / "distribution" / "drishti.genomics.yaml").is_file()
     assert (home / "engines" / f"engine-genomics-workbench-{app.engine_version()}.jar").is_file()
-    import settings_layers
-    import settingsfile
-    keys = settingsfile.read(s.envs / "genomics.ini")
+    from drishti_sdk import settings as sdk_settings                 # the install put the framework's pinned SDK on the path
+    keys = sdk_settings.read(s.envs / "genomics.ini")
     assert keys["drishti.distributions-dir"] == str(home / "distribution")
     assert keys["drishti.modules.home"] == f"{s.fw / 'modules'},{home / 'modules'}"
     assert keys["drishti.engine-lib.path"] == f"{s.fw / 'lib' / 'engines'},{home / 'engines'}"
-    assert [f.name for f in settings_layers.layered("genomics", envs=s.envs)] == ["base.ini", "genomics.ini", "secrets.ini"]
+    assert [f.name for f in sdk_settings.layered("genomics", envs=s.envs)] == ["base.ini", "genomics.ini", "secrets.ini"]
 
 
 def test_install_refuses_the_wrong_folders_in_words(s):
