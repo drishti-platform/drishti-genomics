@@ -14,8 +14,8 @@ One PowerShell window.
 ## 1. The window
 
 ```powershell
-$env:JAVA_HOME = "C:\jdk-21"
-$env:DRISHTI_JAVA_HOME = "C:\jdk-21"
+$env:JAVA_HOME = "C:\jdk-25"
+$env:DRISHTI_JAVA_HOME = "C:\jdk-25"
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 $m = (Get-ChildItem "$env:USERPROFILE\.m2\wrapper\dists" -Recurse -Filter mvn.cmd | Select-Object -First 1).DirectoryName
 $env:Path = "$m;$env:Path"
@@ -26,7 +26,7 @@ $env:DRISHTI_APP_HOME = "C:\drishti-apps\genomics"
 $env:DRISHTI_ENVS = "$env:USERPROFILE\drishti-envs-genomics"
 ```
 
-*You should see* `Apache Maven 3.9…` on Java 21. (`$m` is the Maven the framework's build fetched through its wrapper; without it, unpack Maven's ZIP anywhere and put its `bin` on the path the same way.) `DRISHTI_HOME` is needed by the build's conformance step in **this window only**; never set it permanently.
+*You should see* `Apache Maven 3.9…` on Java 25. (`$m` is the Maven the framework's build fetched through its wrapper; without it, unpack Maven's ZIP anywhere and put its `bin` on the path the same way.) `DRISHTI_HOME` is needed by the build's conformance step in **this window only**; never set it permanently.
 
 ## 2. The source
 

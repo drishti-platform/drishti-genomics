@@ -19,7 +19,7 @@ Your own file of Ensembl-shaped genes goes in through the data inbox instead: [B
 
 Ensembl gene annotations (chromosome, start, end, strand, biotype, canonical transcript, protein length) of the same gene panel as ClinVar. One command pulls the source, writes the day's files under `<data>/datafeeds/ensembl/<date>/` and loads them into the lake **`genomicslake`**, replacing only the business date it pulled. Feed `ensembl`, table(s) `gene`. Licence: Ensembl data is open (EMBL-EBI terms of use).
 
-Run every command from the Drishti folder (the one that holds `tools`): `/opt/drishti` on Linux and `C:\drishti` on Windows in the examples. Nothing is installed for you and there is no virtual environment: use the Python you run Drishti with. The load needs Java 21 and the server jar in `lib` (`drishti.py build jar`); the server does not have to be running.
+Run every command from the Drishti folder (the one that holds `tools`): `/opt/drishti` on Linux and `C:\drishti` on Windows in the examples. Nothing is installed for you and there is no virtual environment: use the Python you run Drishti with. The load needs Java 25 and the server jar in `lib` (`drishti.py build jar`); the server does not have to be running.
 
 ## Every day
 

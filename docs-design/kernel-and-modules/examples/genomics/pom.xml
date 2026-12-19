@@ -24,7 +24,7 @@
 
   <parent>
     <groupId>com.ash.drishtiplatform.framework.sdk</groupId>
-    <artifactId>drishti-module-parent</artifactId>      <!-- Java 21, the shared-library versions of the kernel API, the plugin's defaults -->
+    <artifactId>drishti-module-parent</artifactId>      <!-- Java 25, the shared-library versions of the kernel API, the plugin's defaults -->
     <version>1.0.0</version>
   </parent>
 

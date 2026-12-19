@@ -35,7 +35,7 @@ unless it has the Python plugin: without it, run them in PyCharm or run the Mave
 
 ## 2. One-time setup
 
-1. **A JDK 21** (Linux `/usr/lib/jvm/java-21-openjdk-amd64`, Windows `C:\jdk-21`, macOS `/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home`) and
+1. **A JDK 25** (Linux `/usr/lib/jvm/java-25-openjdk-amd64`, Windows `C:\jdk-25`, macOS `/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home`) and
    **Maven 3.9+** (IntelliJ's bundled Maven is the same Maven).
 2. **A framework install** with `lib/` and `sdk/` ([DEPLOYMENT_GUIDE.md section 2.1](DEPLOYMENT_GUIDE.md#21-the-framework-install)). Its folder is the
    environment variable **`DRISHTI_FRAMEWORK`**, and Maven's download folder is **`DRISHTI_LOCAL_MAVEN_REPO`** (a folder of your own, never Maven's default repository).
@@ -53,7 +53,7 @@ unless it has the Python plugin: without it, run them in PyCharm or run the Mave
    ```
 
    (or set them in *Run, Edit Configurations, Environment variables* of one launcher; never permanently on the machine).
-4. **IntelliJ:** *File, Project Structure, Project, SDK* = the JDK 21; *Settings, Build Tools, Maven, Runner, JRE* = *Use Project JDK* (Maven in the IDE
+4. **IntelliJ:** *File, Project Structure, Project, SDK* = the JDK 25; *Settings, Build Tools, Maven, Runner, JRE* = *Use Project JDK* (Maven in the IDE
    ignores your shell's `JAVA_HOME`).
 5. **PyCharm:** when it offers *Create a new virtual environment*, press **Cancel**: Drishti never creates one. *Settings, Project, Python
    Interpreter, Add Interpreter, Existing*, and choose **the Python you already prepared** (3.11 or newer, with `pytest`; for the browser tests also
