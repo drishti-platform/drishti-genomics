@@ -38,7 +38,7 @@ def command(argv: list[str], env: dict[str, str] | None = None) -> list[str]:
         return [sys.executable, str(fw / "tools" / "drishti.py"), *argv[1:]]
     mvn = shutil.which("mvn") or shutil.which("mvn.cmd")
     if mvn is None:
-        raise SystemExit("mvn is not on the PATH: install Maven 3.9+ and a JDK 21 (docs/IDE_GUIDE.md section 2)")
+        raise SystemExit("mvn is not on the PATH: install Maven 3.9+ and a JDK 25 (docs/IDE_GUIDE.md section 2)")
     cmd = [mvn, "-s", str(fw / "sdk" / "settings.xml"), f"-Ddrishti.home={fw}"]
     repo = env.get("DRISHTI_LOCAL_MAVEN_REPO", "").strip()
     if repo:

@@ -46,7 +46,7 @@ shared GET-and-cache client without new machinery, and a "small" scope of either
 ## Prerequisites (once)
 
 1. **Python and the server jar**, as for every loader: `PY tools/drishti.py setup` checks the libraries and prints the `pip` command for
-   what is missing (you run it; nothing is installed for you, no virtual environment). The load needs Java 21 and
+   what is missing (you run it; nothing is installed for you, no virtual environment). The load needs Java 25 and
    `lib/drishti-server-<version>-exec.jar` (`PY tools/drishti.py build jar`). `PY tools/drishti.py doctor` checks all of it.
 2. **A contact in the User-Agent**, once, for the public feeds (NCBI and Ensembl ask who is calling): your team's name and a contact
    address of your own:
@@ -197,7 +197,7 @@ is reference data for research and engineering, and its classifications change.
 | feed exit 2, `not gene symbols` | a name in `genes` has a space or a symbol character | use plain HGNC symbols: `BRCA1`, `HLA-A` |
 | feed exit 2, `set the environment variable NCBI_API_KEY` | a key was asked for and not set | it is optional: remove the `keys:` entry or set the variable (never write it in a file) |
 | feed exit 3 | another run of the feed holds `<data>/datafeeds/<feed>/run.lock` | wait and run again; a lock whose process is gone is taken over |
-| feed exit 1, `load: ...` | the lake load failed | the line names the table and date; `PY tools/drishti.py doctor` checks Java 21 and the jar; `--load python` tries the other loader |
+| feed exit 1, `load: ...` | the lake load failed | the line names the table and date; `PY tools/drishti.py doctor` checks Java 25 and the jar; `--load python` tries the other loader |
 | `genomics_run.py` exit 3, `no files in ...` | the drop folder is empty | drop files in the folder it names (or name them on the command line) |
 | `refused X: a table's name starts with gene, sample or cohort` | the name says nothing about the kind | rename: `genes_2026-11-26.csv`, `samples.jsonl` |
 | `refused X: not a .vcf, .vcf.gz, .csv, .tsv or .jsonl file` | another file type | convert the table to CSV, or drop the VCF |

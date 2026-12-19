@@ -39,7 +39,7 @@ Run **one heavy job at a time**: the SDK build test, the browser tests and a fra
 
 | Suite | Where | What it proves | Needs |
 |---|---|---|---|
-| Module unit tests | `java/genomics/src/test` (`GenomicsHomeTest`, `ShowcaseTest`, `GenomicsDataTest`) | the Home, the showcase and the data readers | JDK 21, Maven, `DRISHTI_HOME` |
+| Module unit tests | `java/genomics/src/test` (`GenomicsHomeTest`, `ShowcaseTest`, `GenomicsDataTest`) | the Home, the showcase and the data readers | JDK 25, Maven, `DRISHTI_HOME` |
 | Conformance C1 to C18 | run by the build, or `drishti.py module verify --conformance` | the package rules, the API ranges, licence headers, only the kernel API used | the framework's exec jar |
 | Documentation guards | `tools/check_docs.py`, `tools/test_docs_guards.py` | every relative link and `#anchor` resolves; every file has the copyright header; no unfinished marker, no path into a framework checkout, no orphan document | Python only |
 | Start tests | `tests/test_start.py` | the kernel plus this module, and nothing else, starts on a free port; without the module the distribution is refused by name (exit 2); the catalogue, Homes, commands, lake tables and GenUI fragments name no banking word | `DRISHTI_HOME`, the built `.dmod` |
@@ -119,7 +119,7 @@ Install ([DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md), sections 3 to 7), then tick
 
 | # | Check | Expected | Windows | Linux | macOS |
 |---|---|---|---|---|---|
-| 1 | `java -version`; `mvn -version`; Python 3.11+; `drishti.py doctor` | Java 21; `doctor` exits 0 | ☐ | ☐ | ☐ |
+| 1 | `java -version`; `mvn -version`; Python 3.11+; `drishti.py doctor` | Java 25; `doctor` exits 0 | ☐ | ☐ | ☐ |
 | 2 | Windows only: nothing installed but Java, Maven and Python | no `.exe` copied; every command is `py -3.13 …` | ☐ | — | — |
 | 3 | build the module | `BUILD SUCCESS`, the `.dmod` and its `.sha256` | ☐ | ☐ | ☐ |
 | 4 | `module verify --conformance` | exit 0 | ☐ | ☐ | ☐ |

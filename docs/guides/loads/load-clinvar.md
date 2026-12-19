@@ -19,7 +19,7 @@ Your own file of ClinVar-shaped variants (a mirror or an in-house curation) goes
 
 NCBI ClinVar pathogenic and likely pathogenic variants of a gene panel (BRCA1, BRCA2 and TP53 as shipped). One command pulls the source, writes the day's files under `<data>/datafeeds/clinvar/<date>/` and loads them into the lake **`genomicslake`**, replacing only the business date it pulled. Feed `clinvar`, table(s) `variant`. Licence: Public domain (NCBI data policy).
 
-Run every command from the Drishti folder (the one that holds `tools`): `/opt/drishti` on Linux and `C:\drishti` on Windows in the examples. Nothing is installed for you and there is no virtual environment: use the Python you run Drishti with. The load needs Java 21 and the server jar in `lib` (`drishti.py build jar`); the server does not have to be running.
+Run every command from the Drishti folder (the one that holds `tools`): `/opt/drishti` on Linux and `C:\drishti` on Windows in the examples. Nothing is installed for you and there is no virtual environment: use the Python you run Drishti with. The load needs Java 25 and the server jar in `lib` (`drishti.py build jar`); the server does not have to be running.
 
 ## Every day
 
