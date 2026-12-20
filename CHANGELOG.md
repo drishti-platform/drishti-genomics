@@ -5,7 +5,7 @@
 
 # Changelog
 
-## 0.2.0 (2026-12-22; for Drishti framework i12, `v2.9.11.i_12`)
+## 0.2.0 (2026-12-20; for Drishti framework i12, `v2.9.11.i_12`)
 
 - **The tools find the framework by `DRISHTI_HOME` too (fixed).** The deployment guide sets that variable alone, and `tools/app.py install` stopped asking for
   `DRISHTI_FRAMEWORK`. Where both are set, `DRISHTI_FRAMEWORK` wins.
