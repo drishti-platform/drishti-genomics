@@ -30,7 +30,7 @@
   <name>genomics</name>
   <dependencies>
     <!-- JSON lines (gene.jsonl): the kernel supplies Jackson at run time, so it is never inside the .dmod -->
-    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>2.21.4</version><scope>provided</scope></dependency>
+    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>2.23.1</version><scope>provided</scope></dependency>
   </dependencies>
   <profiles>
     <!-- The SDK build: with -Ddrishti.home=<a Drishti install> the parent's exec executions run (validate the manifest, pack the .dmod, run the
