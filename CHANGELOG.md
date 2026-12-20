@@ -11,6 +11,7 @@
 - **`tools/app.py` reads the layered settings with the Drishti API's SDK** (`drishti_sdk.settings`, from the framework's pinned wheel
   through its `tools/sdkwheel.py`): the framework's `tools/settings_layers.py` is gone. The install and start tests check the new route
   (`tools/sdkwheel.py`, `tools/wheelpin.py`, `lib/api-wheel.pin` and the pinned wheel). Merges together with drishti's `i12/api-1-0`.
+- **SIMM removed (owner decision 2026-12-17).** The recorded bootstrap answer (`tests/console/answers/bootstrap-genomics.json`) no longer lists the SIMM engine, words, menu entries and features, and the finance-page list of the browser walk no longer names `/simm`. Re-record the answer with `ConsoleAnswersRecordTest` once the framework without SIMM is released.
 
 ## 0.1.4 (2026-12-15; for Drishti framework i11, `v2.9.11.i_11`)
 

@@ -605,16 +605,6 @@
       "module" : "external_data",
       "pack" : "us-equities"
     },
-    "SIMM" : {
-      "loaded" : false,
-      "module" : "banking",
-      "pack" : "counterparty-risk"
-    },
-    "SIMMP" : {
-      "loaded" : false,
-      "module" : "banking",
-      "pack" : "counterparty-risk"
-    },
     "SOCI" : {
       "loaded" : false,
       "module" : "external_data",
@@ -804,7 +794,6 @@
       "pivot" : [ ],
       "python" : [ ],
       "reports" : [ "features.reports" ],
-      "simm" : [ ],
       "var" : [ ],
       "workspaces" : [ "features.workspaces" ]
     },
@@ -924,7 +913,6 @@
           "SCN" : "off",
           "SENS" : "off",
           "SIC" : "off",
-          "SIMM" : "off",
           "SMAT" : "off",
           "SOCI" : "off",
           "SPV" : "off",
@@ -961,7 +949,6 @@
         "frtb-sa" : "off",
         "mr-cube" : "off",
         "sensitivities" : "off",
-        "simm" : "off",
         "var" : "off"
       },
       "help" : {
@@ -1083,7 +1070,7 @@
             "help" : [ "help-centre", "knowledge", "install", "about" ],
             "markets" : [ "crv", "repo", "fix", "irv", "cpv", "fxv", "fx-spot", "fxf", "cds", "bnd", "eq", "eqx", "cmd", "cmdc" ],
             "placeholder" : "TRD 1000001, BOOK BOOK-RATES-1, VAR BOOK BOOK-RATES-1, EXP CPTY:CP-ALDERSHOT, CTRD CP-ALDERSHOT …  then <GO>",
-            "risk" : [ "my-var", "vlim", "tval", "pnlv", "dpnl", "pnl", "sens", "var-explorer", "var-explain", "play-var", "smat", "var-reports", "backtesting", "stress-window", "var-results", "exp-explorer", "exp-cpty", "exp-nset", "frsa", "play-frtb", "simm", "play-simm" ],
+            "risk" : [ "my-var", "vlim", "tval", "pnlv", "dpnl", "pnl", "sens", "var-explorer", "var-explain", "play-var", "smat", "var-reports", "backtesting", "stress-window", "var-results", "exp-explorer", "exp-cpty", "exp-nset", "frsa", "play-frtb" ],
             "top" : [ "views", "markets", "blotter", "positions", "risk", "counterparties", "help" ],
             "views" : [ "terminal", "search", "functions", "data", "reports", "workspaces", "monitors", "alerts" ]
           },
@@ -1224,21 +1211,6 @@
     "tiles" : [ ],
     "title" : "FRTB-SA",
     "words" : [ "FRSA", "PLAY FRTB" ]
-  }, {
-    "api" : [ "/api/v1/risk/simm" ],
-    "cluster" : true,
-    "console" : [ "/simm", "/play/simm" ],
-    "help" : [ "docs-guides-simm-guide", "docs-tutorials-05-simm" ],
-    "here" : true,
-    "id" : "simm",
-    "landings" : [ ],
-    "lenses" : [ ],
-    "menus" : [ "simm", "play-simm" ],
-    "opens" : [ "role:credit-risk", "role:market-risk", "pack:counterparty-risk", "pack:market-risk" ],
-    "playgrounds" : [ "simm" ],
-    "tiles" : [ ],
-    "title" : "SIMM",
-    "words" : [ "SIMM", "PLAY SIMM" ]
   }, {
     "api" : [ "/api/v1/risk/mr" ],
     "cluster" : true,
@@ -1817,22 +1789,6 @@
           "label" : "FRTB-SA Playground",
           "match" : "/play/frtb",
           "requires" : [ "engine:frtb-sa", "word:VAR", "word:PLAY", "route:/play/frtb" ]
-        }, {
-          "cmd" : "SIMM",
-          "desc" : "Initial margin per netting set, collect and post",
-          "icon" : "shield-lock",
-          "id" : "simm",
-          "label" : "SIMM by netting set",
-          "match" : "/simm",
-          "requires" : [ "engine:simm", "word:SIMM", "route:/simm" ]
-        }, {
-          "cmd" : "PLAY SIMM EXAMPLE",
-          "desc" : "Every SIMM figure worked in a grid and a workbook of formulas",
-          "icon" : "calculator",
-          "id" : "play-simm",
-          "label" : "SIMM Playground",
-          "match" : "/play/simm",
-          "requires" : [ "engine:simm", "word:PLAY", "route:/play/simm" ]
         } ],
         "title" : "Capital and margin"
       } ],
@@ -1902,7 +1858,7 @@
     "docs" : [ "banking" ],
     "domain" : "banking",
     "domain-label" : "Risk",
-    "features" : [ "var", "exposure", "sensitivities", "frtb-sa", "simm", "mr-cube" ],
+    "features" : [ "var", "exposure", "sensitivities", "frtb-sa", "mr-cube" ],
     "id" : "banking",
     "loaded" : true,
     "menus" : [ "positions", "risk", "counterparties" ],
@@ -1911,7 +1867,7 @@
     "state" : null,
     "title" : "Risk",
     "version" : null,
-    "words" : [ "VAR", "PVAR", "SMAT", "SWIN", "PREDEAL", "EXP", "FRSA", "SIMM", "MCUBE", "SENS", "RFAC", "PLAY", "CCUBE", "SCN", "STR", "FRTB", "PNL", "TVAL", "POS", "PORT", "PNLV", "SPV", "FXS", "SSET", "VLIM", "DPNL", "PNLH", "VRES", "VOFF", "VOFS", "SSPNL", "AGR", "CSA", "NSET", "LIM", "CVA", "SACCR", "COLL", "MC", "XRUN", "XPATH", "XOFC", "NSMTM", "CPMTM" ]
+    "words" : [ "VAR", "PVAR", "SMAT", "SWIN", "PREDEAL", "EXP", "FRSA", "MCUBE", "SENS", "RFAC", "PLAY", "CCUBE", "SCN", "STR", "FRTB", "PNL", "TVAL", "POS", "PORT", "PNLV", "SPV", "FXS", "SSET", "VLIM", "DPNL", "PNLH", "VRES", "VOFF", "VOFS", "SSPNL", "AGR", "CSA", "NSET", "LIM", "CVA", "SACCR", "COLL", "MC", "XRUN", "XPATH", "XOFC", "NSMTM", "CPMTM" ]
   }, {
     "console-menus" : [ {
       "columns" : [ {

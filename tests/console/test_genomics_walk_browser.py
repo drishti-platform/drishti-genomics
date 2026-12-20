@@ -35,7 +35,7 @@ from wb_live import ROOT      # the framework install the servers run from
 
 APP = Path(__file__).resolve().parents[2]      # this repository: the genomics module and its built package
 
-FINANCE = ("/var", "/exposure", "/predeal", "/frtb", "/simm", "/mcube", "/play", "CPTY", "VRES", "TRD", "ECON", "USEQ")
+FINANCE = ("/var", "/exposure", "/predeal", "/frtb", "/mcube", "/play", "CPTY", "VRES", "TRD", "ECON", "USEQ")
 
 
 
