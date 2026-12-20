@@ -147,5 +147,5 @@ IntelliJ Community has no JavaScript support: the visual's script (`elements/`) 
 | Maven cannot find `drishti-module-parent` | the launcher's `-s` path is wrong (`DRISHTI_FRAMEWORK` does not name the install), `sdk/` was not built, or the version in `pom.xml` differs from the install's |
 | a Python launcher says *No module named pytest* | the interpreter is not the one you prepared: *Settings, Project, Python Interpreter* |
 | a test is *skipped* | it names the variable it needs: set `DRISHTI_HOME` or `DRISHTI_FRAMEWORK` in the environment you start the IDE from |
-| the Java runtime is older than 21 | *Project Structure* (IntelliJ), `java.configuration.runtimes` (VS Code), `DRISHTI_JAVA_HOME` (the framework's tools) |
+| the Java runtime is older than 25 | *Project Structure* (IntelliJ), `java.configuration.runtimes` (VS Code), `DRISHTI_JAVA_HOME` (the framework's tools) |
 | a launcher is missing from the list | the folder is `run-configs/`; IntelliJ and PyCharm read it when the project opens: reopen the project |

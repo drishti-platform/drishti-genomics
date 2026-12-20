@@ -43,7 +43,7 @@ start, by name.
 
 | Need | Linux (Ubuntu 22.04+, RHEL 9+) | Windows 10/11, Server 2019+ | macOS 13+ |
 |---|---|---|---|
-| **Java 25** (a JDK) | `sudo apt install openjdk-25-jdk` | Temurin 21 ZIP unpacked to `C:\jdk-25` | `brew install openjdk@21` |
+| **Java 25** (a JDK) | `sudo apt install openjdk-25-jdk` | Temurin 25 ZIP unpacked to `C:\jdk-25` | `brew install openjdk@25` |
 | **Maven 3.9+** (only to build the module) | `sudo apt install maven` | the Maven ZIP unpacked, its `bin` on the `PATH` | `brew install maven` |
 | **Python 3.11+** (the release is tested on 3.13) | `python3` | `py -3.13` | `python3` (`brew install python@3.13`) |
 | The framework install | [2.1](#21-the-framework-install) | the same | the same |
@@ -52,7 +52,7 @@ Windows needs nothing beyond Java, Maven and Python: no `.exe` is copied anywher
 installs a library for you: `drishti.py setup` of the framework checks the machine and prints the command you run yourself.
 
 ```bash
-java -version          # openjdk version "21.…"
+java -version          # openjdk version "25.…"
 mvn -version           # Apache Maven 3.9 …, running on Java 25
 python3 --version      # 3.11 or newer   (Windows: py -3.13 --version)
 ```
@@ -246,6 +246,6 @@ To remove Genomics altogether: stop, delete `<app-home>` and `<settings folder>/
 | the package is refused: *stamped for another build* | it was packed against another server jar: build again with `-Ddrishti.home` of **this** install |
 | `module verify --conformance` fails a check | the output names the check (C1 to C18) and the file; fix it, build again |
 | Maven cannot resolve `drishti-module-parent` | the `-s <home>/sdk/settings.xml` is missing, or `sdk/` was not built (`drishti.py build sdk`), or the version in `pom.xml` differs from the install's |
-| Java older than 21 | every Drishti tool refuses it by name: set `DRISHTI_JAVA_HOME` or `JAVA_HOME` to a JDK 25 |
+| Java older than 25 | every Drishti tool refuses it by name: set `DRISHTI_JAVA_HOME` or `JAVA_HOME` to a JDK 25 |
 | the Home is empty | the lake has no tables yet: load the sample files ([7](#7-load-your-data)) |
 | a banking word on a page | the install has Banking modules in `modules/`: Genomics needs its own install |
