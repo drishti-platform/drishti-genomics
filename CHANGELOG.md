@@ -7,6 +7,8 @@
 
 ## 0.2.0 (2026-12-22; for Drishti framework i12, `v2.9.11.i_12`)
 
+- **The tools find the framework by `DRISHTI_HOME` too (fixed).** The deployment guide sets that variable alone, and `tools/app.py install` stopped asking for
+  `DRISHTI_FRAMEWORK`. Where both are set, `DRISHTI_FRAMEWORK` wins.
 - Java 25 only: the build level is 25 (`maven.compiler.release`, enforcer `[25,26)`, compiler plugin 3.14.1); every mention of Java 21 in guides, scripts and comments is now Java 25; `--enable-native-access=ALL-UNNAMED` in the test JVMs.
 - **`tools/app.py` reads the layered settings with the Drishti API's SDK** (`drishti_sdk.settings`, from the framework's pinned wheel
   through its `tools/sdkwheel.py`): the framework's `tools/settings_layers.py` is gone. The install and start tests check the new route

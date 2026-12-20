@@ -6,7 +6,8 @@
 
 The IDE launchers (run-configs/) call this script because IntelliJ and PyCharm do not expand environment variables in a run configuration:
 no machine path is written in them. Maven's local repository is DRISHTI_LOCAL_MAVEN_REPO (a folder of your own; never the user's default
-.m2). DRISHTI_FRAMEWORK unset or not a framework install: the script stops and says so."""
+.m2). Without DRISHTI_FRAMEWORK the folder is DRISHTI_HOME, as the deployment guide sets it. Neither set, or not a framework install: the
+script stops and says so."""
 from __future__ import annotations
 
 import os
@@ -17,14 +18,15 @@ from pathlib import Path
 
 
 def framework() -> Path:
-    """The framework install: DRISHTI_FRAMEWORK (absolute), holding tools/drishti.py and sdk/settings.xml; else a clear stop."""
-    given = os.environ.get("DRISHTI_FRAMEWORK", "").strip()
+    """The framework install: DRISHTI_FRAMEWORK, else DRISHTI_HOME (absolute), holding tools/drishti.py and sdk/settings.xml; else a clear stop."""
+    name = "DRISHTI_FRAMEWORK" if os.environ.get("DRISHTI_FRAMEWORK", "").strip() else "DRISHTI_HOME"
+    given = os.environ.get(name, "").strip()
     if not given:
-        raise SystemExit("DRISHTI_FRAMEWORK is not set: set it to the folder of the framework install (docs/IDE_GUIDE.md section 2), "
+        raise SystemExit("DRISHTI_FRAMEWORK is not set, nor DRISHTI_HOME: set one to the folder of the framework install (docs/IDE_GUIDE.md section 2), "
                          "then start the IDE or this terminal again")
     fw = Path(given).expanduser()
     if not fw.is_absolute() or not (fw / "tools" / "drishti.py").is_file():
-        raise SystemExit(f"DRISHTI_FRAMEWORK={given} is not an absolute path of a framework install (no tools/drishti.py there)")
+        raise SystemExit(f"{name}={given} is not an absolute path of a framework install (no tools/drishti.py there)")
     return fw
 
 
