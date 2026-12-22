@@ -5,6 +5,10 @@
 
 # Changelog
 
+## Unreleased
+
+- **Built on Drishti API 1.1.0.** The module's parent pom (`drishti-module-parent`) is the one of the framework's SDK at API 1.1.0, for both the aggregate pom and `java/genomics`. The module's content and engines are unchanged. Install it with a framework of this level.
+
 ## 0.2.0 (2026-12-20; for Drishti framework i12, `v2.9.11.i_12`)
 
 - **The tools find the framework by `DRISHTI_HOME` too (fixed).** The deployment guide sets that variable alone, and `tools/app.py install` stopped asking for
