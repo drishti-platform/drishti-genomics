@@ -5,7 +5,7 @@
 
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-12-22; for Drishti framework i13, `v2.9.11.i_13`)
 
 - **Built on Drishti API 1.1.0.** The module's parent pom (`drishti-module-parent`) is the one of the framework's SDK at API 1.1.0, for both the aggregate pom and `java/genomics`. The module's content and engines are unchanged. Install it with a framework of this level.
 
