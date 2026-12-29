@@ -5,7 +5,7 @@
 
 # Changelog
 
-## Unreleased
+## 0.2.2 (unreleased)
 
 - **Every shipped data contract is checked to parse.** A guard test reads each `*.contract.yaml` of this repository and fails on one that is not
   valid YAML or not a mapping (an unescaped apostrophe in a single-quoted line is enough), before the server would read it as no contract.
@@ -64,7 +64,6 @@
 | Drishti Genomics | 0.1.3 | `v0.1.3` |
 
 ## 0.1.2 (2026-12-11; for Drishti framework i10a, `v2.9.11.i_10a`)
-
 
 - **Version 0.1.2 (i10a)**, built on the i10a framework. The version is stated in `module.yaml` and the two poms (the package name follows it). `tools/genomics_run.py` finds `genomics_kit` in `feeds/` (it stopped with `ModuleNotFoundError`).
 - Guides: **`docs/WINDOWS_DEPLOYMENT_0.1.2.md`**, the numbered Windows walkthrough; versions in the guides are `<version>`.
