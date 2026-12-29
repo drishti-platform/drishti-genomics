@@ -3,6 +3,19 @@
   Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. PROPRIETARY AND CONFIDENTIAL.
 -->
 
+# Drishti Genomics 0.2.2: release notes
+
+Every sample and variant shipped is synthetic. The full list is in [CHANGELOG.md](CHANGELOG.md).
+
+## What changes for users
+
+- Every page, command and figure is unchanged. The module's eight Sutras declare language level 1.9, and the module declares Elements `>=5.0 <6`.
+
+## What changes for operators
+
+- Install the module with a framework that carries Elements 5 and the Rachana libraries at level 1.9. The loader is run as `tools/genomics_run.py` from this repository; see [docs/guide.md](docs/guide.md).
+- Every data contract of the module is checked to be valid YAML before the server reads it.
+
 # Drishti Genomics 0.1.4: release notes
 
 Release date: 2026-12-15.
