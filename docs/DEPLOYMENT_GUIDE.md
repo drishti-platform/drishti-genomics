@@ -31,7 +31,7 @@ what the application adds. **Genomics and Banking never mix in one install.**
 | Part | Where it comes from | Where it goes |
 |---|---|---|
 | The module package `genomics-<version>.dmod` (and its `.sha256`) | built here: `java/genomics/target/dmod/` | `<app-home>/modules/` |
-| The engine `engine-genomics-workbench-<version>.jar` | the version `drishti.engines.version` of `pom.xml` names, built by the Drishti Engines repository | `<app-home>/engines/` |
+| The engine `engine-genomics-workbench-<version>.jar` | the version `drishti.engines.version` of `pom.xml` names, built by the drishti-platform-engines repository | `<app-home>/engines/` |
 | The distribution file `drishti.genomics.yaml` | `distribution/` of this repository | `<app-home>/distribution/`; `genomics.ini` names it |
 | Your data: VCF files and gene, sample and cohort tables | you | the lake `genomicslake`, through the loader ([7](#7-load-your-data)) |
 
