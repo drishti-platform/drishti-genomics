@@ -7,6 +7,7 @@
 
 ## Unreleased
 
+- **Documentation checked against the code.** The loader is run as `tools/genomics_run.py` from this repository; the guide holds the module and its tutorial; one page describes the loader.
 - **Built on Drishti API 1.1.0.** The module's parent pom (`drishti-module-parent`) is the one of the framework's SDK at API 1.1.0, for both the aggregate pom and `java/genomics`. The module's content and engines are unchanged. Install it with a framework of this level.
 
 ## 0.2.0 (2026-12-20; for Drishti framework i12, `v2.9.11.i_12`)

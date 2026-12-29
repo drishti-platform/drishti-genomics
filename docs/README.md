@@ -32,6 +32,5 @@ and the plugin API only, and it carries no finance: Drishti Genomics boots the k
 | `gene` | `GENE` | CHROM, START, PROTEIN_LENGTH, DOMAINS, VARIANTS |
 | `cohort` | `COHORT_ID` | SAMPLES, MEMBERS, VARIANTS, GENES |
 
-The contracts are in `packs/genomics/contracts/`. Every sample and variant shipped is synthetic. Read the [guide](guide.md), then the
-[tutorial](guide.md). The generated [settings reference](SETTINGS.md) lists every setting of this application.
-The loaders: the [genomics loader](loaders/genomics.md) and its [readme](loaders/genomics-loader-readme.md).
+The contracts are in `packs/genomics/contracts/`. Every sample and variant shipped is synthetic. Read the [guide](guide.md), which ends with the tutorial. The generated [settings reference](SETTINGS.md) lists every setting of this application.
+The loaders: the [genomics loader](loaders/genomics.md).

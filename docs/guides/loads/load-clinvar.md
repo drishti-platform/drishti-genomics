@@ -156,4 +156,4 @@ From a running server: `drishti.py dataload status` (waiting files, failures wit
 | *refused: ... committed folder ... may not be redistributed* | internal-only data headed into the repository | leave the default (the data folder); `--internal-ok` only with `--snapshot`, for an internal demo |
 | fewer rows loaded than pulled | the load rejected rows | `dataload status` and the run's load report give the reason per row |
 
-More: tools/loaders/genomics/README.md (the loader README), WORLD_DATA_GUIDE.md (the data, in depth) and the feeds' engine.
+More: [the genomics loader](../../loaders/genomics.md), and the framework's World Data guide (`docs/guides/WORLD_DATA_GUIDE.md`) for the data and the feed engine.

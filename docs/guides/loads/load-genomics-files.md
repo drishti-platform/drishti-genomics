@@ -20,7 +20,7 @@ The same four kinds as JSON Lines through the server's data inbox, the Upload sc
 Your VCF files (plain or gzipped) and gene, sample or cohort tables (CSV, TSV or JSON Lines), dropped in one folder and loaded by one command: it checks every row against the genomics contracts, loads `genomics/variant`, `genomics/sample`, `genomics/gene` and `genomics/cohort`
 into the lake **`genomicslake`**, the tables the genomics module's screens read (the module opens no VCF file itself: the files go through the loader into the lake). The public sources (ClinVar, Ensembl) are separate: [ClinVar](load-clinvar.md) and [Ensembl](load-ensembl-genes.md).
 
-Run every command from the Drishti folder (the one that holds `tools`): `/opt/drishti` on Linux and `C:\drishti` on Windows in the examples. Nothing is installed for you and there is no virtual environment: use the Python you run Drishti with. Loading needs Java 25 and the server jar in `lib` (`drishti.py build jar`); converting needs neither. A date in an example is an example: use the business date of your file.
+Run `tools/genomics_run.py` from the Drishti Genomics folder (`/opt/drishti-genomics` on Linux and `C:\drishti-genomics` on Windows in the examples), with `DRISHTI_HOME` set to the Drishti folder; `tools/drishti.py` commands run in the Drishti folder (`/opt/drishti`, `C:\drishti`). Nothing is installed for you and there is no virtual environment: use the Python you run Drishti with. Loading needs Java 25 and the server jar in `lib` (`drishti.py build jar`); converting needs neither. A date in an example is an example: use the business date of your file.
 
 ## Every day
 
@@ -38,15 +38,16 @@ The business date is the date at the end of the name (`trio_2026-11-26.vcf.gz`, 
 2. **Look first** (reads and checks; writes and moves nothing; shows the first rejected rows with their reasons), then **load**:
 
 ```text
-Linux     cd /opt/drishti
-          python3.13 tools/loaders/genomics/genomics_run.py --dry-run
-          python3.13 tools/loaders/genomics/genomics_run.py
-Windows   cd C:\drishti
-          py -3.13 tools\loaders\genomics\genomics_run.py --dry-run
-          py -3.13 tools\loaders\genomics\genomics_run.py
+Linux     cd /opt/drishti-genomics && export DRISHTI_HOME=/opt/drishti
+          python3.13 tools/genomics_run.py --dry-run
+          python3.13 tools/genomics_run.py
+Windows   cd C:\drishti-genomics
+          $env:DRISHTI_HOME = "C:\drishti"
+          py -3.13 tools\genomics_run.py --dry-run
+          py -3.13 tools\genomics_run.py
 ```
 
-Named files instead of the folder: `genomics_run.py trio.vcf.gz genes.csv --date 2026-11-26`. **What you see** (a real run of this page's author on the test fixtures of `tools/loaders/common/tests/fixtures/genomics`, into a scratch data folder; three of the six files are public-source JSON that does not belong in the drop folder and are refused, and two rows are rejected on purpose):
+Named files instead of the folder: `genomics_run.py trio.vcf.gz genes.csv --date 2026-11-26`. **What you see** (a real run of this page's author on the loader's test fixtures (`tests/loaders/fixtures/genomics`), into a scratch data folder; three of the six files are public-source JSON that does not belong in the drop folder and are refused, and two rows are rejected on purpose):
 
 ```text
   read trio_2026-11-26.vcf: vcf, business date 2026-11-26
@@ -79,17 +80,18 @@ Your own files are loaded when you run the command, so schedule it for **after y
 
 ```text
 SHELL=/bin/bash
-0 20 * * * cd /opt/drishti && python3.13 tools/loaders/genomics/genomics_run.py >> <log file> 2>&1
+0 20 * * * cd /opt/drishti-genomics && DRISHTI_HOME=/opt/drishti python3.13 tools/genomics_run.py >> <log file> 2>&1
 ```
 
-Cron starts with an empty environment: put the working folder (`cd /opt/drishti`) and any variable in the line or the crontab, as above. 
+Cron starts with an empty environment: put the working folder (`cd /opt/drishti-genomics`) and any variable in the line or the crontab, as above. 
 
 **Windows Task Scheduler.** Save the job as a script, then register it:
 
 ```powershell
 # C:\drishti\jobs\load-genomics-files.ps1
-Set-Location C:\drishti
-py -3.13 tools\loaders\genomics\genomics_run.py *>> C:\drishti-logs\genomics.log
+$env:DRISHTI_HOME = "C:\drishti"
+Set-Location C:\drishti-genomics
+py -3.13 tools\genomics_run.py *>> C:\drishti-logs\genomics.log
 exit $LASTEXITCODE
 ```
 
@@ -100,7 +102,7 @@ schtasks /Run /TN "Drishti load genomics files"
 schtasks /Query /TN "Drishti load genomics files" /V /FO LIST
 ```
 
-The task's *Last Run Result* is the script's exit code. By hand: Task Scheduler → Create Task → *Triggers* New (weekly, Monday to Friday, at the time your extract lands plus a margin) → *Actions* New → Start a program `powershell`, arguments `-NoProfile -ExecutionPolicy Bypass -File C:\drishti\jobs\load-genomics-files.ps1`, **Start in** `C:\drishti` → *Run whether user is logged on or not*.
+The task's *Last Run Result* is the script's exit code. By hand: Task Scheduler → Create Task → *Triggers* New (weekly, Monday to Friday, at the time your extract lands plus a margin) → *Actions* New → Start a program `powershell`, arguments `-NoProfile -ExecutionPolicy Bypass -File C:\drishti\jobs\load-genomics-files.ps1`, **Start in** `C:\drishti-genomics` → *Run whether user is logged on or not*.
 
 ## When a day fails or is late
 
@@ -172,4 +174,4 @@ BADGENE,3,notanumber,10,
 | exit 3, nothing loaded | nothing was dropped | nothing; the drop folder is `<data>/genomics/inbox` (`GENOMICS_INBOX_DIR` or `--from-dir` names another) |
 | *no server jar in .../lib* | the load needs the jar | `python3.13 tools/drishti.py build jar` |
 
-More: the genomics loader README and [the genomics module guide](../../guide.md).
+More: [the genomics loader](../../loaders/genomics.md) and [the genomics module guide](../../guide.md).
