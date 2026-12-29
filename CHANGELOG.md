@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+- **The fixture's Sutras are written at language level 1.9, and the module declares Elements `>=5.0 <6`.** The Rachana libraries' fragments
+  are written for 1.9 and a Sutra uses fragments of its own level or below; nothing else in the eight Sutras changes.
 - **Built on Drishti API 1.1.0.** The module's parent pom (`drishti-module-parent`) is the one of the framework's SDK at API 1.1.0, for both the aggregate pom and `java/genomics`. The module's content and engines are unchanged. Install it with a framework of this level.
 
 ## 0.2.0 (2026-12-20; for Drishti framework i12, `v2.9.11.i_12`)
