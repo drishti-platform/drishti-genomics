@@ -9,6 +9,8 @@
 
 - **Every shipped data contract is checked to parse.** A guard test reads each `*.contract.yaml` of this repository and fails on one that is not
   valid YAML or not a mapping (an unescaped apostrophe in a single-quoted line is enough), before the server would read it as no contract.
+- **The fixture's Sutras are written at language level 1.9, and the module declares Elements `>=5.0 <6`.** The Rachana libraries' fragments
+  are written for 1.9 and a Sutra uses fragments of its own level or below; nothing else in the eight Sutras changes.
 
 ## 0.2.1 (2026-12-29; for Drishti framework i13, `v2.9.11.i_13`)
 
