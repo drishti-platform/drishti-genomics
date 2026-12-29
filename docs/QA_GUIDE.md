@@ -52,8 +52,8 @@ Run **one heavy job at a time**: the SDK build test, the browser tests and a fra
 | Console tests | `tests/console` (`test_genomics_lake.py`, `test_genomics_module.py`) | the lake builds from `testdata/`; the module's pages and API answer | `DRISHTI_FRAMEWORK` |
 | Browser tests | `tests/console/test_genomics_walk_browser.py`, `tests/framework/test_*_browser.py` | a browser walks the pages with no finance anywhere, the samples admin page, the modules beside the jar | `DRISHTI_FRAMEWORK`, the built `.dmod`, Playwright with Chromium |
 
-The other Java tests of `tests/framework/*.java` and the files under `tests/framework/cut-from-framework/` are kept as text for the work listed in
-the repository's MIGRATION.md; they are not run by any suite above.
+The other Java tests of `tests/framework/*.java` and the files under `tests/framework/cut-from-framework/` are kept as text only;
+no suite above runs them.
 
 ## 3. Run them
 

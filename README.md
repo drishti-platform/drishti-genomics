@@ -68,7 +68,7 @@ To load your own files: `python3 tools/genomics_run.py --dry-run <files>` reads 
 | `distribution/` | `drishti.genomics.yaml`: brand, Research lens, Home roles |
 | `tools/` | `app.py` (the installer), `fw.py` (the framework locator the IDE launchers call), `genomics_run.py` (the loader CLI), `make_samples.py`, the generators (`packgen/`), `settings_reference.py`, the doc guards |
 | `testdata/` | committed synthetic data |
-| `tests/` | the start test, install and start tests and table tests (`tests/tools`), loader tests, console and browser tests, the panel tests (`tests/it`), and the tests moved from the framework (`tests/framework`; see `MIGRATION.md`) |
+| `tests/` | the start test, install and start tests and table tests (`tests/tools`), loader tests, console and browser tests, the panel tests (`tests/it`), and the tests moved from the framework (`tests/framework`) |
 | `run-configs/`, `drishti-genomics.code-workspace` | the IDE launchers: IntelliJ and PyCharm run configurations, the VS Code workspace |
 | `docs/` | Help (`help.yaml`), the guide, the Bring your data pages, the data contracts, the loader pages and the guides below |
 
