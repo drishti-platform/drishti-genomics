@@ -5,7 +5,7 @@
 
 # Changelog
 
-## 0.2.2 (2026-12-29; for Drishti framework i14, `v2.9.11.i_14`)
+## 0.2.2 (2026-12-30; for Drishti framework i14, `v2.9.11.i_14`)
 
 - **Every shipped data contract is checked to parse.** A guard test reads each `*.contract.yaml` of this repository and fails on one that is not
   valid YAML or not a mapping (an unescaped apostrophe in a single-quoted line is enough), before the server would read it as no contract.
