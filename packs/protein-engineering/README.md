@@ -294,7 +294,7 @@ Settings (environment variables) its connectors read: `DRISHTI_LAKE_ENABLED`.
 ## Refreshing the data
 
 Nothing is pulled: `python3 tools/packgen/genomics_showcase/make.py` writes the committed data (`testdata/protein-engineering/`) from
-a seed, the same bytes every time; `drishti.py lake demo --only protein-engineering` builds it into the demo lake.
+a seed, the same bytes every time; `drishti.py lake demo --add-testdata genomics --only protein-engineering` builds it into the lake `genomics-showcase`.
 
 The pack's files are written by `tools/packgen/genomics_showcase/make.py`; its `--check` fails when the committed files differ from what it would write.
 

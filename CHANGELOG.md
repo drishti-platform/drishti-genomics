@@ -5,6 +5,10 @@
 
 # Changelog
 
+## 0.2.3 (unreleased)
+
+- **The guide and the pack READMEs name the command that builds this module's lakes.** `drishti.py lake demo --add-testdata genomics` (framework i15) builds `genomicslake` and `genomics-showcase` with the framework's demo data on a clean install; plain `lake demo` builds the framework's test data alone. Every dataset of `testdata/testdata.yaml` names the lake its pack's connector reads (the showcase and protein-engineering datasets: `genomics-showcase`), and a test builds the lakes on an empty data folder.
+
 ## 0.2.2 (2026-12-30; for Drishti framework i14, `v2.9.11.i_14`)
 
 - **Every shipped data contract is checked to parse.** A guard test reads each `*.contract.yaml` of this repository and fails on one that is not

@@ -25,7 +25,7 @@ import publicsnap  # noqa: E402
 
 for _name, _entry in {
     # the genomics module's showcase (docs/guide.md): synthetic, seeded, so the date is the generator's own
-    "genomics-showcase": {"connector": "genomics-showcase-store", "captured": "2026-11-16",
+    "genomics-showcase": {"connector": "genomics-showcase-store", "lake": "genomics-showcase", "captured": "2026-11-16",
                           "source": "the seeded synthetic generator (python3 tools/packgen/genomics_showcase/make.py)",
                           "keys": {"study-gene": "GENE", "study-sample": "SAMPLE_ID", "study-variant": "VARIANT_ID",
                                    "variant-call": "CALL_ID", "association": "ASSOC_ID", "cnv-segment": "SEGMENT_ID",
@@ -34,7 +34,7 @@ for _name, _entry in {
     "genomics": {"connector": "genomics-store", "lake": "genomicslake", "dates": "last", "captured": "2026-11-16",
                  "source": "the module's synthetic samples read by the genomics loader's readers (python3 tools/packgen/genomics_module/make.py)",
                  "keys": {"variant": "VARIANT_ID", "sample": "SAMPLE_ID", "gene": "GENE"}},
-    "protein-engineering": {"connector": "protein-engineering-store", "captured": "2026-11-16",
+    "protein-engineering": {"connector": "protein-engineering-store", "lake": "genomics-showcase", "captured": "2026-11-16",
                             "source": "the seeded synthetic generator (python3 tools/packgen/genomics_showcase/make.py)",
                             "keys": {"protein": "PROTEIN", "residue": "RESIDUE_ID", "residue-contact": "CONTACT_ID",
                                      "dms-score": "SCORE_ID", "design": "DESIGN_ID", "design-mutation": "DESIGN_MUTATION_ID",

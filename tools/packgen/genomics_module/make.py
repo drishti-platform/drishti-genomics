@@ -18,7 +18,7 @@ the same checks and the same rows as `genomics_run.py` writes), so the demo lake
     python3 tools/packgen/genomics_module/make.py            write testdata/genomics/<kind>/<kind>.<date>.jsonl.gz and its testdata.yaml entries
     python3 tools/packgen/genomics_module/make.py --check    fail if what would be written differs from what is committed
 
-`drishti.py lake demo` builds them into genomicslake (genomics.variant, genomics.sample, genomics.gene); the module's screens read that lake through
+`drishti.py lake demo --add-testdata genomics` builds them into genomicslake (genomics.variant, genomics.sample, genomics.gene); the module's screens read that lake through
 the pack's connector, never a file. Standard library and PyYAML only; no network; the same files give byte-identical output.
 """
 from __future__ import annotations

@@ -25,7 +25,8 @@ lake file `lakes/genomicslake.yaml` ties to the tables `genomics.variant`, `geno
 The module opens no VCF file and has no folder of its own to drop one in. Files go through the **genomics loader**
 (`tools/genomics_run.py`, guide: *Load your own genomics files*): it reads VCF 4.x files (plain or gzipped) and gene, sample and cohort
 tables from its inbox, checks them against the contracts and writes the lake tables. The demo data (`testdata/genomics`, the module's
-synthetic samples: 120 variants, 24 samples in two cohorts, eight genes) is built into the same tables by `drishti.py lake demo`.
+synthetic samples: 120 variants, 24 samples in two cohorts, eight genes) is built into the same tables by `drishti.py lake demo --add-testdata genomics`
+(the framework's demo data and this module's test data together: the module's is added, never in place of the framework's).
 
 Each VCF record gives one `variant` row per alternate allele; the INFO keys `GENE`, `CSQ`, `IMPACT` and `AAPOS` fill the gene, the
 consequence, the impact and the protein position. The sample columns give the `sample` rows, and each `##SAMPLE=<ID=..,Cohort=..>` line the
@@ -98,7 +99,7 @@ checks C1 to C18. See the [tutorial](#genomics-the-tutorial).
 eight-round design campaign of the gene's enzyme (Helixase-7, 312 amino acids). 200,000 rows in 14 kinds, every one seeded and
 invented (no real gene, patient, organism or structure), written by `python3 tools/packgen/genomics_showcase/make.py`: the same seed
 gives byte-identical files in `testdata/genomics-showcase/` and `testdata/protein-engineering/`, which
-`drishti.py lake demo --only genomics-showcase,protein-engineering` builds into the demo lake and the packs' own Delta connectors
+`drishti.py lake demo --add-testdata genomics --only genomics-showcase,protein-engineering` builds into the lake `genomics-showcase` and the packs' own Delta connectors
 (`genomics-showcase-store`, `protein-engineering-store`) serve. Like every pack they are data and contracts; the words are
 `ASSOC` (a variant tested against a trait), `PROT` (a protein) and `DESIGN` (a design of the campaign), with `SGENE`, `SSAMPLE`,
 `SVARIANT`, `VCALL`, `CNV`, `PATHWAY`, `RESIDUE`, `DMS`, `CONTACT`, `DMUT` and `DROUND` for the other kinds. Each word opens a plain
@@ -135,8 +136,9 @@ Read the [guide](guide.md) for what each part is.
 The script of the demo, step by step. Each step gives the UI, the command line where there is one, and the YAML
 or address behind it. The data is synthetic, made by the module's generator and loaded with the other packs.
 
-1. **Load the data.** `python tools/drishti.py lake demo` (Windows: `py -3.13 tools\drishti.py lake demo`) loads the packs `genomics-showcase` and
-   `protein-engineering` with the rest. Check what the server sees: open `/api/v1/genomics/showcase/status`, or
+1. **Load the data.** `python tools/drishti.py lake demo --add-testdata genomics` (Windows: `py -3.13 tools\drishti.py lake demo --add-testdata genomics`)
+   loads the module's lakes, `genomicslake` and `genomics-showcase` (the packs `genomics`, `genomics-showcase` and `protein-engineering`), with the
+   framework's demo data. Check what the server sees: open `/api/v1/genomics/showcase/status`, or
 
    ```bash
    curl -s http://localhost:18480/api/v1/genomics/showcase/status

@@ -29,6 +29,7 @@ datasets:
   files:
   - study-gene.2026-11-16.jsonl.gz
   bytes: 47648
+  lake: genomics-showcase
 - folder: genomics-showcase/study-sample
   pack: genomics-showcase
   kind: study-sample
@@ -41,6 +42,7 @@ datasets:
   files:
   - study-sample.2026-11-16.jsonl.gz
   bytes: 23426
+  lake: genomics-showcase
 - folder: genomics-showcase/study-variant
   pack: genomics-showcase
   kind: study-variant
@@ -53,6 +55,7 @@ datasets:
   files:
   - study-variant.2026-11-16.jsonl.gz
   bytes: 215467
+  lake: genomics-showcase
 - folder: genomics-showcase/variant-call
   pack: genomics-showcase
   kind: variant-call
@@ -65,6 +68,7 @@ datasets:
   files:
   - variant-call.2026-11-16.jsonl.gz
   bytes: 658262
+  lake: genomics-showcase
 - folder: genomics-showcase/association
   pack: genomics-showcase
   kind: association
@@ -77,6 +81,7 @@ datasets:
   files:
   - association.2026-11-16.jsonl.gz
   bytes: 566331
+  lake: genomics-showcase
 - folder: genomics-showcase/cnv-segment
   pack: genomics-showcase
   kind: cnv-segment
@@ -89,6 +94,7 @@ datasets:
   files:
   - cnv-segment.2026-11-16.jsonl.gz
   bytes: 58123
+  lake: genomics-showcase
 - folder: genomics-showcase/pathway-gene
   pack: genomics-showcase
   kind: pathway-gene
@@ -101,6 +107,7 @@ datasets:
   files:
   - pathway-gene.2026-11-16.jsonl.gz
   bytes: 4215
+  lake: genomics-showcase
 - folder: genomics/variant
   pack: genomics
   kind: variant
@@ -155,6 +162,7 @@ datasets:
   files:
   - protein.2026-11-16.jsonl.gz
   bytes: 1034
+  lake: genomics-showcase
 - folder: protein-engineering/residue
   pack: protein-engineering
   kind: residue
@@ -167,6 +175,7 @@ datasets:
   files:
   - residue.2026-11-16.jsonl.gz
   bytes: 29624
+  lake: genomics-showcase
 - folder: protein-engineering/residue-contact
   pack: protein-engineering
   kind: residue-contact
@@ -179,6 +188,7 @@ datasets:
   files:
   - residue-contact.2026-11-16.jsonl.gz
   bytes: 57582
+  lake: genomics-showcase
 - folder: protein-engineering/dms-score
   pack: protein-engineering
   kind: dms-score
@@ -191,6 +201,7 @@ datasets:
   files:
   - dms-score.2026-11-16.jsonl.gz
   bytes: 660971
+  lake: genomics-showcase
 - folder: protein-engineering/design
   pack: protein-engineering
   kind: design
@@ -203,6 +214,7 @@ datasets:
   files:
   - design.2026-11-16.jsonl.gz
   bytes: 331075
+  lake: genomics-showcase
 - folder: protein-engineering/design-mutation
   pack: protein-engineering
   kind: design-mutation
@@ -215,6 +227,7 @@ datasets:
   files:
   - design-mutation.2026-11-16.jsonl.gz
   bytes: 349681
+  lake: genomics-showcase
 - folder: protein-engineering/design-round
   pack: protein-engineering
   kind: design-round
@@ -227,3 +240,4 @@ datasets:
   files:
   - design-round.2026-11-16.jsonl.gz
   bytes: 749
+  lake: genomics-showcase
