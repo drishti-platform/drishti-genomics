@@ -5,7 +5,7 @@
 
 # Changelog
 
-## 0.2.3 (unreleased)
+## 0.2.3 (unreleased; for Drishti framework i15, `v2.9.11.i_15`)
 
 - **The guide and the pack READMEs name the command that builds this module's lakes.** `drishti.py lake demo --add-testdata genomics` (framework i15) builds `genomicslake` and `genomics-showcase` with the framework's demo data on a clean install; plain `lake demo` builds the framework's test data alone. Every dataset of `testdata/testdata.yaml` names the lake its pack's connector reads (the showcase and protein-engineering datasets: `genomics-showcase`), and a test builds the lakes on an empty data folder.
 
