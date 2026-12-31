@@ -18,6 +18,11 @@ It is a module (`module.yaml`, id `genomics`) with its lake, feed and engine def
 (the genomics workbench), and one distribution file (`distribution/drishti.genomics.yaml`). Dependencies run one way: this repository needs the framework (a pinned release of the kernel API and the
 Module SDK); the framework knows nothing of it.
 
+## Version 0.2.3
+
+Drishti Genomics 0.2.3 is for Drishti framework 2.9.11.i15 (`v2.9.11.i_15`), with Drishti Elements 5.1.0, the module parent POM of Drishti API 1.3.0 and Drishti Engines 0.7.1.
+On a clean install, `python tools/drishti.py lake demo --add-testdata genomics` (in the framework) builds this module's lakes with the framework's demo data.
+
 ## What is in it
 
 | Part | What |
