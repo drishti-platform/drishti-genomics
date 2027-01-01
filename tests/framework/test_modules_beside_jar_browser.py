@@ -134,6 +134,7 @@ def _jar_hash() -> str:
     return hashlib.sha256(javacmd.server_jar().read_bytes()).hexdigest()
 
 
+@pytest.mark.slow_test(seconds=420, reason="three server starts and stops, each up to its own wait")
 def test_G5_the_same_jar_runs_the_modules_the_folder_holds_at_each_start(work):
     modules = work / "modules"
     modules.mkdir()

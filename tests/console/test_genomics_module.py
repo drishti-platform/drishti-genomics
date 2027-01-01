@@ -49,6 +49,8 @@ def _fresh(client, tmp_path, monkeypatch, listed: dict | None):
             return listed if listed is not None else SHIPPED
         if path == "/public/modules/console/genomics/0.2.3" and listed is None:
             return server_answers.module_zip(MODULE)
+        if path == "/public/modules/doors":                 # its words, menus and cards open through the server's doors table (the server's own rule)
+            return {"doors": server_answers.doors_of(MODULE) if listed is None else [], "missing": [], "counts": {}}
         from core.backend import BackendError
         raise BackendError(404, "DRS-4040", path)
     monkeypatch.setattr(backend, "public", public, raising=False)
