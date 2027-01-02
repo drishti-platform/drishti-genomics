@@ -5,7 +5,7 @@
 
 # Changelog
 
-## 0.2.4 (unreleased; for Drishti framework i16, `v2.9.11.i_16`)
+## 0.2.4 (2027-01-02; for Drishti framework i16, `v2.9.11.i_16`)
 
 - **Built for Drishti framework i16 on the Drishti API 1.4.0 and the platform engines 0.7.2.** The pins move; the module is that of 0.2.3.
 
