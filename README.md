@@ -10,6 +10,8 @@
 
 # Drishti Genomics
 
+> Part of **Drishti 2027.1**, limited availability (internal and partner sites): [release page](https://github.com/drishti-platform/drishti-platform/releases) · [known limitations](https://github.com/drishti-platform/drishti/blob/main/docs/KNOWN_LIMITATIONS.md). A **sample**: it runs on invented data and carries no support promise.
+
 A domain application for the Drishti platform: variants, genes, samples and cohorts, a cohort showcase (a linked board with association, Manhattan, oncoprint and sample-map views) and a
 protein workbench (deep-mutational-scan, backbone and landscape views, designs), on the one Drishti framework (one server, one console). Genomics and Banking never mix in one install. Delta Lake stays the common data layer, and
 every number is computed on the server.
