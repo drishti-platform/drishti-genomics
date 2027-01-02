@@ -20,7 +20,7 @@ Module SDK); the framework knows nothing of it.
 
 ## Version 0.2.4
 
-Drishti Genomics 0.2.4 is for Drishti framework 2.9.11.i16 (`v2.9.11.i_16`), with Drishti Elements 5.3.0, the module parent POM of Drishti API 1.4.0 and Drishti Engines 0.7.2.
+Drishti Genomics 0.2.4 (Drishti s16) is for Drishti framework 2.9.11.i16 (`v2.9.11.i_16`), with Drishti Elements 5.3.0, the module parent POM of Drishti API 1.4.0 and Drishti Engines 0.7.2.
 On a clean install, `python tools/drishti.py lake demo --add-testdata genomics` (in the framework) builds this module's lakes with the framework's demo data.
 
 ## What is in it
