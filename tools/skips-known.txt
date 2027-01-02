@@ -4,3 +4,4 @@
 # `python3 <index>/quick.py skips <pytest -rs log or JUnit file> --repo .` exits 1 for a skip that is not listed here, and for a skip whose reason says a file, pack or
 # checkout is missing (a batch or release run fails for those, it does not skip). An entry is removed when its test runs; nothing is added to pass a run.
 tests/console/test_genomics_lake.py	needs DRISHTI_FRAMEWORK, a framework checkout with its server jar	lead: needs the built server jar; runs in the genomics leg after the framework leg
+drishti-console/tests/test_arrow_bench_rupaka_browser.py	the Arrow benchmark runs only with DRISHTI_ARROW_BENCH=1	owner: an opt-in benchmark, run when asked for
